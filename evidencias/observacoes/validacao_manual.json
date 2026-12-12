@@ -1,0 +1,113 @@
+{
+  "origem": "Capturas fornecidas pelo usuário na conversa e respectivos relatos; interpretação manual, sem OCR automatizado.",
+  "anexos": "As imagens permanecem na conversa; não foram arquivadas localmente por este script.",
+  "variante_item": null,
+  "eventos": [
+    {
+      "nivel": 92,
+      "tipo": "avanco",
+      "caminho": [
+        1,
+        3
+      ],
+      "exploracao_antes": null,
+      "exploracao_depois": 2706,
+      "nota": "Contagem anterior ao primeiro avanço não disponível nas capturas."
+    },
+    {
+      "nivel": 92,
+      "tipo": "avanco",
+      "caminho": [
+        3,
+        9
+      ],
+      "exploracao_antes": 2706,
+      "exploracao_depois": 2705,
+      "separar_antes": 1092,
+      "separar_depois": 1092
+    },
+    {
+      "nivel": 92,
+      "tipo": "avanco_sucesso",
+      "caminho": [
+        9,
+        21
+      ],
+      "exploracao_antes": 2705,
+      "exploracao_depois": 2704,
+      "alvo": {
+        "no": 21,
+        "atributo": "PV",
+        "quadrados": 5
+      },
+      "ativacao": "Usuário relata ativação automática; folha aparece iluminada."
+    },
+    {
+      "nivel": 91,
+      "tipo": "inicio",
+      "no_atual": 1,
+      "exploracao": 2704,
+      "separar": 1092
+    },
+    {
+      "nivel": 91,
+      "tipo": "avanco",
+      "caminho": [
+        1,
+        3
+      ],
+      "exploracao_antes": 2704,
+      "exploracao_depois": 2703
+    },
+    {
+      "nivel": 91,
+      "tipo": "dois_avancos",
+      "caminho": [
+        3,
+        7,
+        14
+      ],
+      "exploracao_antes": 2703,
+      "exploracao_depois": 2701,
+      "alvo_referencia": 30,
+      "desvio_identificado": true,
+      "nota": "Passagem por 7 relatada pelo usuário; captura final mostra 14. Não há captura do contador intermediário."
+    },
+    {
+      "nivel": 91,
+      "tipo": "reset_com_confirmacao",
+      "no_antes": 14,
+      "no_depois": 1,
+      "controle": "Btn_Clear",
+      "acao": "Separar Almas",
+      "texto_confirmacao": "A ação de Separar Almas custa 1 Elixir de Separação de Almas. Deseja continuar?",
+      "botoes": [
+        "Sim (Y)",
+        "Não (N)"
+      ],
+      "confirmado_pelo_usuario": true,
+      "exploracao_antes": 2701,
+      "exploracao_depois": 2701,
+      "separar_antes": 1092,
+      "separar_depois": 1091,
+      "custo_observado": {
+        "elixir_separacao_almas": 1,
+        "recurso_exploracao": 0
+      },
+      "saidas_exibidas_apos": [
+        "50.0%",
+        "50.0%"
+      ]
+    }
+  ],
+  "conclusoes": {
+    "avanco_consome_um_recurso_nos_passos_com_antes_e_depois": true,
+    "reset_total_a_raiz_com_confirmacao_observado": true,
+    "reset_consome_um_elixir_nesta_execucao": true,
+    "sucesso_no_alvo_nivel92_observado": true,
+    "reconhecimento_automatico_testado": false,
+    "preservacao_atributo_ativado_durante_reset_comprovada": false,
+    "justificativa_preservacao": "O reset do nível 91 foi realizado antes de atingir uma folha; as capturas não comparam um atributo ativo antes/depois nem revisitam o nível 92.",
+    "automacao_implementada": false
+  }
+}

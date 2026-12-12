@@ -1,0 +1,28 @@
+{
+  "version": "0.2",
+  "files": {
+    "app.py": "09574acbcf6bb72767540bfefee87c8e4307e12cd672574bac60a078c9f64664",
+    "client_profile.json": "84cff73d98e888823e824c5e4b54b379c091c68139096c1bc8e9bfa9a73fe69d",
+    "iniciar.bat": "3841386148edcf4d9edd0221c720e1212d89f50b46106dfaa2845be97e25ab91",
+    "README.md": "88f412987f912050f9686ab19b0f5724f2e4fa1c14157e4aec80fd22cf91d931",
+    "requirements.txt": "1e852286fc21ca030d29f70edc2927a5bc4f5fe7a02da556fbfe37840383c0ee",
+    "smoke_test.py": "f4a91de8be9601ef4133f5f862e0490d650c642215b5b128f2bdb6894d904c66",
+    "conduit\\desktop.py": "d7d1e204cbc1862b7f044bc5b1fce6db3f64e99c129bdb49b7284c3f010bc99b",
+    "conduit\\memory.py": "7c2b6931302dbdbcfd586449f9e48cbf6bdfd3682c298e079570907f560fdd20",
+    "conduit\\model.py": "e339845c560854401b5e05b8cb0b31cebb8a52d447c2029856e363db144db2df",
+    "conduit\\win32.py": "d8dc9b053961a25d28282c4694cd5377df607cc90bb970a263da5c690f4cc778",
+    "conduit\\__init__.py": "d7578e85caf00b313bb32fb7a875f8590f58f37013c5950390472c0a236ed8da",
+    "tests\\test_execution.py": "1b6ef0a30ba604b8ad7f3812c0614978e18a70013b0bce3ad571d1eb0d10379c",
+    "tests\\test_keyboard.py": "4838f84b97d9fcef24bdbea6098e7e830640b28ecb46bdd635fa762eab735b6e",
+    "tests\\test_memory.py": "f0b7f43203c446b1b77f6713e5a21ced432e82ec6b85bc415dc0dfcee389db97",
+    "tests\\test_planner.py": "2744992407dcc85836b057087395824e37e827f3a436420926b209da3348cf48",
+    "tests\\test_start.py": "8fb94b8f9f10e3c270e7ddfd46e586dbeec2edfb985e2ad6d3ef3d22a6a211fd",
+    "validacao\\confirmacao_sintetica.png": "54ccbe286cad47a44153e0f231f3aa53c16255d573d71d63b80ed4709ae4bf16",
+    "validacao\\diagnostico_publicado.json": "30da8196dfd88e16861c34fa2ded3f90c42a2145025f032475bdc88df5be03ff",
+    "validacao\\leitura_live.json": "eca86d7610cc375dd4a5259ba40c6f7ba93d887b1321f91e1eb4ccbe737eb3b7",
+    "validacao\\ocr_sintetico.json": "b41eabe0d6196e8de99836a68c73cdafaa00421a1151475857f2c19cf02026aa",
+    "validacao\\preview.png": "e1c89613e66c11669892c8b9c1fa9fbdc13e006fa44701ecbc63b438c56e4f91",
+    "validacao\\testes.log": "9cff419d70a51358b724a3a9606885c8a1436f62a47cbd6e0b60d39cbf18f80b"
+  },
+  "input_elements_sha256": "641a07df6529a57cf31faf2cc9fa312ee8d4c6a53ad3a614f7c358d63f82f010"
+}

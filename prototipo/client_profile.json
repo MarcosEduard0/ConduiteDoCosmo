@@ -1,0 +1,90 @@
+{
+  "name": "elementclient x64 analyzed PE",
+  "canonical_sha256": "1d94b83f312f6c32386e0006d183534d3a687bdc80734d1513c15fef639cd795",
+  "image_size": 31502336,
+  "sections": [
+    {
+      "name": ".text",
+      "rva": 4096,
+      "virtual_size": 20926947,
+      "raw_size": 20926976,
+      "sha256": "29910432a629a835ff7356bbf7db092a8ca77ce41771ef9d5f38632f7a2914fb"
+    },
+    {
+      "name": ".rdata",
+      "rva": 20934656,
+      "virtual_size": 7200712,
+      "raw_size": 7200768,
+      "sha256": "93e879b8b7f71819cd3611eaaed008f773211e1a417ec883da1a41d9ce158ef3"
+    },
+    {
+      "name": ".data",
+      "rva": 28135424,
+      "virtual_size": 1748048,
+      "raw_size": 873984,
+      "sha256": "c618826bb47e94d242eda2f83e5e1188271c0a8627e0904a7c485957d7942692"
+    },
+    {
+      "name": ".pdata",
+      "rva": 29884416,
+      "virtual_size": 1303116,
+      "raw_size": 1303552,
+      "sha256": "754bf915862e6d00155d7feea829c0a38d0558deef9ce0bb1569d65e5bc4cd50"
+    },
+    {
+      "name": ".tls",
+      "rva": 31191040,
+      "virtual_size": 4449,
+      "raw_size": 4608,
+      "sha256": "5dcd4884f6a930ac7f1041b44472a5c8765ff14f11d2a92e83a4382c72ce4f03"
+    },
+    {
+      "name": "_RDATA",
+      "rva": 31199232,
+      "virtual_size": 10420,
+      "raw_size": 10752,
+      "sha256": "f90c493abd27b66afc81511b73327e8bd31f4b81ee7dd474680f008a79b458ec"
+    },
+    {
+      "name": ".rsrc",
+      "rva": 31211520,
+      "virtual_size": 33776,
+      "raw_size": 33792,
+      "sha256": "465b55ef40022e348ac550edacb85676e4b107b23326adc63eb122ccc4a316d0"
+    },
+    {
+      "name": ".reloc",
+      "rva": 31248384,
+      "virtual_size": 249252,
+      "raw_size": 249344,
+      "sha256": "51a35ba2d3e21dffd9e9c60ee9396619403a99e3b39ab7368cf1e1e3de1efb4d"
+    },
+    {
+      "name": ".NewIT",
+      "rva": 31498240,
+      "virtual_size": 834,
+      "raw_size": 1024,
+      "sha256": "aa49883e426c3c0a268e8a8db1d35ad9b1bdbdd5c85d1541e325d5cec6093d8a"
+    }
+  ],
+  "code_guards": [
+    {
+      "rva": 11727728,
+      "hex": "3a9158010000770c0fb6c20fb68408c3010000c332c0c3cc"
+    },
+    {
+      "rva": 11727936,
+      "hex": "3a9158010000770c0fb6c20fb684085f010000c332c0c3cc"
+    },
+    {
+      "rva": 12324128,
+      "hex": "4c8b49284c8b5110448bc28bc233d249f7f1498b0cd24885"
+    },
+    {
+      "rva": 11555008,
+      "hex": "4c63492033c04d85c97e1f4c8b411890498b084885c97408"
+    }
+  ],
+  "preferred_base": 5368709120,
+  "note": "Full hashes may differ in PE headers/overlay; all section layouts/content and selected live code guards must match."
+}

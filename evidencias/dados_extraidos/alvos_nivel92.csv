@@ -1,0 +1,61 @@
+﻿item_id;item_nome;config_id;arvore_id;no_id;atributo;addon_id;addon_nome;quadrados;caminho;probabilidade_nominal_pct;point_x_xml;point_y_xml;image_x_xml;image_y_xml
+62847;Conduíte do Cosmo: Medidor;6142;6193;17;PV;3661;5_HP_Light;3;1 -> 2 -> 7 -> 17;5.0;542.0;655.0;542.0;657.0
+62847;Conduíte do Cosmo: Medidor;6142;6193;18;Ataque físico;3666;5_Atq Fís;2;1 -> 2 -> 7 -> 18;5.0;476.0;627.0;476.0;629.0
+62847;Conduíte do Cosmo: Medidor;6142;6193;19;Defesa física;3664;5_Def Fís_Leve;1;1 -> 2 -> 8 -> 19;5.0;344.0;627.0;344.0;629.0
+62847;Conduíte do Cosmo: Medidor;6142;6193;20;Defesa mágica;3657;5_Def Mág_Leve;2;1 -> 2 -> 8 -> 20;5.0;316.0;561.0;316.0;563.0
+62847;Conduíte do Cosmo: Medidor;6142;6193;21;PV;3661;5_HP_Light;5;1 -> 3 -> 9 -> 21;5.0;344.0;495.0;344.0;497.0
+62847;Conduíte do Cosmo: Medidor;6142;6193;22;Ataque físico;3666;5_Atq Fís;2;1 -> 3 -> 9 -> 22;5.0;316.0;430.0;316.0;432.0
+62847;Conduíte do Cosmo: Medidor;6142;6193;23;Defesa física;3664;5_Def Fís_Leve;1;1 -> 3 -> 10 -> 23;5.0;344.0;364.0;344.0;366.0
+62847;Conduíte do Cosmo: Medidor;6142;6193;24;Defesa mágica;3657;5_Def Mág_Leve;3;1 -> 3 -> 10 -> 24;5.0;372.0;298.0;372.0;300.0
+62847;Conduíte do Cosmo: Medidor;6142;6193;25;PV;3661;5_HP_Light;2;1 -> 4 -> 11 -> 25;5.0;438.0;269.0;438.0;271.0
+62847;Conduíte do Cosmo: Medidor;6142;6193;26;Ataque físico;3666;5_Atq Fís;2;1 -> 4 -> 11 -> 26;5.0;504.0;241.0;504.0;243.0
+62847;Conduíte do Cosmo: Medidor;6142;6193;27;Defesa física;3664;5_Def Fís_Leve;1;1 -> 4 -> 12 -> 27;5.0;636.0;241.0;636.0;243.0
+62847;Conduíte do Cosmo: Medidor;6142;6193;28;Defesa mágica;3657;5_Def Mág_Leve;3;1 -> 4 -> 12 -> 28;5.0;702.0;269.0;702.0;271.0
+62847;Conduíte do Cosmo: Medidor;6142;6193;29;PV;3661;5_HP_Light;1;1 -> 5 -> 13 -> 29;5.0;768.0;298.0;768.0;300.0
+62847;Conduíte do Cosmo: Medidor;6142;6193;30;Ataque físico;3666;5_Atq Fís;2;1 -> 5 -> 13 -> 30;5.0;796.0;364.0;796.0;366.0
+62847;Conduíte do Cosmo: Medidor;6142;6193;31;Defesa física;3664;5_Def Fís_Leve;1;1 -> 5 -> 14 -> 31;5.0;824.0;430.0;824.0;432.0
+62847;Conduíte do Cosmo: Medidor;6142;6193;32;Defesa mágica;3657;5_Def Mág_Leve;1;1 -> 5 -> 14 -> 32;5.0;796.0;495.0;796.0;497.0
+62847;Conduíte do Cosmo: Medidor;6142;6193;33;PV;3661;5_HP_Light;4;1 -> 6 -> 15 -> 33;5.0;824.0;561.0;824.0;563.0
+62847;Conduíte do Cosmo: Medidor;6142;6193;34;Ataque físico;3666;5_Atq Fís;1;1 -> 6 -> 15 -> 34;5.0;796.0;627.0;796.0;629.0
+62847;Conduíte do Cosmo: Medidor;6142;6193;35;Defesa física;3664;5_Def Fís_Leve;2;1 -> 6 -> 16 -> 35;5.0;664.0;627.0;664.0;629.0
+62847;Conduíte do Cosmo: Medidor;6142;6193;36;Defesa mágica;3657;5_Def Mág_Leve;1;1 -> 6 -> 16 -> 36;5.0;598.0;655.0;598.0;657.0
+64110;Conduíte do Cosmo: Medida;6287;6317;17;PV;3662;5_HP_Heavy;3;1 -> 2 -> 7 -> 17;5.0;542.0;655.0;542.0;657.0
+64110;Conduíte do Cosmo: Medida;6287;6317;18;Ataque físico;3666;5_Atq Fís;2;1 -> 2 -> 7 -> 18;5.0;476.0;627.0;476.0;629.0
+64110;Conduíte do Cosmo: Medida;6287;6317;19;Defesa física;3665;5_Def Fís_Pesada;1;1 -> 2 -> 8 -> 19;5.0;344.0;627.0;344.0;629.0
+64110;Conduíte do Cosmo: Medida;6287;6317;20;Defesa mágica;3658;5_Def Mág_Pesada;2;1 -> 2 -> 8 -> 20;5.0;316.0;561.0;316.0;563.0
+64110;Conduíte do Cosmo: Medida;6287;6317;21;PV;3662;5_HP_Heavy;5;1 -> 3 -> 9 -> 21;5.0;344.0;495.0;344.0;497.0
+64110;Conduíte do Cosmo: Medida;6287;6317;22;Ataque físico;3666;5_Atq Fís;2;1 -> 3 -> 9 -> 22;5.0;316.0;430.0;316.0;432.0
+64110;Conduíte do Cosmo: Medida;6287;6317;23;Defesa física;3665;5_Def Fís_Pesada;1;1 -> 3 -> 10 -> 23;5.0;344.0;364.0;344.0;366.0
+64110;Conduíte do Cosmo: Medida;6287;6317;24;Defesa mágica;3658;5_Def Mág_Pesada;3;1 -> 3 -> 10 -> 24;5.0;372.0;298.0;372.0;300.0
+64110;Conduíte do Cosmo: Medida;6287;6317;25;PV;3662;5_HP_Heavy;2;1 -> 4 -> 11 -> 25;5.0;438.0;269.0;438.0;271.0
+64110;Conduíte do Cosmo: Medida;6287;6317;26;Ataque físico;3666;5_Atq Fís;2;1 -> 4 -> 11 -> 26;5.0;504.0;241.0;504.0;243.0
+64110;Conduíte do Cosmo: Medida;6287;6317;27;Defesa física;3665;5_Def Fís_Pesada;1;1 -> 4 -> 12 -> 27;5.0;636.0;241.0;636.0;243.0
+64110;Conduíte do Cosmo: Medida;6287;6317;28;Defesa mágica;3658;5_Def Mág_Pesada;3;1 -> 4 -> 12 -> 28;5.0;702.0;269.0;702.0;271.0
+64110;Conduíte do Cosmo: Medida;6287;6317;29;PV;3662;5_HP_Heavy;1;1 -> 5 -> 13 -> 29;5.0;768.0;298.0;768.0;300.0
+64110;Conduíte do Cosmo: Medida;6287;6317;30;Ataque físico;3666;5_Atq Fís;2;1 -> 5 -> 13 -> 30;5.0;796.0;364.0;796.0;366.0
+64110;Conduíte do Cosmo: Medida;6287;6317;31;Defesa física;3665;5_Def Fís_Pesada;1;1 -> 5 -> 14 -> 31;5.0;824.0;430.0;824.0;432.0
+64110;Conduíte do Cosmo: Medida;6287;6317;32;Defesa mágica;3658;5_Def Mág_Pesada;1;1 -> 5 -> 14 -> 32;5.0;796.0;495.0;796.0;497.0
+64110;Conduíte do Cosmo: Medida;6287;6317;33;PV;3662;5_HP_Heavy;4;1 -> 6 -> 15 -> 33;5.0;824.0;561.0;824.0;563.0
+64110;Conduíte do Cosmo: Medida;6287;6317;34;Ataque físico;3666;5_Atq Fís;1;1 -> 6 -> 15 -> 34;5.0;796.0;627.0;796.0;629.0
+64110;Conduíte do Cosmo: Medida;6287;6317;35;Defesa física;3665;5_Def Fís_Pesada;2;1 -> 6 -> 16 -> 35;5.0;664.0;627.0;664.0;629.0
+64110;Conduíte do Cosmo: Medida;6287;6317;36;Defesa mágica;3658;5_Def Mág_Pesada;1;1 -> 6 -> 16 -> 36;5.0;598.0;655.0;598.0;657.0
+64111;Conduíte do Cosmo: Peso;6286;6407;17;PV;3660;5_HP_Robe;3;1 -> 2 -> 7 -> 17;5.0;542.0;655.0;542.0;657.0
+64111;Conduíte do Cosmo: Peso;6286;6407;18;Ataque mágico;3659;5_Atq Mág;2;1 -> 2 -> 7 -> 18;5.0;476.0;627.0;476.0;629.0
+64111;Conduíte do Cosmo: Peso;6286;6407;19;Defesa física;3663;5_Def Fís_Túnica;1;1 -> 2 -> 8 -> 19;5.0;344.0;627.0;344.0;629.0
+64111;Conduíte do Cosmo: Peso;6286;6407;20;Defesa mágica;3656;5_Def Mág_Túnica;2;1 -> 2 -> 8 -> 20;5.0;316.0;561.0;316.0;563.0
+64111;Conduíte do Cosmo: Peso;6286;6407;21;PV;3660;5_HP_Robe;5;1 -> 3 -> 9 -> 21;5.0;344.0;495.0;344.0;497.0
+64111;Conduíte do Cosmo: Peso;6286;6407;22;Ataque mágico;3659;5_Atq Mág;2;1 -> 3 -> 9 -> 22;5.0;316.0;430.0;316.0;432.0
+64111;Conduíte do Cosmo: Peso;6286;6407;23;Defesa física;3663;5_Def Fís_Túnica;1;1 -> 3 -> 10 -> 23;5.0;344.0;364.0;344.0;366.0
+64111;Conduíte do Cosmo: Peso;6286;6407;24;Defesa mágica;3656;5_Def Mág_Túnica;3;1 -> 3 -> 10 -> 24;5.0;372.0;298.0;372.0;300.0
+64111;Conduíte do Cosmo: Peso;6286;6407;25;PV;3660;5_HP_Robe;2;1 -> 4 -> 11 -> 25;5.0;438.0;269.0;438.0;271.0
+64111;Conduíte do Cosmo: Peso;6286;6407;26;Ataque mágico;3659;5_Atq Mág;2;1 -> 4 -> 11 -> 26;5.0;504.0;241.0;504.0;243.0
+64111;Conduíte do Cosmo: Peso;6286;6407;27;Defesa física;3663;5_Def Fís_Túnica;1;1 -> 4 -> 12 -> 27;5.0;636.0;241.0;636.0;243.0
+64111;Conduíte do Cosmo: Peso;6286;6407;28;Defesa mágica;3656;5_Def Mág_Túnica;3;1 -> 4 -> 12 -> 28;5.0;702.0;269.0;702.0;271.0
+64111;Conduíte do Cosmo: Peso;6286;6407;29;PV;3660;5_HP_Robe;1;1 -> 5 -> 13 -> 29;5.0;768.0;298.0;768.0;300.0
+64111;Conduíte do Cosmo: Peso;6286;6407;30;Ataque mágico;3659;5_Atq Mág;2;1 -> 5 -> 13 -> 30;5.0;796.0;364.0;796.0;366.0
+64111;Conduíte do Cosmo: Peso;6286;6407;31;Defesa física;3663;5_Def Fís_Túnica;1;1 -> 5 -> 14 -> 31;5.0;824.0;430.0;824.0;432.0
+64111;Conduíte do Cosmo: Peso;6286;6407;32;Defesa mágica;3656;5_Def Mág_Túnica;1;1 -> 5 -> 14 -> 32;5.0;796.0;495.0;796.0;497.0
+64111;Conduíte do Cosmo: Peso;6286;6407;33;PV;3660;5_HP_Robe;4;1 -> 6 -> 15 -> 33;5.0;824.0;561.0;824.0;563.0
+64111;Conduíte do Cosmo: Peso;6286;6407;34;Ataque mágico;3659;5_Atq Mág;1;1 -> 6 -> 15 -> 34;5.0;796.0;627.0;796.0;629.0
+64111;Conduíte do Cosmo: Peso;6286;6407;35;Defesa física;3663;5_Def Fís_Túnica;2;1 -> 6 -> 16 -> 35;5.0;664.0;627.0;664.0;629.0
+64111;Conduíte do Cosmo: Peso;6286;6407;36;Defesa mágica;3656;5_Def Mág_Túnica;1;1 -> 6 -> 16 -> 36;5.0;598.0;655.0;598.0;657.0

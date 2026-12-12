@@ -1,0 +1,242 @@
+{
+  "workspace_original": "C:\\Users\\Marcos Eduardo\\Desktop\\ghidra-master",
+  "fonte_servidor_original": "C:\\Users\\Marcos Eduardo\\Desktop\\ghidra-master\\Codigo Fonte\\codigo_fonte",
+  "etapa": "Investigacao estatica; sem automacao",
+  "referencias": [
+    {
+      "original": "C:\\Users\\Marcos Eduardo\\Desktop\\ghidra-master\\Codigo Fonte\\codigo_fonte\\source\\cgame\\gs\\item\\item_camp_token.cpp",
+      "copia": "evidencias\\servidor\\source\\cgame\\gs\\item\\item_camp_token.cpp",
+      "sha256": "f16bd3dea31dd654a5db4313712c7928b09be41cec008d68276aa03262c6425e"
+    },
+    {
+      "original": "C:\\Users\\Marcos Eduardo\\Desktop\\ghidra-master\\Codigo Fonte\\codigo_fonte\\source\\cgame\\gs\\item\\item_camp_token.h",
+      "copia": "evidencias\\servidor\\source\\cgame\\gs\\item\\item_camp_token.h",
+      "sha256": "0f71b1cff774d6c1ae2500d484e9ac4e8c8dc6d8c31d57e64e524fc09cd0d88b"
+    },
+    {
+      "original": "C:\\Users\\Marcos Eduardo\\Desktop\\ghidra-master\\Codigo Fonte\\codigo_fonte\\source\\cgame\\gs\\playercmd.cpp",
+      "copia": "evidencias\\servidor\\source\\cgame\\gs\\playercmd.cpp",
+      "sha256": "93a721b9794dc6020b2e554de5d43506543f9c48ecbd1646ce2e29350dcd78af"
+    },
+    {
+      "original": "C:\\Users\\Marcos Eduardo\\Desktop\\ghidra-master\\Codigo Fonte\\codigo_fonte\\source\\cgame\\gs\\template\\exptypes.h",
+      "copia": "evidencias\\servidor\\source\\cgame\\gs\\template\\exptypes.h",
+      "sha256": "de5107694015376d1959bbe556e158eb220b0f633f319f0434b6f52f3de9918b"
+    },
+    {
+      "original": "C:\\Users\\Marcos Eduardo\\Desktop\\ghidra-master\\Codigo Fonte\\codigo_fonte\\source\\cgame\\gs\\template\\elementdataman.h",
+      "copia": "evidencias\\servidor\\source\\cgame\\gs\\template\\elementdataman.h",
+      "sha256": "8633d72e4b9a4b6b34f7b6b4507ed571c04e053b82b8287b3153066b486d93ff"
+    },
+    {
+      "original": "C:\\Users\\Marcos Eduardo\\Desktop\\ghidra-master\\Codigo Fonte\\codigo_fonte\\source\\cgame\\gs\\template\\elementdataman.cpp",
+      "copia": "evidencias\\servidor\\source\\cgame\\gs\\template\\elementdataman.cpp",
+      "sha256": "1fe17923eb5cd584d56e75f8f741692a90a47a48ac4dcf839454be2a9c7b7584"
+    },
+    {
+      "original": "C:\\Users\\Marcos Eduardo\\Desktop\\ghidra-master\\Codigo Fonte\\codigo_fonte\\source\\cgame\\common\\mppc.h",
+      "copia": "evidencias\\servidor\\source\\cgame\\common\\mppc.h",
+      "sha256": "dd0a3267a3264881396c56fb9cb3cf426d1398d73342c24f588c7326601e36c8"
+    },
+    {
+      "original": "C:\\Users\\Marcos Eduardo\\Desktop\\ghidra-master\\Codigo Fonte\\codigo_fonte\\tools\\test_elements.cpp",
+      "copia": "evidencias\\servidor\\tools\\test_elements.cpp",
+      "sha256": "1357ca263d83edc03a78441a52e519282ab16e9b7eba155e560acea1115787b6"
+    },
+    {
+      "original": "C:\\Users\\Marcos Eduardo\\Desktop\\ghidra-master\\Codigo Fonte\\codigo_fonte\\tools\\elements_arrays.inc",
+      "copia": "evidencias\\servidor\\tools\\elements_arrays.inc",
+      "sha256": "98fa002c697c6976a6630db77cd2c8f5f8116de4706dbe5b010bbb1950f9fef4"
+    },
+    {
+      "original": "C:\\Users\\Marcos Eduardo\\Desktop\\ghidra-master\\investigation\\evidence\\ghidra.log",
+      "copia": "evidencias\\cliente\\ghidra.log",
+      "sha256": "124983d07dc75c3711c7b25e7f16b64be0640d67320986596c92c3dde6672ede"
+    },
+    {
+      "original": "C:\\Users\\Marcos Eduardo\\Desktop\\ghidra-master\\investigation\\evidence\\ghidra_reviewed.log",
+      "copia": "evidencias\\cliente\\ghidra_reviewed.log",
+      "sha256": "1870976a207740de423a22ca150e109f91a1562222d5cffe43520026777aab39"
+    },
+    {
+      "original": "C:\\Users\\Marcos Eduardo\\Desktop\\ghidra-master\\investigation\\evidence\\ghidra_static.log",
+      "copia": "evidencias\\cliente\\ghidra_static.log",
+      "sha256": "de6bf6fa75caed648cb5e288a4b6914576810659684656a1a303562115970329"
+    },
+    {
+      "original": "C:\\Users\\Marcos Eduardo\\Desktop\\ghidra-master\\investigation\\evidence\\grade_thresholds.json",
+      "copia": "evidencias\\cliente\\grade_thresholds.json",
+      "sha256": "ba0f7c463b7646c5303a51db9ca8109047d22f306e596911d5521170ca044208"
+    },
+    {
+      "original": "C:\\Users\\Marcos Eduardo\\Desktop\\ghidra-master\\investigation\\evidence\\integrity_manifest.json",
+      "copia": "evidencias\\cliente\\integrity_manifest.json",
+      "sha256": "3f838e7efbcdb3f2325d4f03a2e0d7280c0c1d5743ca12a38b7fb541ee689149"
+    },
+    {
+      "original": "C:\\Users\\Marcos Eduardo\\Desktop\\ghidra-master\\investigation\\evidence\\pe.json",
+      "copia": "evidencias\\cliente\\pe.json",
+      "sha256": "1cf3eb2960d44f592b0fe81226cee490da8d480ad45ac6e3227040aebcca73bf"
+    },
+    {
+      "original": "C:\\Users\\Marcos Eduardo\\Desktop\\ghidra-master\\investigation\\evidence\\rip_candidates.json",
+      "copia": "evidencias\\cliente\\rip_candidates.json",
+      "sha256": "4343cf1d99f622cdf2195b4b97fec9e6e8ad658740ce7db09bb57b97a35f6e6c"
+    },
+    {
+      "original": "C:\\Users\\Marcos Eduardo\\Desktop\\ghidra-master\\investigation\\evidence\\rtti.json",
+      "copia": "evidencias\\cliente\\rtti.json",
+      "sha256": "3544152828cd3a78e697193cc63a12631756b9d4595662ecac4b82d5a44715bd"
+    },
+    {
+      "original": "C:\\Users\\Marcos Eduardo\\Desktop\\ghidra-master\\investigation\\evidence\\scripts.log",
+      "copia": "evidencias\\cliente\\scripts.log",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "original": "C:\\Users\\Marcos Eduardo\\Desktop\\ghidra-master\\investigation\\evidence\\scripts_static.log",
+      "copia": "evidencias\\cliente\\scripts_static.log",
+      "sha256": "f30477487fbfeb663f40328870d06c99accd34c5e97d92e22e861b249c89d8ff"
+    },
+    {
+      "original": "C:\\Users\\Marcos Eduardo\\Desktop\\ghidra-master\\investigation\\evidence\\strings_candidates.json",
+      "copia": "evidencias\\cliente\\strings_candidates.json",
+      "sha256": "8545447f9d8033d082b9014c43a92e12b0fd7e6936ab1c69ca79128b95fe624c"
+    },
+    {
+      "original": "C:\\Users\\Marcos Eduardo\\Desktop\\ghidra-master\\investigation\\evidence\\targets.txt",
+      "copia": "evidencias\\cliente\\targets.txt",
+      "sha256": "727b3d614bc02738b3f929a5ec391b8fbb6f6ef18adc1764911ce3662d96abbc"
+    },
+    {
+      "original": "C:\\Users\\Marcos Eduardo\\Desktop\\ghidra-master\\investigation\\evidence\\targets_details.txt",
+      "copia": "evidencias\\cliente\\targets_details.txt",
+      "sha256": "a17e06625dcfcda2e39f1a6b55765b829680960821970a1679c8c4ee33b687c2"
+    },
+    {
+      "original": "C:\\Users\\Marcos Eduardo\\Desktop\\ghidra-master\\investigation\\evidence\\targets_final.txt",
+      "copia": "evidencias\\cliente\\targets_final.txt",
+      "sha256": "b821af0341d6f251a5356e4931ac281f71f13c1c8bb4eb9774054c00ff09b56b"
+    },
+    {
+      "original": "C:\\Users\\Marcos Eduardo\\Desktop\\ghidra-master\\investigation\\evidence\\targets_followup.txt",
+      "copia": "evidencias\\cliente\\targets_followup.txt",
+      "sha256": "8d056f41fb73f7c1d324067ee51ea6ffb3c0c1309ff0d64446c5e0dcb1ec36ff"
+    },
+    {
+      "original": "C:\\Users\\Marcos Eduardo\\Desktop\\ghidra-master\\investigation\\evidence\\details\\annotated.c",
+      "copia": "evidencias\\cliente\\details\\annotated.c",
+      "sha256": "1bacadf1de8762f14f18767234c4b8faece8c7baaad84dd095e5dd92c90cc772"
+    },
+    {
+      "original": "C:\\Users\\Marcos Eduardo\\Desktop\\ghidra-master\\investigation\\evidence\\details\\assembly.txt",
+      "copia": "evidencias\\cliente\\details\\assembly.txt",
+      "sha256": "625b1ba3f8862aaf197ebd2b8c91cb326a3f36bccb77a353a3b2286b049b4447"
+    },
+    {
+      "original": "C:\\Users\\Marcos Eduardo\\Desktop\\ghidra-master\\investigation\\evidence\\details\\calls.tsv",
+      "copia": "evidencias\\cliente\\details\\calls.tsv",
+      "sha256": "6af40e22106b06f9153a53063920ee85dc36413f430e3509dc1fef807dd8e04b"
+    },
+    {
+      "original": "C:\\Users\\Marcos Eduardo\\Desktop\\ghidra-master\\investigation\\evidence\\details\\decompiled.c",
+      "copia": "evidencias\\cliente\\details\\decompiled.c",
+      "sha256": "c450553860bd60b80ae1ea050b1e9f200ba13668574f1eef9c91b63d51369510"
+    },
+    {
+      "original": "C:\\Users\\Marcos Eduardo\\Desktop\\ghidra-master\\investigation\\evidence\\details\\references.tsv",
+      "copia": "evidencias\\cliente\\details\\references.tsv",
+      "sha256": "0562a4278fb90b866528d0235f49c6b7a5d64761ac4a64a56bd381412202d274"
+    },
+    {
+      "original": "C:\\Users\\Marcos Eduardo\\Desktop\\ghidra-master\\investigation\\evidence\\final\\annotated.c",
+      "copia": "evidencias\\cliente\\final\\annotated.c",
+      "sha256": "c6bfc9d2217f1a9f1a5256413f88e428a9fd0cbf3bcf12b2570c5ef5e3000b6b"
+    },
+    {
+      "original": "C:\\Users\\Marcos Eduardo\\Desktop\\ghidra-master\\investigation\\evidence\\final\\assembly.txt",
+      "copia": "evidencias\\cliente\\final\\assembly.txt",
+      "sha256": "796a97f5596083d8cec8297ff11c9e4288bd3b2a4b4c821b3c6ad82aad2d8fff"
+    },
+    {
+      "original": "C:\\Users\\Marcos Eduardo\\Desktop\\ghidra-master\\investigation\\evidence\\final\\calls.tsv",
+      "copia": "evidencias\\cliente\\final\\calls.tsv",
+      "sha256": "dacc349af0f335d3c65813e4dc1edd2c2b9e20c5e8108ceeeb7c9458eeefa049"
+    },
+    {
+      "original": "C:\\Users\\Marcos Eduardo\\Desktop\\ghidra-master\\investigation\\evidence\\final\\decompiled.c",
+      "copia": "evidencias\\cliente\\final\\decompiled.c",
+      "sha256": "96c0f784e5ce4ac694e2e8a159c4e8be16df25ea467e6e672616835c4013ed01"
+    },
+    {
+      "original": "C:\\Users\\Marcos Eduardo\\Desktop\\ghidra-master\\investigation\\evidence\\final\\references.tsv",
+      "copia": "evidencias\\cliente\\final\\references.tsv",
+      "sha256": "0562a4278fb90b866528d0235f49c6b7a5d64761ac4a64a56bd381412202d274"
+    },
+    {
+      "original": "C:\\Users\\Marcos Eduardo\\Desktop\\ghidra-master\\investigation\\evidence\\followup\\annotated.c",
+      "copia": "evidencias\\cliente\\followup\\annotated.c",
+      "sha256": "2fef82aa159a21d0d60df6d9d5407a4685f4afea1173701d5c7ec0adcd297f6e"
+    },
+    {
+      "original": "C:\\Users\\Marcos Eduardo\\Desktop\\ghidra-master\\investigation\\evidence\\followup\\calls.tsv",
+      "copia": "evidencias\\cliente\\followup\\calls.tsv",
+      "sha256": "a878d91650d9e250ac90af31608a9bbb73deb4de7424e834e791118f99d826cb"
+    },
+    {
+      "original": "C:\\Users\\Marcos Eduardo\\Desktop\\ghidra-master\\investigation\\evidence\\followup\\decompiled.c",
+      "copia": "evidencias\\cliente\\followup\\decompiled.c",
+      "sha256": "66e72bf864845ab64410d01a7c3a65f7c6a420842acfe6c447fd99c26f4b86f2"
+    },
+    {
+      "original": "C:\\Users\\Marcos Eduardo\\Desktop\\ghidra-master\\investigation\\evidence\\followup\\references.tsv",
+      "copia": "evidencias\\cliente\\followup\\references.tsv",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "original": "C:\\Users\\Marcos Eduardo\\Desktop\\ghidra-master\\investigation\\evidence\\initial\\annotated.c",
+      "copia": "evidencias\\cliente\\initial\\annotated.c",
+      "sha256": "2277e9dcf9624d900e3681c0337990e4d17b333f2c8c3aeb5dfeb39e4ae4aca3"
+    },
+    {
+      "original": "C:\\Users\\Marcos Eduardo\\Desktop\\ghidra-master\\investigation\\evidence\\initial\\calls.tsv",
+      "copia": "evidencias\\cliente\\initial\\calls.tsv",
+      "sha256": "e5e3a729bc3db534b586b563abd877d3d3ed9f25be32cb9376baac5a9cf9c890"
+    },
+    {
+      "original": "C:\\Users\\Marcos Eduardo\\Desktop\\ghidra-master\\investigation\\evidence\\initial\\decompiled.c",
+      "copia": "evidencias\\cliente\\initial\\decompiled.c",
+      "sha256": "2952afa9d1017aa39ad03d847f09b9dd9246431d7c1b32568b71e4e8d4406089"
+    },
+    {
+      "original": "C:\\Users\\Marcos Eduardo\\Desktop\\ghidra-master\\investigation\\evidence\\initial\\references.tsv",
+      "copia": "evidencias\\cliente\\initial\\references.tsv",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "original": "C:\\Users\\Marcos Eduardo\\Desktop\\ghidra-master\\investigation\\evidence\\reviewed\\annotated.c",
+      "copia": "evidencias\\cliente\\reviewed\\annotated.c",
+      "sha256": "4d5202bbb36db404d4d8fbebef7fba9bfc2e8cda4a51d56490945d3753f23d1c"
+    },
+    {
+      "original": "C:\\Users\\Marcos Eduardo\\Desktop\\ghidra-master\\investigation\\evidence\\reviewed\\assembly.txt",
+      "copia": "evidencias\\cliente\\reviewed\\assembly.txt",
+      "sha256": "020910dc1164d3ba81b039f51e2532845e5e0d23996cf22ca5d95b2f3bcf786d"
+    },
+    {
+      "original": "C:\\Users\\Marcos Eduardo\\Desktop\\ghidra-master\\investigation\\evidence\\reviewed\\calls.tsv",
+      "copia": "evidencias\\cliente\\reviewed\\calls.tsv",
+      "sha256": "fa35641591dee8a019f1a9b393bb2895f46d28bbfba6b4b0bca33ada204ab947"
+    },
+    {
+      "original": "C:\\Users\\Marcos Eduardo\\Desktop\\ghidra-master\\investigation\\evidence\\reviewed\\decompiled.c",
+      "copia": "evidencias\\cliente\\reviewed\\decompiled.c",
+      "sha256": "6ec67faae4f853768e5c857b97d0027f72b9584818b32e55ebe5c24c3a758e44"
+    },
+    {
+      "original": "C:\\Users\\Marcos Eduardo\\Desktop\\ghidra-master\\investigation\\evidence\\reviewed\\references.tsv",
+      "copia": "evidencias\\cliente\\reviewed\\references.tsv",
+      "sha256": "6ce5c6c4985aaab51f0afde5f724b805ec4a6a6d4f8c3239013e6104ebd9463d"
+    }
+  ]
+}

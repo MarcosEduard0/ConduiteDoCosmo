@@ -1,0 +1,4717 @@
+[
+  {
+    "offset": "0x14007a0",
+    "va": "0x1414021a0",
+    "text": "DT_NPC_WAR_TOWERBUILD_SERVICE"
+  },
+  {
+    "offset": "0x1400ea8",
+    "va": "0x1414028a8",
+    "text": "DT_MERIDIAN_CONFIG"
+  },
+  {
+    "offset": "0x14011f0",
+    "va": "0x141402bf0",
+    "text": "DT_ASTROLABE_ESSENCE"
+  },
+  {
+    "offset": "0x1401208",
+    "va": "0x141402c08",
+    "text": "DT_ASTROLABE_RANDOM_ADDON_ESSENCE"
+  },
+  {
+    "offset": "0x1401230",
+    "va": "0x141402c30",
+    "text": "DT_ASTROLABE_INC_INNER_POINT_VALUE_ESSENCE"
+  },
+  {
+    "offset": "0x1401260",
+    "va": "0x141402c60",
+    "text": "DT_ASTROLABE_INC_EXP_ESSENCE"
+  },
+  {
+    "offset": "0x14012a8",
+    "va": "0x141402ca8",
+    "text": "DT_ASTROLABE_LEVELEXP_CONFIG"
+  },
+  {
+    "offset": "0x14012c8",
+    "va": "0x141402cc8",
+    "text": "DT_ASTROLABE_ADDON_RANDOM_CONFIG"
+  },
+  {
+    "offset": "0x14012f0",
+    "va": "0x141402cf0",
+    "text": "DT_ASTROLABE_APPEARANCE_CONFIG"
+  },
+  {
+    "offset": "0x1401330",
+    "va": "0x141402d30",
+    "text": "DT_SOLO_TOWER_CHALLENGE_LEVEL_CONFIG"
+  },
+  {
+    "offset": "0x1401358",
+    "va": "0x141402d58",
+    "text": "DT_SOLO_TOWER_CHALLENGE_AWARD_PAGE_CONFIG"
+  },
+  {
+    "offset": "0x1401388",
+    "va": "0x141402d88",
+    "text": "DT_SOLO_TOWER_CHALLENGE_AWARD_LIST_CONFIG"
+  },
+  {
+    "offset": "0x14013b8",
+    "va": "0x141402db8",
+    "text": "DT_SOLO_TOWER_CHALLENGE_SCORE_COST_CONFIG"
+  },
+  {
+    "offset": "0x1402890",
+    "va": "0x141404290",
+    "text": "DT_HIGHPOLY_MAINCUSTOMIZE_CONFIG"
+  },
+  {
+    "offset": "0x1404e00",
+    "va": "0x141406800",
+    "text": "Data\\domain.data"
+  },
+  {
+    "offset": "0x1404e18",
+    "va": "0x141406818",
+    "text": "GlobalData_Load(), Failed to open domain data file"
+  },
+  {
+    "offset": "0x1404e50",
+    "va": "0x141406850",
+    "text": "GlobalData_Load(), corrupted domain data file!"
+  },
+  {
+    "offset": "0x1404e80",
+    "va": "0x141406880",
+    "text": "Data\\domain2.data"
+  },
+  {
+    "offset": "0x1404e98",
+    "va": "0x141406898",
+    "text": "GlobalData_Load(), corrupted domain2.data file!"
+  },
+  {
+    "offset": "0x1404ec8",
+    "va": "0x1414068c8",
+    "text": "Data\\domain2_cross.data"
+  },
+  {
+    "offset": "0x1404ee0",
+    "va": "0x1414068e0",
+    "text": "GlobalData_Load(), corrupted domain2_cross.data file!"
+  },
+  {
+    "offset": "0x14050e8",
+    "va": "0x141406ae8",
+    "text": "domain.sev"
+  },
+  {
+    "offset": "0x14050f8",
+    "va": "0x141406af8",
+    "text": "domain2.sev"
+  },
+  {
+    "offset": "0x1405108",
+    "va": "0x141406b08",
+    "text": "domain2_cross.sev"
+  },
+  {
+    "offset": "0x1407b60",
+    "va": "0x141409560",
+    "text": "Win_towerchallengerewardlist"
+  },
+  {
+    "offset": "0x1407ba8",
+    "va": "0x1414095a8",
+    "text": "Win_towerchallenge_help"
+  },
+  {
+    "offset": "0x140c9a8",
+    "va": "0x14140e3a8",
+    "text": "Win_TeamMain"
+  },
+  {
+    "offset": "0x140eb00",
+    "va": "0x141410500",
+    "text": "Gfx_main1"
+  },
+  {
+    "offset": "0x1410480",
+    "va": "0x141411e80",
+    "text": "CDlgLDBattleLiveChoose::OnServerNotify, finished battle %d, domain_id %d"
+  },
+  {
+    "offset": "0x1422dc0",
+    "va": "0x1414247c0",
+    "text": "Win_AcrossServerMatchMain_Help%d"
+  },
+  {
+    "offset": "0x14236c0",
+    "va": "0x1414250c0",
+    "text": "Txt_Main%d"
+  },
+  {
+    "offset": "0x1423ca8",
+    "va": "0x1414256a8",
+    "text": "Win_MaIdentity"
+  },
+  {
+    "offset": "0x14283e8",
+    "va": "0x141429de8",
+    "text": "Win_AstrolabeHelp%d"
+  },
+  {
+    "offset": "0x1428430",
+    "va": "0x141429e30",
+    "text": "Equip_AstrolabeLocked"
+  },
+  {
+    "offset": "0x1428448",
+    "va": "0x141429e48",
+    "text": "Equip_AstrolabeUnLocked"
+  },
+  {
+    "offset": "0x1428678",
+    "va": "0x14142a078",
+    "text": "Win_Astrolabe"
+  },
+  {
+    "offset": "0x142cda8",
+    "va": "0x14142e7a8",
+    "text": "Win_GuildPVPBlueTeamMain"
+  },
+  {
+    "offset": "0x142cdc8",
+    "va": "0x14142e7c8",
+    "text": "Win_GuildPVPRedTeamMain"
+  },
+  {
+    "offset": "0x1430070",
+    "va": "0x141431a70",
+    "text": "AList2::AllocNode, Not enough memory!"
+  },
+  {
+    "offset": "0x1431b58",
+    "va": "0x141433558",
+    "text": "Win_CampMain_help1"
+  },
+  {
+    "offset": "0x1431b70",
+    "va": "0x141433570",
+    "text": "Win_CampMain_help2"
+  },
+  {
+    "offset": "0x1431b88",
+    "va": "0x141433588",
+    "text": "Win_CampMain_help3"
+  },
+  {
+    "offset": "0x1431ba0",
+    "va": "0x1414335a0",
+    "text": "Win_CampMain_help4"
+  },
+  {
+    "offset": "0x1431bb8",
+    "va": "0x1414335b8",
+    "text": "Win_CampMain_help5"
+  },
+  {
+    "offset": "0x1435c98",
+    "va": "0x141437698",
+    "text": "Txt_SoulPower"
+  },
+  {
+    "offset": "0x1435e38",
+    "va": "0x141437838",
+    "text": "New_SoulPower"
+  },
+  {
+    "offset": "0x1435f10",
+    "va": "0x141437910",
+    "text": "Win_Mainb"
+  },
+  {
+    "offset": "0x1435f20",
+    "va": "0x141437920",
+    "text": "Win_Main"
+  },
+  {
+    "offset": "0x1437c10",
+    "va": "0x141439610",
+    "text": "Gfx_Main%d"
+  },
+  {
+    "offset": "0x143b4a0",
+    "va": "0x14143cea0",
+    "text": "Win_Anniversarymain"
+  },
+  {
+    "offset": "0x143bf68",
+    "va": "0x14143d968",
+    "text": "CDlgCommerateBookMain::OnTick, Failed to play model action"
+  },
+  {
+    "offset": "0x143bfd0",
+    "va": "0x14143d9d0",
+    "text": "CDlgCommerateBookMain::OnTurnPage, Failed to Load model"
+  },
+  {
+    "offset": "0x143c010",
+    "va": "0x14143da10",
+    "text": "CDlgCommerateBookMain::LoadModel, Failed to create model prof=%d, gender=%d"
+  },
+  {
+    "offset": "0x143c060",
+    "va": "0x14143da60",
+    "text": "CDlgCommerateBookMain::LoadModel, Failed to Load roleinfo for prof=%d, gender=%d"
+  },
+  {
+    "offset": "0x143e258",
+    "va": "0x14143fc58",
+    "text": "Invalid country domain size refused(client=%d, server=%d)"
+  },
+  {
+    "offset": "0x143e298",
+    "va": "0x14143fc98",
+    "text": "Invalid country domain id=%d, state cleared"
+  },
+  {
+    "offset": "0x143e310",
+    "va": "0x14143fd10",
+    "text": "Invalid country domain state (break at index=%d, id=%d), state cleared"
+  },
+  {
+    "offset": "0x143e410",
+    "va": "0x14143fe10",
+    "text": "CDlgCountryMap::OnPrtcCountryGetConfig_Re, Invalid domain_type=%d!"
+  },
+  {
+    "offset": "0x143e4d0",
+    "va": "0x14143fed0",
+    "text": "CDlgCountryMap::OnPrtcCountryBattleLimit_Re, Invalid country domain id=%d!"
+  },
+  {
+    "offset": "0x143e520",
+    "va": "0x14143ff20",
+    "text": "CDlgCountryMap::OnPrtcCountryBattleLimit_Re, Invalid domain battle limit data!"
+  },
+  {
+    "offset": "0x143f500",
+    "va": "0x141440f00",
+    "text": "Btn_SendMail"
+  },
+  {
+    "offset": "0x143f658",
+    "va": "0x141441058",
+    "text": "Win_MailWrite"
+  },
+  {
+    "offset": "0x143f918",
+    "va": "0x141441318",
+    "text": "Btn_Main"
+  },
+  {
+    "offset": "0x143f938",
+    "va": "0x141441338",
+    "text": "Win_CoupleMain"
+  },
+  {
+    "offset": "0x143fc00",
+    "va": "0x141441600",
+    "text": "Lab_Remain"
+  },
+  {
+    "offset": "0x143fc28",
+    "va": "0x141441628",
+    "text": "Lab_TodayRemain"
+  },
+  {
+    "offset": "0x1443c38",
+    "va": "0x141445638",
+    "text": "Win_CWindowMain"
+  },
+  {
+    "offset": "0x1444de0",
+    "va": "0x1414467e0",
+    "text": "Edt_Soul%d"
+  },
+  {
+    "offset": "0x1444f78",
+    "va": "0x141446978",
+    "text": "Txt_Remain"
+  },
+  {
+    "offset": "0x1445670",
+    "va": "0x141447070",
+    "text": "Win_RuneMain"
+  },
+  {
+    "offset": "0x1445710",
+    "va": "0x141447110",
+    "text": "Win_Servant_Main"
+  },
+  {
+    "offset": "0x144d340",
+    "va": "0x14144ed40",
+    "text": "Img_Item_equipsoul"
+  },
+  {
+    "offset": "0x144d988",
+    "va": "0x14144f388",
+    "text": "Lbl_Equipsoul"
+  },
+  {
+    "offset": "0x144e230",
+    "va": "0x14144fc30",
+    "text": "Img_Equipsoul_hole"
+  },
+  {
+    "offset": "0x1451b58",
+    "va": "0x141453558",
+    "text": "Win_GuildHelpMain"
+  },
+  {
+    "offset": "0x1451b70",
+    "va": "0x141453570",
+    "text": "Win_GuildHelpMainCost"
+  },
+  {
+    "offset": "0x1451b88",
+    "va": "0x141453588",
+    "text": "Win_GuildHelpMainGet"
+  },
+  {
+    "offset": "0x1454038",
+    "va": "0x141455a38",
+    "text": "Chk_Mail3%d"
+  },
+  {
+    "offset": "0x145fe78",
+    "va": "0x141461878",
+    "text": "Btn_Soul"
+  },
+  {
+    "offset": "0x145fed0",
+    "va": "0x1414618d0",
+    "text": "Gfx_KingSoul"
+  },
+  {
+    "offset": "0x145fef0",
+    "va": "0x1414618f0",
+    "text": "Win_generalcardsoul"
+  },
+  {
+    "offset": "0x1463540",
+    "va": "0x141464f40",
+    "text": "LDBattleListClientNotice, domain %d"
+  },
+  {
+    "offset": "0x1464e78",
+    "va": "0x141466878",
+    "text": "DomainID"
+  },
+  {
+    "offset": "0x1467658",
+    "va": "0x141469058",
+    "text": "Win_NewGuideMain_SubList2"
+  },
+  {
+    "offset": "0x1467678",
+    "va": "0x141469078",
+    "text": "newguidemain_sub2.xml"
+  },
+  {
+    "offset": "0x14677c0",
+    "va": "0x1414691c0",
+    "text": "Win_NewGuideMain_Sub2_"
+  },
+  {
+    "offset": "0x1467910",
+    "va": "0x141469310",
+    "text": "Rdo_Main*"
+  },
+  {
+    "offset": "0x1467948",
+    "va": "0x141469348",
+    "text": "Rdo_Main%d"
+  },
+  {
+    "offset": "0x1469330",
+    "va": "0x14146ad30",
+    "text": "Img_Main%d"
+  },
+  {
+    "offset": "0x146e2e0",
+    "va": "0x14146fce0",
+    "text": "Btn_SendMassMail"
+  },
+  {
+    "offset": "0x1474388",
+    "va": "0x141475d88",
+    "text": "helpmain*"
+  },
+  {
+    "offset": "0x14743e8",
+    "va": "0x141475de8",
+    "text": "helpmain1"
+  },
+  {
+    "offset": "0x1477030",
+    "va": "0x141478a30",
+    "text": "Btn_MainType*"
+  },
+  {
+    "offset": "0x14770c0",
+    "va": "0x141478ac0",
+    "text": "Btn_MainType%d"
+  },
+  {
+    "offset": "0x14770d0",
+    "va": "0x141478ad0",
+    "text": "Img_MainType%d"
+  },
+  {
+    "offset": "0x1477158",
+    "va": "0x141478b58",
+    "text": "Btn_MainType0"
+  },
+  {
+    "offset": "0x1477c20",
+    "va": "0x141479620",
+    "text": "Rdo_Main1"
+  },
+  {
+    "offset": "0x147d728",
+    "va": "0x14147f128",
+    "text": "LabelDeliverTaskNumRemain"
+  },
+  {
+    "offset": "0x1480310",
+    "va": "0x141481d10",
+    "text": "Win_HomeMain"
+  },
+  {
+    "offset": "0x14830a8",
+    "va": "0x141484aa8",
+    "text": "Win_HairMain"
+  },
+  {
+    "offset": "0x14846d0",
+    "va": "0x1414860d0",
+    "text": "Game_SoloTowerChallengeAward"
+  },
+  {
+    "offset": "0x14871a0",
+    "va": "0x141488ba0",
+    "text": "Btn_Meridians"
+  },
+  {
+    "offset": "0x14871f0",
+    "va": "0x141488bf0",
+    "text": "Btn_Astrolabe"
+  },
+  {
+    "offset": "0x1487390",
+    "va": "0x141488d90",
+    "text": "Lbl_Mai"
+  },
+  {
+    "offset": "0x14875b8",
+    "va": "0x141488fb8",
+    "text": "Win_RedBookMain"
+  },
+  {
+    "offset": "0x1488680",
+    "va": "0x14148a080",
+    "text": "Game_CancelDomainLimit"
+  },
+  {
+    "offset": "0x148a6b0",
+    "va": "0x14148c0b0",
+    "text": "Rdo_MainType*"
+  },
+  {
+    "offset": "0x148a7a8",
+    "va": "0x14148c1a8",
+    "text": "Rdo_MainType%d"
+  },
+  {
+    "offset": "0x14930c8",
+    "va": "0x141494ac8",
+    "text": "Lst_Mail"
+  },
+  {
+    "offset": "0x14933a0",
+    "va": "0x141494da0",
+    "text": "Game_MailDelete"
+  },
+  {
+    "offset": "0x1493648",
+    "va": "0x141495048",
+    "text": "Txt_MailFrom"
+  },
+  {
+    "offset": "0x14936c0",
+    "va": "0x1414950c0",
+    "text": "Game_MailAskFor"
+  },
+  {
+    "offset": "0x14936f0",
+    "va": "0x1414950f0",
+    "text": "CDlgMailRead::ReadMail, Check delivering friend back award task Failed(%u)"
+  },
+  {
+    "offset": "0x1493a50",
+    "va": "0x141495450",
+    "text": "Txt_MailTitle"
+  },
+  {
+    "offset": "0x1493db8",
+    "va": "0x1414957b8",
+    "text": "Win_MailtoFriend"
+  },
+  {
+    "offset": "0x1493de0",
+    "va": "0x1414957e0",
+    "text": "txt_mailtips1"
+  },
+  {
+    "offset": "0x1493df0",
+    "va": "0x1414957f0",
+    "text": "txt_mailtips2"
+  },
+  {
+    "offset": "0x1493e00",
+    "va": "0x141495800",
+    "text": "Btn_mailtofriend"
+  },
+  {
+    "offset": "0x1493e28",
+    "va": "0x141495828",
+    "text": "MailToFriendsSwitch"
+  },
+  {
+    "offset": "0x1494218",
+    "va": "0x141495c18",
+    "text": "Txt_MailTo"
+  },
+  {
+    "offset": "0x1495798",
+    "va": "0x141497198",
+    "text": "Btn_SendMail*"
+  },
+  {
+    "offset": "0x14958b0",
+    "va": "0x1414972b0",
+    "text": "Btn_SendMail%d"
+  },
+  {
+    "offset": "0x14975c0",
+    "va": "0x141498fc0",
+    "text": "MeridiansImpact"
+  },
+  {
+    "offset": "0x1498490",
+    "va": "0x141499e90",
+    "text": "btn_mailtofriends"
+  },
+  {
+    "offset": "0x1498510",
+    "va": "0x141499f10",
+    "text": "Btn_ReturnMain"
+  },
+  {
+    "offset": "0x14986c8",
+    "va": "0x14149a0c8",
+    "text": "Win_activemain"
+  },
+  {
+    "offset": "0x1498730",
+    "va": "0x14149a130",
+    "text": "Chk_Mail"
+  },
+  {
+    "offset": "0x14988d0",
+    "va": "0x14149a2d0",
+    "text": "Img_MailFull"
+  },
+  {
+    "offset": "0x1499008",
+    "va": "0x14149aa08",
+    "text": "Win_Main2"
+  },
+  {
+    "offset": "0x1499018",
+    "va": "0x14149aa18",
+    "text": "Win_Main3"
+  },
+  {
+    "offset": "0x1499028",
+    "va": "0x14149aa28",
+    "text": "Win_Main4"
+  },
+  {
+    "offset": "0x1499038",
+    "va": "0x14149aa38",
+    "text": "Win_Main5"
+  },
+  {
+    "offset": "0x1499048",
+    "va": "0x14149aa48",
+    "text": "Win_Main6"
+  },
+  {
+    "offset": "0x1499058",
+    "va": "0x14149aa58",
+    "text": "Win_Main7"
+  },
+  {
+    "offset": "0x14995a0",
+    "va": "0x14149afa0",
+    "text": "Img_RedDefenceTower"
+  },
+  {
+    "offset": "0x14995b8",
+    "va": "0x14149afb8",
+    "text": "Img_BlueDefenceTower"
+  },
+  {
+    "offset": "0x14995d0",
+    "va": "0x14149afd0",
+    "text": "Img_NeutralTower"
+  },
+  {
+    "offset": "0x149fd50",
+    "va": "0x1414a1750",
+    "text": "Lst_Main"
+  },
+  {
+    "offset": "0x149fee8",
+    "va": "0x1414a18e8",
+    "text": "Win_WarTower"
+  },
+  {
+    "offset": "0x14a5588",
+    "va": "0x1414a6f88",
+    "text": "Win_Pangumain_backpack1"
+  },
+  {
+    "offset": "0x14a55a0",
+    "va": "0x1414a6fa0",
+    "text": "Win_Pangumain_backpack2"
+  },
+  {
+    "offset": "0x14a5908",
+    "va": "0x1414a7308",
+    "text": "Win_Pangumain_backpack"
+  },
+  {
+    "offset": "0x14a63f8",
+    "va": "0x1414a7df8",
+    "text": "Win_Pangumain1"
+  },
+  {
+    "offset": "0x14a8af8",
+    "va": "0x1414aa4f8",
+    "text": "CDlgPanguMainExhange::OnShowDialog, null sub ptr"
+  },
+  {
+    "offset": "0x14a9d88",
+    "va": "0x1414ab788",
+    "text": "Sub_meridians"
+  },
+  {
+    "offset": "0x14a9e88",
+    "va": "0x1414ab888",
+    "text": "Win_Pangu_submeridians_sub"
+  },
+  {
+    "offset": "0x14a9f90",
+    "va": "0x1414ab990",
+    "text": "Win_Pangu_submeridians"
+  },
+  {
+    "offset": "0x14ab140",
+    "va": "0x1414acb40",
+    "text": "Win_Pangumain2"
+  },
+  {
+    "offset": "0x14b4a38",
+    "va": "0x1414b6438",
+    "text": "maintype*"
+  },
+  {
+    "offset": "0x14b4b58",
+    "va": "0x1414b6558",
+    "text": "Main_Img_RedPoint%d"
+  },
+  {
+    "offset": "0x14b7068",
+    "va": "0x1414b8a68",
+    "text": "Win_NewBoxMain"
+  },
+  {
+    "offset": "0x14baae0",
+    "va": "0x1414bc4e0",
+    "text": "Rdo_Tower*"
+  },
+  {
+    "offset": "0x14bab30",
+    "va": "0x1414bc530",
+    "text": "Rdo_Tower%d"
+  },
+  {
+    "offset": "0x14bab70",
+    "va": "0x1414bc570",
+    "text": "Rdo_Tower"
+  },
+  {
+    "offset": "0x14c4ee8",
+    "va": "0x1414c68e8",
+    "text": "Txt_main"
+  },
+  {
+    "offset": "0x14ccad8",
+    "va": "0x1414ce4d8",
+    "text": "Win_SimulatorMedalMain"
+  },
+  {
+    "offset": "0x14ccb40",
+    "va": "0x1414ce540",
+    "text": "Sub_main_sub"
+  },
+  {
+    "offset": "0x14cead0",
+    "va": "0x1414d04d0",
+    "text": "Btn_EquipSoul"
+  },
+  {
+    "offset": "0x14ceae0",
+    "va": "0x1414d04e0",
+    "text": "Txt_Main"
+  },
+  {
+    "offset": "0x14ceb28",
+    "va": "0x1414d0528",
+    "text": "Win_SimulatorEquipSoul_Sub"
+  },
+  {
+    "offset": "0x14cf1e8",
+    "va": "0x1414d0be8",
+    "text": "Chk_KingSoul"
+  },
+  {
+    "offset": "0x14cf1f8",
+    "va": "0x1414d0bf8",
+    "text": "Btn_KingSoul"
+  },
+  {
+    "offset": "0x14cff10",
+    "va": "0x1414d1910",
+    "text": "Win_Simulatorsoul_Sub"
+  },
+  {
+    "offset": "0x14cff28",
+    "va": "0x1414d1928",
+    "text": "Win_SimulatorAstrolabe"
+  },
+  {
+    "offset": "0x14cffe0",
+    "va": "0x1414d19e0",
+    "text": "Btn_MeridiansMax"
+  },
+  {
+    "offset": "0x14d0158",
+    "va": "0x1414d1b58",
+    "text": "Prog_Meridians"
+  },
+  {
+    "offset": "0x14d0180",
+    "va": "0x1414d1b80",
+    "text": "Txt_Meridians"
+  },
+  {
+    "offset": "0x14d02d0",
+    "va": "0x1414d1cd0",
+    "text": "Win_SimulatorMainHelp1"
+  },
+  {
+    "offset": "0x14d02e8",
+    "va": "0x1414d1ce8",
+    "text": "Win_SimulatorMainHelp2"
+  },
+  {
+    "offset": "0x14d0300",
+    "va": "0x1414d1d00",
+    "text": "Win_SimulatorMainHelp3"
+  },
+  {
+    "offset": "0x14d0318",
+    "va": "0x1414d1d18",
+    "text": "Win_SimulatorMainHelp4"
+  },
+  {
+    "offset": "0x14d0330",
+    "va": "0x1414d1d30",
+    "text": "Win_SimulatorMainHelp5"
+  },
+  {
+    "offset": "0x14d2188",
+    "va": "0x1414d3b88",
+    "text": "Btn_ActivitySoul"
+  },
+  {
+    "offset": "0x14d3178",
+    "va": "0x1414d4b78",
+    "text": "Combo_Astrolabe"
+  },
+  {
+    "offset": "0x14d31c0",
+    "va": "0x1414d4bc0",
+    "text": "astrolabe"
+  },
+  {
+    "offset": "0x14d9b38",
+    "va": "0x1414db538",
+    "text": "Win_Springfestival_main"
+  },
+  {
+    "offset": "0x14dde04",
+    "va": "0x1414df804",
+    "text": "wmain2"
+  },
+  {
+    "offset": "0x14dde0c",
+    "va": "0x1414df80c",
+    "text": "wmain3"
+  },
+  {
+    "offset": "0x14ddef0",
+    "va": "0x1414df8f0",
+    "text": "Win_Main6b"
+  },
+  {
+    "offset": "0x14ddf40",
+    "va": "0x1414df940",
+    "text": "Win_Main5b"
+  },
+  {
+    "offset": "0x14de670",
+    "va": "0x1414e0070",
+    "text": "Win_SimulatorMain"
+  },
+  {
+    "offset": "0x14e4620",
+    "va": "0x1414e6020",
+    "text": "CDlgTeamMain::OnCommandGTTalk, GTWaiting open"
+  },
+  {
+    "offset": "0x14e4650",
+    "va": "0x1414e6050",
+    "text": "CDlgTeamMain::ProcessGTEnter, GTWaiting cleared"
+  },
+  {
+    "offset": "0x14eae80",
+    "va": "0x1414ec880",
+    "text": "Img_Tower%d"
+  },
+  {
+    "offset": "0x14ece98",
+    "va": "0x1414ee898",
+    "text": "Lab_Remainder"
+  },
+  {
+    "offset": "0x14fa020",
+    "va": "0x1414fba20",
+    "text": "CECTowerChallengeInfoMediator::ProcessMessage() MMT_ON_2025_TOWER_CHALLENGE_SERVER_NOTIFY::type == %d "
+  },
+  {
+    "offset": "0x14fa090",
+    "va": "0x1414fba90",
+    "text": "CECTowerChallengeInfoMediator::ProcessMessage() MMT_ON_2025_TOWER_CHALLENGE_SERVER_NOTIFY::type == %d,completeTime = %d "
+  },
+  {
+    "offset": "0x14fa110",
+    "va": "0x1414fbb10",
+    "text": "CECTowerChallengeInfoMediator::StartCameraAnimation(): stop first."
+  },
+  {
+    "offset": "0x14fa158",
+    "va": "0x1414fbb58",
+    "text": "CECTowerChallengeInfoMediator::SmartCameraStopCallback"
+  },
+  {
+    "offset": "0x14fa190",
+    "va": "0x1414fbb90",
+    "text": "Win_towerchallenge"
+  },
+  {
+    "offset": "0x14fa1a8",
+    "va": "0x1414fbba8",
+    "text": "Win_towerchallenge_minibtn"
+  },
+  {
+    "offset": "0x14fa1c8",
+    "va": "0x1414fbbc8",
+    "text": "Win_towerchallenge_skiptip"
+  },
+  {
+    "offset": "0x14fa1e8",
+    "va": "0x1414fbbe8",
+    "text": "Win_towerchallenge_result"
+  },
+  {
+    "offset": "0x14fa930",
+    "va": "0x1414fc330",
+    "text": "CECChatMediator::RegisterChatItem(): list full: curIndex=%d, removeIndex=%d."
+  },
+  {
+    "offset": "0x1502150",
+    "va": "0x141503b50",
+    "text": "Win_Pangumain_achievement"
+  },
+  {
+    "offset": "0x1502170",
+    "va": "0x141503b70",
+    "text": "Win_Pangumain_achievementlist"
+  },
+  {
+    "offset": "0x1502190",
+    "va": "0x141503b90",
+    "text": "Win_Pangumain_achievementlist_sub"
+  },
+  {
+    "offset": "0x15023f0",
+    "va": "0x141503df0",
+    "text": "Win_AcrossServerMatchMain"
+  },
+  {
+    "offset": "0x15035d8",
+    "va": "0x141504fd8",
+    "text": "Win_ArenaTeamMainOther"
+  },
+  {
+    "offset": "0x15044e8",
+    "va": "0x141505ee8",
+    "text": "Win_arenamain"
+  },
+  {
+    "offset": "0x15044f8",
+    "va": "0x141505ef8",
+    "text": "Win_arenamain_sub1"
+  },
+  {
+    "offset": "0x1505998",
+    "va": "0x141507398",
+    "text": "Win_arenamain_sub2"
+  },
+  {
+    "offset": "0x1506b60",
+    "va": "0x141508560",
+    "text": "CECAstrolabe::From, Invalid property count(expect %d, but provide %d)!"
+  },
+  {
+    "offset": "0x1507218",
+    "va": "0x141508c18",
+    "text": "Astrolabe_InceasePointValueOnce"
+  },
+  {
+    "offset": "0x1507450",
+    "va": "0x141508e50",
+    "text": "Astrolabe_ShuffleAddOnPosition"
+  },
+  {
+    "offset": "0x15079f0",
+    "va": "0x1415093f0",
+    "text": "Astrolabe_SwalloweeSelectionConfirm"
+  },
+  {
+    "offset": "0x1507a18",
+    "va": "0x141509418",
+    "text": "Astrolabe_SwallowConfirm"
+  },
+  {
+    "offset": "0x150b4c8",
+    "va": "0x14150cec8",
+    "text": "Win_Main7b"
+  },
+  {
+    "offset": "0x150b5c0",
+    "va": "0x14150cfc0",
+    "text": "Win_CampMain"
+  },
+  {
+    "offset": "0x150bb10",
+    "va": "0x14150d510",
+    "text": "CECCampTokenData::LoadNodePropConfigFromFile, parse %s fail."
+  },
+  {
+    "offset": "0x150e8d8",
+    "va": "0x1415102d8",
+    "text": "Win_CollectionMain"
+  },
+  {
+    "offset": "0x150e910",
+    "va": "0x141510310",
+    "text": "Win_Collection_ClothesMain"
+  },
+  {
+    "offset": "0x150eac0",
+    "va": "0x1415104c0",
+    "text": "Win_Collection_PlaneMain"
+  },
+  {
+    "offset": "0x1513048",
+    "va": "0x141514a48",
+    "text": "CDlgGMMessage::SetDomainID, %d"
+  },
+  {
+    "offset": "0x151cea0",
+    "va": "0x14151e8a0",
+    "text": "CECFactionPVPModel::OnGuildBattleDomainOwnerChange, domainCountOfMyFaction=%d"
+  },
+  {
+    "offset": "0x151cef0",
+    "va": "0x14151e8f0",
+    "text": "CECFactionPVPModel::OnGuildBattleDomainOwnerChange, Failed to get FACTION_PVP_CONFIG(id=%d)!"
+  },
+  {
+    "offset": "0x151cf50",
+    "va": "0x14151e950",
+    "text": "CECFactionPVPModel::OnGuildBattleDomainOwnerChange, Invalid FACTION_PVP_CONFIG(id=%d)!"
+  },
+  {
+    "offset": "0x15261c0",
+    "va": "0x141527bc0",
+    "text": "Win_Homepetmainhelp%02d"
+  },
+  {
+    "offset": "0x15262b0",
+    "va": "0x141527cb0",
+    "text": "Win_EquipSoul_DetectHelp%d"
+  },
+  {
+    "offset": "0x15262d0",
+    "va": "0x141527cd0",
+    "text": "Win_EquipSoul_RefreshHelp%d"
+  },
+  {
+    "offset": "0x15262f0",
+    "va": "0x141527cf0",
+    "text": "Win_EquipSoul_SettleHelp%d"
+  },
+  {
+    "offset": "0x1526310",
+    "va": "0x141527d10",
+    "text": "Win_EquipSoul_TransferHelp%d"
+  },
+  {
+    "offset": "0x1526330",
+    "va": "0x141527d30",
+    "text": "Win_MeridiansHelp%d"
+  },
+  {
+    "offset": "0x1526348",
+    "va": "0x141527d48",
+    "text": "Win_MeridiansImpactHelp%d"
+  },
+  {
+    "offset": "0x1526380",
+    "va": "0x141527d80",
+    "text": "Win_NewServerMain"
+  },
+  {
+    "offset": "0x1526398",
+    "va": "0x141527d98",
+    "text": "Win_newreturnrMain"
+  },
+  {
+    "offset": "0x15263f8",
+    "va": "0x141527df8",
+    "text": "Astrolabe_Help_Exclusive_Show"
+  },
+  {
+    "offset": "0x1526418",
+    "va": "0x141527e18",
+    "text": "Win_AstrolabeRandomAddOn"
+  },
+  {
+    "offset": "0x1526438",
+    "va": "0x141527e38",
+    "text": "Win_AstrolabeIncPointValue"
+  },
+  {
+    "offset": "0x15265a0",
+    "va": "0x141527fa0",
+    "text": "Meridians_For_Help_Show"
+  },
+  {
+    "offset": "0x15265b8",
+    "va": "0x141527fb8",
+    "text": "Meridians_Impact_For_Help_Show"
+  },
+  {
+    "offset": "0x1526640",
+    "va": "0x141528040",
+    "text": "Astrolabe_Help_Dependent_Hide"
+  },
+  {
+    "offset": "0x1526660",
+    "va": "0x141528060",
+    "text": "Win_HomePetMain"
+  },
+  {
+    "offset": "0x15266c8",
+    "va": "0x1415280c8",
+    "text": "Win_EquipSoul_Detect"
+  },
+  {
+    "offset": "0x1526708",
+    "va": "0x141528108",
+    "text": "Win_EquipSoul_Refresh"
+  },
+  {
+    "offset": "0x1526740",
+    "va": "0x141528140",
+    "text": "Win_EquipSoul_Settle"
+  },
+  {
+    "offset": "0x1526780",
+    "va": "0x141528180",
+    "text": "Win_EquipSoul_Transfer"
+  },
+  {
+    "offset": "0x15267b0",
+    "va": "0x1415281b0",
+    "text": "Meridians_For_Help_Hide"
+  },
+  {
+    "offset": "0x15267c8",
+    "va": "0x1415281c8",
+    "text": "Win_Meridians"
+  },
+  {
+    "offset": "0x15267d8",
+    "va": "0x1415281d8",
+    "text": "Meridians_Impact_For_Help_Hide"
+  },
+  {
+    "offset": "0x15267f8",
+    "va": "0x1415281f8",
+    "text": "Win_MeridiansImpact"
+  },
+  {
+    "offset": "0x1526840",
+    "va": "0x141528240",
+    "text": "Win_MedalMain"
+  },
+  {
+    "offset": "0x1526850",
+    "va": "0x141528250",
+    "text": "Astrolabe_InFront_Show"
+  },
+  {
+    "offset": "0x15268d0",
+    "va": "0x1415282d0",
+    "text": "Astrolabe_Help_Center_Align"
+  },
+  {
+    "offset": "0x15269a0",
+    "va": "0x1415283a0",
+    "text": "Meridians_For_Help_Align"
+  },
+  {
+    "offset": "0x15269c0",
+    "va": "0x1415283c0",
+    "text": "Meridians_Impact_For_Help_Align"
+  },
+  {
+    "offset": "0x1526a98",
+    "va": "0x141528498",
+    "text": "main_dialog"
+  },
+  {
+    "offset": "0x15274c0",
+    "va": "0x141528ec0",
+    "text": "Win_ProfilerMain"
+  },
+  {
+    "offset": "0x15284f8",
+    "va": "0x141529ef8",
+    "text": "winmain"
+  },
+  {
+    "offset": "0x1540848",
+    "va": "0x141542248",
+    "text": "Win_Cosmetic"
+  },
+  {
+    "offset": "0x1540a30",
+    "va": "0x141542430",
+    "text": "Win_MailList"
+  },
+  {
+    "offset": "0x1540a40",
+    "va": "0x141542440",
+    "text": "Win_MailOption"
+  },
+  {
+    "offset": "0x1540a50",
+    "va": "0x141542450",
+    "text": "Win_MailRead"
+  },
+  {
+    "offset": "0x1540b78",
+    "va": "0x141542578",
+    "text": "Win_Main2b"
+  },
+  {
+    "offset": "0x1540b88",
+    "va": "0x141542588",
+    "text": "Win_Main3b"
+  },
+  {
+    "offset": "0x1540b98",
+    "va": "0x141542598",
+    "text": "Win_Main4b"
+  },
+  {
+    "offset": "0x1540d10",
+    "va": "0x141542710",
+    "text": "Win_mailtips"
+  },
+  {
+    "offset": "0x1541828",
+    "va": "0x141543228",
+    "text": "cwindowmain.xml"
+  },
+  {
+    "offset": "0x1541838",
+    "va": "0x141543238",
+    "text": "version01\\cwindowmain.xml"
+  },
+  {
+    "offset": "0x15426c8",
+    "va": "0x1415440c8",
+    "text": "cosmetic.xml"
+  },
+  {
+    "offset": "0x15426d8",
+    "va": "0x1415440d8",
+    "text": "version01\\cosmetic.xml"
+  },
+  {
+    "offset": "0x1543a58",
+    "va": "0x141545458",
+    "text": "maillist.xml"
+  },
+  {
+    "offset": "0x1543a68",
+    "va": "0x141545468",
+    "text": "version01\\maillist.xml"
+  },
+  {
+    "offset": "0x1543a80",
+    "va": "0x141545480",
+    "text": "mailoption.xml"
+  },
+  {
+    "offset": "0x1543a90",
+    "va": "0x141545490",
+    "text": "version01\\mailoption.xml"
+  },
+  {
+    "offset": "0x1543ab0",
+    "va": "0x1415454b0",
+    "text": "mailread.xml"
+  },
+  {
+    "offset": "0x1543ac0",
+    "va": "0x1415454c0",
+    "text": "version01\\mailread.xml"
+  },
+  {
+    "offset": "0x1543ad8",
+    "va": "0x1415454d8",
+    "text": "mailtofriend.xml"
+  },
+  {
+    "offset": "0x1543af0",
+    "va": "0x1415454f0",
+    "text": "version01\\mailtofriend.xml"
+  },
+  {
+    "offset": "0x1543b10",
+    "va": "0x141545510",
+    "text": "mailtips.xml"
+  },
+  {
+    "offset": "0x1543b20",
+    "va": "0x141545520",
+    "text": "version01\\mailtips.xml"
+  },
+  {
+    "offset": "0x1543b38",
+    "va": "0x141545538",
+    "text": "mailwrite.xml"
+  },
+  {
+    "offset": "0x1543b48",
+    "va": "0x141545548",
+    "text": "version01\\mailwrite.xml"
+  },
+  {
+    "offset": "0x1545080",
+    "va": "0x141546a80",
+    "text": "winmain.xml"
+  },
+  {
+    "offset": "0x1545090",
+    "va": "0x141546a90",
+    "text": "version01\\winmain.xml"
+  },
+  {
+    "offset": "0x15450a8",
+    "va": "0x141546aa8",
+    "text": "winmain2.xml"
+  },
+  {
+    "offset": "0x15450b8",
+    "va": "0x141546ab8",
+    "text": "version01\\winmain2.xml"
+  },
+  {
+    "offset": "0x15450d0",
+    "va": "0x141546ad0",
+    "text": "winmain3.xml"
+  },
+  {
+    "offset": "0x15450e0",
+    "va": "0x141546ae0",
+    "text": "version01\\winmain3.xml"
+  },
+  {
+    "offset": "0x15450f8",
+    "va": "0x141546af8",
+    "text": "winmainb.xml"
+  },
+  {
+    "offset": "0x1545108",
+    "va": "0x141546b08",
+    "text": "version01\\winmainb.xml"
+  },
+  {
+    "offset": "0x1545120",
+    "va": "0x141546b20",
+    "text": "winmain2b.xml"
+  },
+  {
+    "offset": "0x1545130",
+    "va": "0x141546b30",
+    "text": "version01\\winmain2b.xml"
+  },
+  {
+    "offset": "0x1545148",
+    "va": "0x141546b48",
+    "text": "winmain3b.xml"
+  },
+  {
+    "offset": "0x1545158",
+    "va": "0x141546b58",
+    "text": "version01\\winmain3b.xml"
+  },
+  {
+    "offset": "0x1545530",
+    "va": "0x141546f30",
+    "text": "teammain.xml"
+  },
+  {
+    "offset": "0x1545540",
+    "va": "0x141546f40",
+    "text": "version01\\teammain.xml"
+  },
+  {
+    "offset": "0x1545b00",
+    "va": "0x141547500",
+    "text": "wartower.xml"
+  },
+  {
+    "offset": "0x1545b10",
+    "va": "0x141547510",
+    "text": "version01\\wartower.xml"
+  },
+  {
+    "offset": "0x15479f0",
+    "va": "0x1415493f0",
+    "text": "meridians.xml"
+  },
+  {
+    "offset": "0x1547a00",
+    "va": "0x141549400",
+    "text": "version01\\meridians.xml"
+  },
+  {
+    "offset": "0x1547a18",
+    "va": "0x141549418",
+    "text": "meridiansimpact.xml"
+  },
+  {
+    "offset": "0x1547a30",
+    "va": "0x141549430",
+    "text": "version01\\meridiansimpact.xml"
+  },
+  {
+    "offset": "0x1548690",
+    "va": "0x14154a090",
+    "text": "winmain4.xml"
+  },
+  {
+    "offset": "0x15486a0",
+    "va": "0x14154a0a0",
+    "text": "version01\\winmain4.xml"
+  },
+  {
+    "offset": "0x15486b8",
+    "va": "0x14154a0b8",
+    "text": "winmain5.xml"
+  },
+  {
+    "offset": "0x15486c8",
+    "va": "0x14154a0c8",
+    "text": "version01\\winmain5.xml"
+  },
+  {
+    "offset": "0x15486e0",
+    "va": "0x14154a0e0",
+    "text": "winmain4b.xml"
+  },
+  {
+    "offset": "0x15486f0",
+    "va": "0x14154a0f0",
+    "text": "version01\\winmain4b.xml"
+  },
+  {
+    "offset": "0x1548708",
+    "va": "0x14154a108",
+    "text": "winmain5b.xml"
+  },
+  {
+    "offset": "0x1548718",
+    "va": "0x14154a118",
+    "text": "version01\\winmain5b.xml"
+  },
+  {
+    "offset": "0x1548760",
+    "va": "0x14154a160",
+    "text": "generalcardsoul.xml"
+  },
+  {
+    "offset": "0x1548778",
+    "va": "0x14154a178",
+    "text": "version01\\generalcardsoul.xml"
+  },
+  {
+    "offset": "0x1548dd8",
+    "va": "0x14154a7d8",
+    "text": "newskill_main.xml"
+  },
+  {
+    "offset": "0x1548df0",
+    "va": "0x14154a7f0",
+    "text": "version01\\newskill_main.xml"
+  },
+  {
+    "offset": "0x15492a0",
+    "va": "0x14154aca0",
+    "text": "astrolabe.xml"
+  },
+  {
+    "offset": "0x15492b0",
+    "va": "0x14154acb0",
+    "text": "version01\\astrolabe.xml"
+  },
+  {
+    "offset": "0x15492c8",
+    "va": "0x14154acc8",
+    "text": "astrolaberandomaddon.xml"
+  },
+  {
+    "offset": "0x15492e8",
+    "va": "0x14154ace8",
+    "text": "version01\\astrolaberandomaddon.xml"
+  },
+  {
+    "offset": "0x1549310",
+    "va": "0x14154ad10",
+    "text": "astrolabeswallow.xml"
+  },
+  {
+    "offset": "0x1549328",
+    "va": "0x14154ad28",
+    "text": "version01\\astrolabeswallow.xml"
+  },
+  {
+    "offset": "0x1549348",
+    "va": "0x14154ad48",
+    "text": "astrolabeincpointvalue.xml"
+  },
+  {
+    "offset": "0x1549368",
+    "va": "0x14154ad68",
+    "text": "version01\\astrolabeincpointvalue.xml"
+  },
+  {
+    "offset": "0x1549390",
+    "va": "0x14154ad90",
+    "text": "solotowerchallengestate.xml"
+  },
+  {
+    "offset": "0x15493b0",
+    "va": "0x14154adb0",
+    "text": "version01\\solotowerchallengestate.xml"
+  },
+  {
+    "offset": "0x15493d8",
+    "va": "0x14154add8",
+    "text": "solotowerchallengeselectlayer.xml"
+  },
+  {
+    "offset": "0x1549400",
+    "va": "0x14154ae00",
+    "text": "version01\\solotowerchallengeselectlayer.xml"
+  },
+  {
+    "offset": "0x1549430",
+    "va": "0x14154ae30",
+    "text": "solotowerchallengeaward.xml"
+  },
+  {
+    "offset": "0x1549450",
+    "va": "0x14154ae50",
+    "text": "version01\\solotowerchallengeaward.xml"
+  },
+  {
+    "offset": "0x1549478",
+    "va": "0x14154ae78",
+    "text": "solotowerchallengerank.xml"
+  },
+  {
+    "offset": "0x1549498",
+    "va": "0x14154ae98",
+    "text": "version01\\solotowerchallengerank.xml"
+  },
+  {
+    "offset": "0x15494c0",
+    "va": "0x14154aec0",
+    "text": "solotowerchallengerankservices.xml"
+  },
+  {
+    "offset": "0x15494e8",
+    "va": "0x14154aee8",
+    "text": "version01\\solotowerchallengerankservices.xml"
+  },
+  {
+    "offset": "0x1549518",
+    "va": "0x14154af18",
+    "text": "solotowerchallengeattention.xml"
+  },
+  {
+    "offset": "0x1549538",
+    "va": "0x14154af38",
+    "text": "version01\\solotowerchallengeattention.xml"
+  },
+  {
+    "offset": "0x1549568",
+    "va": "0x14154af68",
+    "text": "solotowerchallengeskill.xml"
+  },
+  {
+    "offset": "0x1549588",
+    "va": "0x14154af88",
+    "text": "version01\\solotowerchallengeskill.xml"
+  },
+  {
+    "offset": "0x15499c8",
+    "va": "0x14154b3c8",
+    "text": "pvphelpruledefensetower.xml"
+  },
+  {
+    "offset": "0x15499e8",
+    "va": "0x14154b3e8",
+    "text": "version01\\pvphelpruledefensetower.xml"
+  },
+  {
+    "offset": "0x1549db8",
+    "va": "0x14154b7b8",
+    "text": "homemain.xml"
+  },
+  {
+    "offset": "0x1549dc8",
+    "va": "0x14154b7c8",
+    "text": "version01\\homemain.xml"
+  },
+  {
+    "offset": "0x1549de0",
+    "va": "0x14154b7e0",
+    "text": "homemainmenu.xml"
+  },
+  {
+    "offset": "0x1549df8",
+    "va": "0x14154b7f8",
+    "text": "version01\\homemainmenu.xml"
+  },
+  {
+    "offset": "0x154a1d0",
+    "va": "0x14154bbd0",
+    "text": "homemainmenusetting.xml"
+  },
+  {
+    "offset": "0x154a1e8",
+    "va": "0x14154bbe8",
+    "text": "version01\\homemainmenusetting.xml"
+  },
+  {
+    "offset": "0x154a338",
+    "va": "0x14154bd38",
+    "text": "winmain6.xml"
+  },
+  {
+    "offset": "0x154a348",
+    "va": "0x14154bd48",
+    "text": "version01\\winmain6.xml"
+  },
+  {
+    "offset": "0x154a360",
+    "va": "0x14154bd60",
+    "text": "winmain6b.xml"
+  },
+  {
+    "offset": "0x154a370",
+    "va": "0x14154bd70",
+    "text": "version01\\winmain6b.xml"
+  },
+  {
+    "offset": "0x154a6e0",
+    "va": "0x14154c0e0",
+    "text": "newboxmain.xml"
+  },
+  {
+    "offset": "0x154a6f0",
+    "va": "0x14154c0f0",
+    "text": "version01\\newboxmain.xml"
+  },
+  {
+    "offset": "0x154ada8",
+    "va": "0x14154c7a8",
+    "text": "homepetmain.xml"
+  },
+  {
+    "offset": "0x154adb8",
+    "va": "0x14154c7b8",
+    "text": "version01\\homepetmain.xml"
+  },
+  {
+    "offset": "0x154b6f8",
+    "va": "0x14154d0f8",
+    "text": "arenateammain.xml"
+  },
+  {
+    "offset": "0x154b710",
+    "va": "0x14154d110",
+    "text": "version01\\arenateammain.xml"
+  },
+  {
+    "offset": "0x154bd68",
+    "va": "0x14154d768",
+    "text": "skillrune_main.xml"
+  },
+  {
+    "offset": "0x154bd80",
+    "va": "0x14154d780",
+    "text": "version01\\skillrune_main.xml"
+  },
+  {
+    "offset": "0x154c7c0",
+    "va": "0x14154e1c0",
+    "text": "simulatormain.xml"
+  },
+  {
+    "offset": "0x154c7d8",
+    "va": "0x14154e1d8",
+    "text": "version01\\simulatormain.xml"
+  },
+  {
+    "offset": "0x154c998",
+    "va": "0x14154e398",
+    "text": "simulatorsoul_sub.xml"
+  },
+  {
+    "offset": "0x154c9b0",
+    "va": "0x14154e3b0",
+    "text": "version01\\simulatorsoul_sub.xml"
+  },
+  {
+    "offset": "0x154c9d0",
+    "va": "0x14154e3d0",
+    "text": "simulatorastrolabe.xml"
+  },
+  {
+    "offset": "0x154c9e8",
+    "va": "0x14154e3e8",
+    "text": "version01\\simulatorastrolabe.xml"
+  },
+  {
+    "offset": "0x154cfe0",
+    "va": "0x14154e9e0",
+    "text": "simulatorhelpastrolabe.xml"
+  },
+  {
+    "offset": "0x154d000",
+    "va": "0x14154ea00",
+    "text": "version01\\simulatorhelpastrolabe.xml"
+  },
+  {
+    "offset": "0x154e6e8",
+    "va": "0x1415500e8",
+    "text": "guildhelpmain.xml"
+  },
+  {
+    "offset": "0x154e700",
+    "va": "0x141550100",
+    "text": "version01\\guildhelpmain.xml"
+  },
+  {
+    "offset": "0x154e758",
+    "va": "0x141550158",
+    "text": "guildhelpmainget.xml"
+  },
+  {
+    "offset": "0x154e770",
+    "va": "0x141550170",
+    "text": "version01\\guildhelpmainget.xml"
+  },
+  {
+    "offset": "0x154e790",
+    "va": "0x141550190",
+    "text": "guildhelpmaincost.xml"
+  },
+  {
+    "offset": "0x154e7a8",
+    "va": "0x1415501a8",
+    "text": "version01\\guildhelpmaincost.xml"
+  },
+  {
+    "offset": "0x154e970",
+    "va": "0x141550370",
+    "text": "manual_main.xml"
+  },
+  {
+    "offset": "0x154e980",
+    "va": "0x141550380",
+    "text": "version01\\manual_main.xml"
+  },
+  {
+    "offset": "0x154f198",
+    "va": "0x141550b98",
+    "text": "guildpvpmain.xml"
+  },
+  {
+    "offset": "0x154f1b0",
+    "va": "0x141550bb0",
+    "text": "version01\\guildpvpmain.xml"
+  },
+  {
+    "offset": "0x154f1d0",
+    "va": "0x141550bd0",
+    "text": "guildpvpredteammain.xml"
+  },
+  {
+    "offset": "0x154f1e8",
+    "va": "0x141550be8",
+    "text": "version01\\guildpvpredteammain.xml"
+  },
+  {
+    "offset": "0x154f210",
+    "va": "0x141550c10",
+    "text": "guildpvpblueteammain.xml"
+  },
+  {
+    "offset": "0x154f230",
+    "va": "0x141550c30",
+    "text": "version01\\guildpvpblueteammain.xml"
+  },
+  {
+    "offset": "0x154fc50",
+    "va": "0x141551650",
+    "text": "newguidemain_sublist.xml"
+  },
+  {
+    "offset": "0x154fc70",
+    "va": "0x141551670",
+    "text": "version01\\newguidemain_sublist.xml"
+  },
+  {
+    "offset": "0x154fc98",
+    "va": "0x141551698",
+    "text": "newguidemain_sub.xml"
+  },
+  {
+    "offset": "0x154fcb0",
+    "va": "0x1415516b0",
+    "text": "version01\\newguidemain_sub.xml"
+  },
+  {
+    "offset": "0x154fcd0",
+    "va": "0x1415516d0",
+    "text": "newguidemain_sublist2.xml"
+  },
+  {
+    "offset": "0x154fcf0",
+    "va": "0x1415516f0",
+    "text": "version01\\newguidemain_sublist2.xml"
+  },
+  {
+    "offset": "0x154fd18",
+    "va": "0x141551718",
+    "text": "version01\\newguidemain_sub2.xml"
+  },
+  {
+    "offset": "0x154fd38",
+    "va": "0x141551738",
+    "text": "newguidemain.xml"
+  },
+  {
+    "offset": "0x154fd50",
+    "va": "0x141551750",
+    "text": "version01\\newguidemain.xml"
+  },
+  {
+    "offset": "0x154fe08",
+    "va": "0x141551808",
+    "text": "equipsoul_refresh.xml"
+  },
+  {
+    "offset": "0x154fe20",
+    "va": "0x141551820",
+    "text": "version01\\equipsoul_refresh.xml"
+  },
+  {
+    "offset": "0x154fe40",
+    "va": "0x141551840",
+    "text": "equipsoul_detect.xml"
+  },
+  {
+    "offset": "0x154fe58",
+    "va": "0x141551858",
+    "text": "version01\\equipsoul_detect.xml"
+  },
+  {
+    "offset": "0x154fe78",
+    "va": "0x141551878",
+    "text": "equipsoul_transfer.xml"
+  },
+  {
+    "offset": "0x154fe90",
+    "va": "0x141551890",
+    "text": "version01\\equipsoul_transfer.xml"
+  },
+  {
+    "offset": "0x154feb8",
+    "va": "0x1415518b8",
+    "text": "equipsoul_settle.xml"
+  },
+  {
+    "offset": "0x154fed0",
+    "va": "0x1415518d0",
+    "text": "version01\\equipsoul_settle.xml"
+  },
+  {
+    "offset": "0x154fef0",
+    "va": "0x1415518f0",
+    "text": "equipsoul_spirit.xml"
+  },
+  {
+    "offset": "0x154ff08",
+    "va": "0x141551908",
+    "text": "version01\\equipsoul_spirit.xml"
+  },
+  {
+    "offset": "0x1550060",
+    "va": "0x141551a60",
+    "text": "equipsoul_resolve.xml"
+  },
+  {
+    "offset": "0x1550078",
+    "va": "0x141551a78",
+    "text": "version01\\equipsoul_resolve.xml"
+  },
+  {
+    "offset": "0x15501b8",
+    "va": "0x141551bb8",
+    "text": "storytaskmain.xml"
+  },
+  {
+    "offset": "0x15501d0",
+    "va": "0x141551bd0",
+    "text": "version01\\storytaskmain.xml"
+  },
+  {
+    "offset": "0x15505f0",
+    "va": "0x141551ff0",
+    "text": "mainstance.xml"
+  },
+  {
+    "offset": "0x1550600",
+    "va": "0x141552000",
+    "text": "version01\\mainstance.xml"
+  },
+  {
+    "offset": "0x1550788",
+    "va": "0x141552188",
+    "text": "couplemain.xml"
+  },
+  {
+    "offset": "0x1550798",
+    "va": "0x141552198",
+    "text": "version01\\couplemain.xml"
+  },
+  {
+    "offset": "0x1550860",
+    "va": "0x141552260",
+    "text": "maidentity.xml"
+  },
+  {
+    "offset": "0x1550870",
+    "va": "0x141552270",
+    "text": "version01\\maidentity.xml"
+  },
+  {
+    "offset": "0x1550a50",
+    "va": "0x141552450",
+    "text": "simulatorequipsoul_sub.xml"
+  },
+  {
+    "offset": "0x1550a70",
+    "va": "0x141552470",
+    "text": "version01\\simulatorequipsoul_sub.xml"
+  },
+  {
+    "offset": "0x1550d98",
+    "va": "0x141552798",
+    "text": "winmain7.xml"
+  },
+  {
+    "offset": "0x1550da8",
+    "va": "0x1415527a8",
+    "text": "version01\\winmain7.xml"
+  },
+  {
+    "offset": "0x1550dc0",
+    "va": "0x1415527c0",
+    "text": "winmain7b.xml"
+  },
+  {
+    "offset": "0x1550dd0",
+    "va": "0x1415527d0",
+    "text": "version01\\winmain7b.xml"
+  },
+  {
+    "offset": "0x1550f48",
+    "va": "0x141552948",
+    "text": "continuousmain.xml"
+  },
+  {
+    "offset": "0x1550f60",
+    "va": "0x141552960",
+    "text": "version01\\continuousmain.xml"
+  },
+  {
+    "offset": "0x15512f8",
+    "va": "0x141552cf8",
+    "text": "faces_new\\custom_main.xml"
+  },
+  {
+    "offset": "0x1551318",
+    "va": "0x141552d18",
+    "text": "version01\\faces_new\\custom_main.xml"
+  },
+  {
+    "offset": "0x1551390",
+    "va": "0x141552d90",
+    "text": "faces_new\\face_main.xml"
+  },
+  {
+    "offset": "0x15513a8",
+    "va": "0x141552da8",
+    "text": "version01\\faces_new\\face_main.xml"
+  },
+  {
+    "offset": "0x15513d0",
+    "va": "0x141552dd0",
+    "text": "faces_new\\body_main.xml"
+  },
+  {
+    "offset": "0x15513e8",
+    "va": "0x141552de8",
+    "text": "version01\\faces_new\\body_main.xml"
+  },
+  {
+    "offset": "0x1551410",
+    "va": "0x141552e10",
+    "text": "faces_new\\default_main.xml"
+  },
+  {
+    "offset": "0x1551430",
+    "va": "0x141552e30",
+    "text": "version01\\faces_new\\default_main.xml"
+  },
+  {
+    "offset": "0x15515a0",
+    "va": "0x141552fa0",
+    "text": "faces_new\\precustomize_main.xml"
+  },
+  {
+    "offset": "0x15515c0",
+    "va": "0x141552fc0",
+    "text": "version01\\faces_new\\precustomize_main.xml"
+  },
+  {
+    "offset": "0x15525c0",
+    "va": "0x141553fc0",
+    "text": "faces_new\\makeup_main.xml"
+  },
+  {
+    "offset": "0x15525e0",
+    "va": "0x141553fe0",
+    "text": "version01\\faces_new\\makeup_main.xml"
+  },
+  {
+    "offset": "0x1552948",
+    "va": "0x141554348",
+    "text": "faces_new\\hair_main.xml"
+  },
+  {
+    "offset": "0x1552960",
+    "va": "0x141554360",
+    "text": "version01\\faces_new\\hair_main.xml"
+  },
+  {
+    "offset": "0x1552e10",
+    "va": "0x141554810",
+    "text": "redbookmain.xml"
+  },
+  {
+    "offset": "0x1552e20",
+    "va": "0x141554820",
+    "text": "version01\\redbookmain.xml"
+  },
+  {
+    "offset": "0x1552fb8",
+    "va": "0x1415549b8",
+    "text": "return_main.xml"
+  },
+  {
+    "offset": "0x1552fc8",
+    "va": "0x1415549c8",
+    "text": "version01\\return_main.xml"
+  },
+  {
+    "offset": "0x1553100",
+    "va": "0x141554b00",
+    "text": "campmain.xml"
+  },
+  {
+    "offset": "0x1553110",
+    "va": "0x141554b10",
+    "text": "version01\\campmain.xml"
+  },
+  {
+    "offset": "0x1553128",
+    "va": "0x141554b28",
+    "text": "campmain_help1.xml"
+  },
+  {
+    "offset": "0x1553140",
+    "va": "0x141554b40",
+    "text": "version01\\campmain_help1.xml"
+  },
+  {
+    "offset": "0x1553160",
+    "va": "0x141554b60",
+    "text": "campmain_help2.xml"
+  },
+  {
+    "offset": "0x1553178",
+    "va": "0x141554b78",
+    "text": "version01\\campmain_help2.xml"
+  },
+  {
+    "offset": "0x1553198",
+    "va": "0x141554b98",
+    "text": "campmain_help3.xml"
+  },
+  {
+    "offset": "0x15531b0",
+    "va": "0x141554bb0",
+    "text": "version01\\campmain_help3.xml"
+  },
+  {
+    "offset": "0x15531d0",
+    "va": "0x141554bd0",
+    "text": "campmain_help4.xml"
+  },
+  {
+    "offset": "0x15531e8",
+    "va": "0x141554be8",
+    "text": "version01\\campmain_help4.xml"
+  },
+  {
+    "offset": "0x1553208",
+    "va": "0x141554c08",
+    "text": "campmain_help5.xml"
+  },
+  {
+    "offset": "0x1553220",
+    "va": "0x141554c20",
+    "text": "version01\\campmain_help5.xml"
+  },
+  {
+    "offset": "0x15532e8",
+    "va": "0x141554ce8",
+    "text": "medal_main_sub.xml"
+  },
+  {
+    "offset": "0x1553300",
+    "va": "0x141554d00",
+    "text": "version01\\medal_main_sub.xml"
+  },
+  {
+    "offset": "0x1553320",
+    "va": "0x141554d20",
+    "text": "medal_main.xml"
+  },
+  {
+    "offset": "0x1553330",
+    "va": "0x141554d30",
+    "text": "version01\\medal_main.xml"
+  },
+  {
+    "offset": "0x1553978",
+    "va": "0x141555378",
+    "text": "simulatormedal_main_sub.xml"
+  },
+  {
+    "offset": "0x1553998",
+    "va": "0x141555398",
+    "text": "version01\\simulatormedal_main_sub.xml"
+  },
+  {
+    "offset": "0x15539c0",
+    "va": "0x1415553c0",
+    "text": "simulatormedal_main.xml"
+  },
+  {
+    "offset": "0x15539d8",
+    "va": "0x1415553d8",
+    "text": "version01\\simulatormedal_main.xml"
+  },
+  {
+    "offset": "0x1553ec8",
+    "va": "0x1415558c8",
+    "text": "simulatorhelpequipsoul.xml"
+  },
+  {
+    "offset": "0x1553ee8",
+    "va": "0x1415558e8",
+    "text": "version01\\simulatorhelpequipsoul.xml"
+  },
+  {
+    "offset": "0x1553ff8",
+    "va": "0x1415559f8",
+    "text": "acrossservermatchmain.xml"
+  },
+  {
+    "offset": "0x1554018",
+    "va": "0x141555a18",
+    "text": "version01\\acrossservermatchmain.xml"
+  },
+  {
+    "offset": "0x1554270",
+    "va": "0x141555c70",
+    "text": "collectionmain.xml"
+  },
+  {
+    "offset": "0x1554288",
+    "va": "0x141555c88",
+    "text": "version01\\collectionmain.xml"
+  },
+  {
+    "offset": "0x15542a8",
+    "va": "0x141555ca8",
+    "text": "collection_clothesmain.xml"
+  },
+  {
+    "offset": "0x15542c8",
+    "va": "0x141555cc8",
+    "text": "version01\\collection_clothesmain.xml"
+  },
+  {
+    "offset": "0x1554b90",
+    "va": "0x141556590",
+    "text": "collection_carnivalmain.xml"
+  },
+  {
+    "offset": "0x1554bb0",
+    "va": "0x1415565b0",
+    "text": "version01\\collection_carnivalmain.xml"
+  },
+  {
+    "offset": "0x1554bd8",
+    "va": "0x1415565d8",
+    "text": "collection_planemain.xml"
+  },
+  {
+    "offset": "0x1554bf8",
+    "va": "0x1415565f8",
+    "text": "version01\\collection_planemain.xml"
+  },
+  {
+    "offset": "0x15551e0",
+    "va": "0x141556be0",
+    "text": "servant_main.xml"
+  },
+  {
+    "offset": "0x15551f8",
+    "va": "0x141556bf8",
+    "text": "version01\\servant_main.xml"
+  },
+  {
+    "offset": "0x15559b0",
+    "va": "0x1415573b0",
+    "text": "commeratebook\\anniversary_main.xml"
+  },
+  {
+    "offset": "0x15559d8",
+    "va": "0x1415573d8",
+    "text": "version01\\commeratebook\\anniversary_main.xml"
+  },
+  {
+    "offset": "0x1556500",
+    "va": "0x141557f00",
+    "text": "newserver_main.xml"
+  },
+  {
+    "offset": "0x1556518",
+    "va": "0x141557f18",
+    "text": "version01\\newserver_main.xml"
+  },
+  {
+    "offset": "0x15566e0",
+    "va": "0x1415580e0",
+    "text": "guildpower_main.xml"
+  },
+  {
+    "offset": "0x15566f8",
+    "va": "0x1415580f8",
+    "text": "version01\\guildpower_main.xml"
+  },
+  {
+    "offset": "0x1556718",
+    "va": "0x141558118",
+    "text": "guildpowerhelp_main.xml"
+  },
+  {
+    "offset": "0x1556730",
+    "va": "0x141558130",
+    "text": "version01\\guildpowerhelp_main.xml"
+  },
+  {
+    "offset": "0x1556e58",
+    "va": "0x141558858",
+    "text": "springfestival_main.xml"
+  },
+  {
+    "offset": "0x1556e70",
+    "va": "0x141558870",
+    "text": "version01\\springfestival_main.xml"
+  },
+  {
+    "offset": "0x1556f28",
+    "va": "0x141558928",
+    "text": "activemain.xml"
+  },
+  {
+    "offset": "0x1556f38",
+    "va": "0x141558938",
+    "text": "version01\\activemain.xml"
+  },
+  {
+    "offset": "0x1557098",
+    "va": "0x141558a98",
+    "text": "herobookmain_1.xml"
+  },
+  {
+    "offset": "0x15570b0",
+    "va": "0x141558ab0",
+    "text": "version01\\herobookmain_1.xml"
+  },
+  {
+    "offset": "0x15570d0",
+    "va": "0x141558ad0",
+    "text": "herobookmain_2.xml"
+  },
+  {
+    "offset": "0x15570e8",
+    "va": "0x141558ae8",
+    "text": "version01\\herobookmain_2.xml"
+  },
+  {
+    "offset": "0x1557108",
+    "va": "0x141558b08",
+    "text": "herobookmain_3.xml"
+  },
+  {
+    "offset": "0x1557120",
+    "va": "0x141558b20",
+    "text": "version01\\herobookmain_3.xml"
+  },
+  {
+    "offset": "0x1557140",
+    "va": "0x141558b40",
+    "text": "herobookmain_4.xml"
+  },
+  {
+    "offset": "0x1557158",
+    "va": "0x141558b58",
+    "text": "version01\\herobookmain_4.xml"
+  },
+  {
+    "offset": "0x1557178",
+    "va": "0x141558b78",
+    "text": "herobookmain_5.xml"
+  },
+  {
+    "offset": "0x1557190",
+    "va": "0x141558b90",
+    "text": "version01\\herobookmain_5.xml"
+  },
+  {
+    "offset": "0x15571b0",
+    "va": "0x141558bb0",
+    "text": "herobookmain_6.xml"
+  },
+  {
+    "offset": "0x15571c8",
+    "va": "0x141558bc8",
+    "text": "version01\\herobookmain_6.xml"
+  },
+  {
+    "offset": "0x1557a20",
+    "va": "0x141559420",
+    "text": "astrolabe_choose.xml"
+  },
+  {
+    "offset": "0x1557a38",
+    "va": "0x141559438",
+    "text": "version01\\astrolabe_choose.xml"
+  },
+  {
+    "offset": "0x1557b70",
+    "va": "0x141559570",
+    "text": "newreturn_main.xml"
+  },
+  {
+    "offset": "0x1557b88",
+    "va": "0x141559588",
+    "text": "version01\\newreturn_main.xml"
+  },
+  {
+    "offset": "0x1558088",
+    "va": "0x141559a88",
+    "text": "lowpolyfaces_new\\lowcustom_main.xml"
+  },
+  {
+    "offset": "0x15580b0",
+    "va": "0x141559ab0",
+    "text": "version01\\lowpolyfaces_new\\lowcustom_main.xml"
+  },
+  {
+    "offset": "0x15581a0",
+    "va": "0x141559ba0",
+    "text": "lowpolyfaces_new\\lowprecustomize_main.xml"
+  },
+  {
+    "offset": "0x15581d0",
+    "va": "0x141559bd0",
+    "text": "version01\\lowpolyfaces_new\\lowprecustomize_main.xml"
+  },
+  {
+    "offset": "0x1558208",
+    "va": "0x141559c08",
+    "text": "lowpolyfaces_new\\lowdefault_main.xml"
+  },
+  {
+    "offset": "0x1558230",
+    "va": "0x141559c30",
+    "text": "version01\\lowpolyfaces_new\\lowdefault_main.xml"
+  },
+  {
+    "offset": "0x1558398",
+    "va": "0x141559d98",
+    "text": "lowpolyfaces_new\\lowbody_main.xml"
+  },
+  {
+    "offset": "0x15583c0",
+    "va": "0x141559dc0",
+    "text": "version01\\lowpolyfaces_new\\lowbody_main.xml"
+  },
+  {
+    "offset": "0x15583f0",
+    "va": "0x141559df0",
+    "text": "lowpolyfaces_new\\lowface_main.xml"
+  },
+  {
+    "offset": "0x1558418",
+    "va": "0x141559e18",
+    "text": "version01\\lowpolyfaces_new\\lowface_main.xml"
+  },
+  {
+    "offset": "0x1559028",
+    "va": "0x14155aa28",
+    "text": "lowpolyfaces_new\\lowhair_main.xml"
+  },
+  {
+    "offset": "0x1559050",
+    "va": "0x14155aa50",
+    "text": "version01\\lowpolyfaces_new\\lowhair_main.xml"
+  },
+  {
+    "offset": "0x15590e8",
+    "va": "0x14155aae8",
+    "text": "lowpolyfaces_new\\lowmakeup_main.xml"
+  },
+  {
+    "offset": "0x1559110",
+    "va": "0x14155ab10",
+    "text": "version01\\lowpolyfaces_new\\lowmakeup_main.xml"
+  },
+  {
+    "offset": "0x1559668",
+    "va": "0x14155b068",
+    "text": "arenamain.xml"
+  },
+  {
+    "offset": "0x1559678",
+    "va": "0x14155b078",
+    "text": "version01\\arenamain.xml"
+  },
+  {
+    "offset": "0x1559690",
+    "va": "0x14155b090",
+    "text": "arenamain_sub2.xml"
+  },
+  {
+    "offset": "0x15596a8",
+    "va": "0x14155b0a8",
+    "text": "version01\\arenamain_sub2.xml"
+  },
+  {
+    "offset": "0x15596c8",
+    "va": "0x14155b0c8",
+    "text": "arenamain_sub1.xml"
+  },
+  {
+    "offset": "0x15596e0",
+    "va": "0x14155b0e0",
+    "text": "version01\\arenamain_sub1.xml"
+  },
+  {
+    "offset": "0x155ada8",
+    "va": "0x14155c7a8",
+    "text": "pangumain1.xml"
+  },
+  {
+    "offset": "0x155adb8",
+    "va": "0x14155c7b8",
+    "text": "version01\\pangumain1.xml"
+  },
+  {
+    "offset": "0x155af08",
+    "va": "0x14155c908",
+    "text": "pangu_submeridians.xml"
+  },
+  {
+    "offset": "0x155af20",
+    "va": "0x14155c920",
+    "text": "version01\\pangu_submeridians.xml"
+  },
+  {
+    "offset": "0x155af48",
+    "va": "0x14155c948",
+    "text": "pangu_submeridians_sub.xml"
+  },
+  {
+    "offset": "0x155af68",
+    "va": "0x14155c968",
+    "text": "version01\\pangu_submeridians_sub.xml"
+  },
+  {
+    "offset": "0x155afc8",
+    "va": "0x14155c9c8",
+    "text": "pangumain_exchange.xml"
+  },
+  {
+    "offset": "0x155afe0",
+    "va": "0x14155c9e0",
+    "text": "version01\\pangumain_exchange.xml"
+  },
+  {
+    "offset": "0x155b348",
+    "va": "0x14155cd48",
+    "text": "pangumain_achievement.xml"
+  },
+  {
+    "offset": "0x155b368",
+    "va": "0x14155cd68",
+    "text": "version01\\pangumain_achievement.xml"
+  },
+  {
+    "offset": "0x155b390",
+    "va": "0x14155cd90",
+    "text": "pangumain_achievementlist.xml"
+  },
+  {
+    "offset": "0x155b3b0",
+    "va": "0x14155cdb0",
+    "text": "version01\\pangumain_achievementlist.xml"
+  },
+  {
+    "offset": "0x155b3d8",
+    "va": "0x14155cdd8",
+    "text": "pangumain_achievementlist_sub.xml"
+  },
+  {
+    "offset": "0x155b400",
+    "va": "0x14155ce00",
+    "text": "version01\\pangumain_achievementlist_sub.xml"
+  },
+  {
+    "offset": "0x155b5c0",
+    "va": "0x14155cfc0",
+    "text": "pangumain_market.xml"
+  },
+  {
+    "offset": "0x155b5d8",
+    "va": "0x14155cfd8",
+    "text": "version01\\pangumain_market.xml"
+  },
+  {
+    "offset": "0x155b788",
+    "va": "0x14155d188",
+    "text": "pangumain_backpack.xml"
+  },
+  {
+    "offset": "0x155b7a0",
+    "va": "0x14155d1a0",
+    "text": "version01\\pangumain_backpack.xml"
+  },
+  {
+    "offset": "0x155b7c8",
+    "va": "0x14155d1c8",
+    "text": "pangumain_backpack1.xml"
+  },
+  {
+    "offset": "0x155b7e0",
+    "va": "0x14155d1e0",
+    "text": "version01\\pangumain_backpack1.xml"
+  },
+  {
+    "offset": "0x155b808",
+    "va": "0x14155d208",
+    "text": "pangumain_backpack2.xml"
+  },
+  {
+    "offset": "0x155b820",
+    "va": "0x14155d220",
+    "text": "version01\\pangumain_backpack2.xml"
+  },
+  {
+    "offset": "0x155b890",
+    "va": "0x14155d290",
+    "text": "pangumain_backpack2_sub.xml"
+  },
+  {
+    "offset": "0x155b8b0",
+    "va": "0x14155d2b0",
+    "text": "version01\\pangumain_backpack2_sub.xml"
+  },
+  {
+    "offset": "0x155b9b8",
+    "va": "0x14155d3b8",
+    "text": "pangumain2.xml"
+  },
+  {
+    "offset": "0x155b9c8",
+    "va": "0x14155d3c8",
+    "text": "version01\\pangumain2.xml"
+  },
+  {
+    "offset": "0x155c530",
+    "va": "0x14155df30",
+    "text": "profilermain.xml"
+  },
+  {
+    "offset": "0x155c548",
+    "va": "0x14155df48",
+    "text": "version01\\profilermain.xml"
+  },
+  {
+    "offset": "0x155c900",
+    "va": "0x14155e300",
+    "text": "towerchallenge.xml"
+  },
+  {
+    "offset": "0x155c918",
+    "va": "0x14155e318",
+    "text": "version01\\towerchallenge.xml"
+  },
+  {
+    "offset": "0x155c938",
+    "va": "0x14155e338",
+    "text": "towerchallenge_minibtn.xml"
+  },
+  {
+    "offset": "0x155c958",
+    "va": "0x14155e358",
+    "text": "version01\\towerchallenge_minibtn.xml"
+  },
+  {
+    "offset": "0x155c980",
+    "va": "0x14155e380",
+    "text": "towerchallenge_skiptip.xml"
+  },
+  {
+    "offset": "0x155c9a0",
+    "va": "0x14155e3a0",
+    "text": "version01\\towerchallenge_skiptip.xml"
+  },
+  {
+    "offset": "0x155c9c8",
+    "va": "0x14155e3c8",
+    "text": "towerchallengerewardlist.xml"
+  },
+  {
+    "offset": "0x155c9e8",
+    "va": "0x14155e3e8",
+    "text": "version01\\towerchallengerewardlist.xml"
+  },
+  {
+    "offset": "0x155ca10",
+    "va": "0x14155e410",
+    "text": "towerchallenge_result.xml"
+  },
+  {
+    "offset": "0x155ca30",
+    "va": "0x14155e430",
+    "text": "version01\\towerchallenge_result.xml"
+  },
+  {
+    "offset": "0x155e708",
+    "va": "0x141560108",
+    "text": "Win_NewGuideMain_Sub2"
+  },
+  {
+    "offset": "0x1561b20",
+    "va": "0x141563520",
+    "text": "Win_herobookMain_%d"
+  },
+  {
+    "offset": "0x1562360",
+    "va": "0x141563d60",
+    "text": "CECHighPolyCustomizeMediator::OnCommandFaceMainCheckHairpin: failed to load hair model"
+  },
+  {
+    "offset": "0x1579648",
+    "va": "0x14157b048",
+    "text": "CECIvtrAstrolabe::SetItemInfo, data read error (%d)"
+  },
+  {
+    "offset": "0x158a088",
+    "va": "0x14158ba88",
+    "text": "Win_PvpHelpRuleDefenseTower"
+  },
+  {
+    "offset": "0x158a0a8",
+    "va": "0x14158baa8",
+    "text": "Btn_DefenseTower"
+  },
+  {
+    "offset": "0x158b188",
+    "va": "0x14158cb88",
+    "text": "Win_ContinousMain"
+  },
+  {
+    "offset": "0x158dea8",
+    "va": "0x14158f8a8",
+    "text": "Win_GuildPVPMain"
+  },
+  {
+    "offset": "0x15909e8",
+    "va": "0x1415923e8",
+    "text": "Win_Pangumain_market"
+  },
+  {
+    "offset": "0x1590a00",
+    "va": "0x141592400",
+    "text": "Win_Pangumain_exchange"
+  },
+  {
+    "offset": "0x15996c0",
+    "va": "0x14159b0c0",
+    "text": "ReviveInTown"
+  },
+  {
+    "offset": "0x159d678",
+    "va": "0x14159f078",
+    "text": "get_soul_power"
+  },
+  {
+    "offset": "0x15a0650",
+    "va": "0x1415a2050",
+    "text": "Win_ReturnMain"
+  },
+  {
+    "offset": "0x15a1998",
+    "va": "0x1415a3398",
+    "text": "Cursors\\soul.cur"
+  },
+  {
+    "offset": "0x15a5038",
+    "va": "0x1415a6a38",
+    "text": "PROTOCOL_UPDATEREMAINTIME"
+  },
+  {
+    "offset": "0x15a5de0",
+    "va": "0x1415a77e0",
+    "text": "PROTOCOL_CHECKNEWMAIL"
+  },
+  {
+    "offset": "0x15a5df8",
+    "va": "0x1415a77f8",
+    "text": "PROTOCOL_ANNOUNCENEWMAIL"
+  },
+  {
+    "offset": "0x15a5e18",
+    "va": "0x1415a7818",
+    "text": "PROTOCOL_GETMAILLIST"
+  },
+  {
+    "offset": "0x15a5e30",
+    "va": "0x1415a7830",
+    "text": "PROTOCOL_GETMAIL"
+  },
+  {
+    "offset": "0x15a5e48",
+    "va": "0x1415a7848",
+    "text": "PROTOCOL_GETMAILATTACHOBJ"
+  },
+  {
+    "offset": "0x15a5e68",
+    "va": "0x1415a7868",
+    "text": "PROTOCOL_DELETEMAIL"
+  },
+  {
+    "offset": "0x15a5e80",
+    "va": "0x1415a7880",
+    "text": "PROTOCOL_PRESERVEMAIL"
+  },
+  {
+    "offset": "0x15a5e98",
+    "va": "0x1415a7898",
+    "text": "PROTOCOL_PLAYERSENDMAIL"
+  },
+  {
+    "offset": "0x15a5eb0",
+    "va": "0x1415a78b0",
+    "text": "PROTOCOL_GETMAILLIST_RE"
+  },
+  {
+    "offset": "0x15a5ec8",
+    "va": "0x1415a78c8",
+    "text": "PROTOCOL_GETMAIL_RE"
+  },
+  {
+    "offset": "0x15a5ee0",
+    "va": "0x1415a78e0",
+    "text": "PROTOCOL_GETMAILATTACHOBJ_RE"
+  },
+  {
+    "offset": "0x15a5f00",
+    "va": "0x1415a7900",
+    "text": "PROTOCOL_DELETEMAIL_RE"
+  },
+  {
+    "offset": "0x15a5f18",
+    "va": "0x1415a7918",
+    "text": "PROTOCOL_PRESERVEMAIL_RE"
+  },
+  {
+    "offset": "0x15a5f38",
+    "va": "0x1415a7938",
+    "text": "PROTOCOL_PLAYERSENDMAIL_RE"
+  },
+  {
+    "offset": "0x15a6e70",
+    "va": "0x1415a8870",
+    "text": "PROTOCOL_SENDAUMAIL"
+  },
+  {
+    "offset": "0x15a6e88",
+    "va": "0x1415a8888",
+    "text": "PROTOCOL_SENDAUMAIL_RE"
+  },
+  {
+    "offset": "0x15a7a70",
+    "va": "0x1415a9470",
+    "text": "PROTOCOL_PLAYERSENDMASSMAIL"
+  },
+  {
+    "offset": "0x15a7cc8",
+    "va": "0x1415a96c8",
+    "text": "PROTOCOL_MNGETDOMAINDATA"
+  },
+  {
+    "offset": "0x15a7ce8",
+    "va": "0x1415a96e8",
+    "text": "PROTOCOL_MNGETDOMAINDATA_RE"
+  },
+  {
+    "offset": "0x15a9980",
+    "va": "0x1415ab380",
+    "text": "PROTOCOL_LDDOMAINBATTLEENTERSUCCESSNOTICE"
+  },
+  {
+    "offset": "0x15aabd0",
+    "va": "0x1415ac5d0",
+    "text": "MERIDIANS_IMPACT"
+  },
+  {
+    "offset": "0x15aae28",
+    "va": "0x1415ac828",
+    "text": "SEND_MASS_MAIL"
+  },
+  {
+    "offset": "0x15aaec8",
+    "va": "0x1415ac8c8",
+    "text": "ASTROLABE_OPERATE_REQUEST"
+  },
+  {
+    "offset": "0x15aaf28",
+    "va": "0x1415ac928",
+    "text": "MNFACTION_GET_DOMAIN_DATA"
+  },
+  {
+    "offset": "0x15ab438",
+    "va": "0x1415ace38",
+    "text": "COSMEITC_END"
+  },
+  {
+    "offset": "0x15abc18",
+    "va": "0x1415ad618",
+    "text": "TOWER_CHALLENGE2025_OPT"
+  },
+  {
+    "offset": "0x15ad970",
+    "va": "0x1415af370",
+    "text": "MERIDIANS_NOTIFY"
+  },
+  {
+    "offset": "0x15ad988",
+    "va": "0x1415af388",
+    "text": "MERIDIANS_RESULT"
+  },
+  {
+    "offset": "0x15add00",
+    "va": "0x1415af700",
+    "text": "ASTROLABE_INFO_NOTIFY"
+  },
+  {
+    "offset": "0x15add18",
+    "va": "0x1415af718",
+    "text": "ASTROLABE_OPT_RESULT"
+  },
+  {
+    "offset": "0x15add30",
+    "va": "0x1415af730",
+    "text": "SOLO_TOWER_CHALLENGE_AWARD_NOTIFY"
+  },
+  {
+    "offset": "0x15add58",
+    "va": "0x1415af758",
+    "text": "SOLO_TOWER_CHALLENGE_OPT_RESULT"
+  },
+  {
+    "offset": "0x15add78",
+    "va": "0x1415af778",
+    "text": "SOLO_TOWER_CHALLENGE_CHALLENGING_STATE_NOTIFY"
+  },
+  {
+    "offset": "0x15adda8",
+    "va": "0x1415af7a8",
+    "text": "SOLO_TOWER_CHALLENGE_BUFF_INFO_NOTIFY"
+  },
+  {
+    "offset": "0x15ade48",
+    "va": "0x1415af848",
+    "text": "MNFACTION_RESOURCE_TOWER_STATE_INFO"
+  },
+  {
+    "offset": "0x15ade70",
+    "va": "0x1415af870",
+    "text": "MNFACTION_SWITCH_TOWER_STATE_INFO"
+  },
+  {
+    "offset": "0x15ae118",
+    "va": "0x1415afb18",
+    "text": "EXTRA_SOUL_INFO"
+  },
+  {
+    "offset": "0x15af588",
+    "va": "0x1415b0f88",
+    "text": "TOWER_CHALLENGE_2025_RESULT_NOTIFY"
+  },
+  {
+    "offset": "0x15af5b0",
+    "va": "0x1415b0fb0",
+    "text": "TOWER_CHALLENGE_2025_CMD_RESPONSE"
+  },
+  {
+    "offset": "0x15b14c8",
+    "va": "0x1415b2ec8",
+    "text": "LoadInMainThread: start load."
+  },
+  {
+    "offset": "0x15b14e8",
+    "va": "0x1415b2ee8",
+    "text": "LoadInMainThread: ornaments loaded."
+  },
+  {
+    "offset": "0x15b1510",
+    "va": "0x1415b2f10",
+    "text": "LoadInMainThread: npcs loaded."
+  },
+  {
+    "offset": "0x15b1530",
+    "va": "0x1415b2f30",
+    "text": "LoadInMainThread: players loaded."
+  },
+  {
+    "offset": "0x15b1558",
+    "va": "0x1415b2f58",
+    "text": "LoadInMainThread: apprecs loaded."
+  },
+  {
+    "offset": "0x15b1580",
+    "va": "0x1415b2f80",
+    "text": "LoadInMainThread: fxs loaded."
+  },
+  {
+    "offset": "0x15b4b10",
+    "va": "0x1415b6510",
+    "text": "c2s_CmdLeaveOrEnterOfflineWar, send cmd 220, optType %d, domain %d"
+  },
+  {
+    "offset": "0x15b54b8",
+    "va": "0x1415b6eb8",
+    "text": "main_"
+  },
+  {
+    "offset": "0x15b85e0",
+    "va": "0x1415b9fe0",
+    "text": "CECSoloTowerChallengeStateIdle"
+  },
+  {
+    "offset": "0x15b8640",
+    "va": "0x1415ba040",
+    "text": "CECSoloTowerChallengeStateChallenging"
+  },
+  {
+    "offset": "0x15b8ca8",
+    "va": "0x1415ba6a8",
+    "text": "CECSoloTowerChallengeSelectLayerStateIdle"
+  },
+  {
+    "offset": "0x15b8d50",
+    "va": "0x1415ba750",
+    "text": "CECSoloTowerChallengeSelectLayerStateGreetingNPC"
+  },
+  {
+    "offset": "0x15b8e00",
+    "va": "0x1415ba800",
+    "text": "CECSoloTowerChallengeSelectLayerStateSelectingLayer"
+  },
+  {
+    "offset": "0x15be460",
+    "va": "0x1415bfe60",
+    "text": "Invalid MeridianFreeItem as %s within %s"
+  },
+  {
+    "offset": "0x15c6b18",
+    "va": "0x1415c8518",
+    "text": "wWinMain"
+  },
+  {
+    "offset": "0x15d1d58",
+    "va": "0x1415d3758",
+    "text": "CECGameSession::ProcessNewProtocols, Invalid domain id=%d"
+  },
+  {
+    "offset": "0x15d2630",
+    "va": "0x1415d4030",
+    "text": "CECGameSession::c2s_CmdLeaveOrEnterOfflineWar, type %d, domain %d"
+  },
+  {
+    "offset": "0x15da910",
+    "va": "0x1415dc310",
+    "text": "tcp_nodelay"
+  },
+  {
+    "offset": "0x15f88ad",
+    "va": "0x1415fa2ad",
+    "text": "m_bMailToFriendsRemind"
+  },
+  {
+    "offset": "0x15f88cd",
+    "va": "0x1415fa2cd",
+    "text": "m_iMailToFriendsCheckTime"
+  },
+  {
+    "offset": "0x15f8949",
+    "va": "0x1415fa349",
+    "text": "m_bCloseMeridiansHint"
+  },
+  {
+    "offset": "0x15fff18",
+    "va": "0x141601918",
+    "text": "AwardSoloTowerChallengeScore: %d"
+  },
+  {
+    "offset": "0x16008b8",
+    "va": "0x1416022b8",
+    "text": "Tower Task: %d"
+  },
+  {
+    "offset": "0x1612f20",
+    "va": "0x141614920",
+    "text": "Christian Rap"
+  },
+  {
+    "offset": "0x16131e8",
+    "va": "0x141614be8",
+    "text": "Rhythmic Soul"
+  },
+  {
+    "offset": "0x16132d0",
+    "va": "0x141614cd0",
+    "text": "Christian Gangsta"
+  },
+  {
+    "offset": "0x1613328",
+    "va": "0x141614d28",
+    "text": "Christian Rock"
+  },
+  {
+    "offset": "0x161ee08",
+    "va": "0x141620808",
+    "text": "g_crMainLight"
+  },
+  {
+    "offset": "0x1620ca8",
+    "va": "0x1416226a8",
+    "text": "A3DSkinMan::AllocSkeletonNode, Not enough memory !"
+  },
+  {
+    "offset": "0x162f8c8",
+    "va": "0x1416312c8",
+    "text": "A3DSkinRender::AllocMeshNode, Not enough memory !"
+  },
+  {
+    "offset": "0x1632190",
+    "va": "0x141633b90",
+    "text": "Warning: the HLSL does not specify \"vs_main\" or \"ps_main\", forget it?"
+  },
+  {
+    "offset": "0x1633728",
+    "va": "0x141635128",
+    "text": "vs_Main"
+  },
+  {
+    "offset": "0x1633798",
+    "va": "0x141635198",
+    "text": "g_MainLightPos"
+  },
+  {
+    "offset": "0x16337a8",
+    "va": "0x1416351a8",
+    "text": "g_MainLightColor"
+  },
+  {
+    "offset": "0x1636e28",
+    "va": "0x141638828",
+    "text": "g_vecMainLightDir"
+  },
+  {
+    "offset": "0x163a1b0",
+    "va": "0x14163bbb0",
+    "text": "%s: Main thread ID is not updated!"
+  },
+  {
+    "offset": "0x163a1d8",
+    "va": "0x14163bbd8",
+    "text": "%s: NotInMainThread: curTID = %d, MainTID = %d"
+  },
+  {
+    "offset": "0x1643cd8",
+    "va": "0x1416456d8",
+    "text": "vs_main_tl"
+  },
+  {
+    "offset": "0x16449c0",
+    "va": "0x1416463c0",
+    "text": "A3DSkinPhysSyncDataMan::SearchDataNode, skin sync data file name collision !"
+  },
+  {
+    "offset": "0x1663de8",
+    "va": "0x1416657e8",
+    "text": "FWDialogMain"
+  },
+  {
+    "offset": "0x16829e0",
+    "va": "0x1416843e0",
+    "text": "ps_main"
+  },
+  {
+    "offset": "0x16829e8",
+    "va": "0x1416843e8",
+    "text": "vs_main"
+  },
+  {
+    "offset": "0x1682a40",
+    "va": "0x141684440",
+    "text": "ps_main_detail"
+  },
+  {
+    "offset": "0x1682ef8",
+    "va": "0x1416848f8",
+    "text": "ps_main_occ"
+  },
+  {
+    "offset": "0x1683f30",
+    "va": "0x141685930",
+    "text": "ps_main_mask"
+  },
+  {
+    "offset": "0x1687bb8",
+    "va": "0x1416895b8",
+    "text": " in main chunk"
+  },
+  {
+    "offset": "0x1687d68",
+    "va": "0x141689768",
+    "text": "main function has more than %d %s"
+  },
+  {
+    "offset": "0x1ad267c",
+    "va": "0x141ad407c",
+    "text": "__telemetry_main_invoke_trigger"
+  },
+  {
+    "offset": "0x1ad269e",
+    "va": "0x141ad409e",
+    "text": "__telemetry_main_return_trigger"
+  },
+  {
+    "offset": "0x1ad2f3e",
+    "va": "0x141ad493e",
+    "text": "_get_wide_winmain_command_line"
+  },
+  {
+    "offset": "0x1aea2a8",
+    "va": "0x141aebca8",
+    "text": "vs_main"
+  },
+  {
+    "offset": "0x1aea2b0",
+    "va": "0x141aebcb0",
+    "text": "ps_main"
+  },
+  {
+    "offset": "0x1aead52",
+    "va": "0x141aec752",
+    "text": " ___VS_OUTPUT __vs_main(___VS_INPUT Input)  {"
+  },
+  {
+    "offset": "0x1aeade9",
+    "va": "0x141aec7e9",
+    "text": "float4 __ps_main(___VS_OUTPUT Input) : COLOR0  {"
+  },
+  {
+    "offset": "0x1aeae7c",
+    "va": "0x141aec87c",
+    "text": "VertexShader = compile vs_3_0 __vs_main();"
+  },
+  {
+    "offset": "0x1aeaeab",
+    "va": "0x141aec8ab",
+    "text": " PixelShader  = compile ps_3_0 __ps_main();"
+  },
+  {
+    "offset": "0x1b57d78",
+    "va": "0x141b59778",
+    "text": ".?AVCECTowerChallengeInfoMediator@@"
+  },
+  {
+    "offset": "0x1b57e00",
+    "va": "0x141b59800",
+    "text": ".?AVCDlgTowerChallengeSkipTip@@"
+  },
+  {
+    "offset": "0x1b57eb8",
+    "va": "0x141b598b8",
+    "text": ".?AVCDlgTowerChallengeMiniBtnInfo@@"
+  },
+  {
+    "offset": "0x1b57ef0",
+    "va": "0x141b598f0",
+    "text": ".?AVCDlgTowerChallengeResultInfo@@"
+  },
+  {
+    "offset": "0x1b57f30",
+    "va": "0x141b59930",
+    "text": ".?AVQuitTowerMessageBoxHandler@?1??OnCommandBtnReturn@CDlgTowerChallengeMiniBtnInfo@@QEAAXPEBD@Z@"
+  },
+  {
+    "offset": "0x1b57ff8",
+    "va": "0x141b599f8",
+    "text": ".?AVCDlgTowerChallengeInfo@@"
+  },
+  {
+    "offset": "0x1b58080",
+    "va": "0x141b59a80",
+    "text": ".?AVCDlgTowerChallengeAwardInfoList@@"
+  },
+  {
+    "offset": "0x1b5a588",
+    "va": "0x141b5bf88",
+    "text": ".?AVCDlgActiveMain@@"
+  },
+  {
+    "offset": "0x1b5aad0",
+    "va": "0x141b5c4d0",
+    "text": ".?AVCDlgAppreciateFlyAndPetMain@@"
+  },
+  {
+    "offset": "0x1b5af08",
+    "va": "0x141b5c908",
+    "text": ".?AVCECAstrolabeMediator@@"
+  },
+  {
+    "offset": "0x1b5af38",
+    "va": "0x141b5c938",
+    "text": ".?AVCDlgAstrolabeChoose@@"
+  },
+  {
+    "offset": "0x1b5b030",
+    "va": "0x141b5ca30",
+    "text": ".?AVCDlgCollectionCarnivalMain@@"
+  },
+  {
+    "offset": "0x1b5b4f8",
+    "va": "0x141b5cef8",
+    "text": ".?AVCDlgAcrossServerMatchMain@@"
+  },
+  {
+    "offset": "0x1b5bee8",
+    "va": "0x141b5d8e8",
+    "text": ".?AVCDlgArenaMyFakeTeamMain@@"
+  },
+  {
+    "offset": "0x1b5c310",
+    "va": "0x141b5dd10",
+    "text": ".?AVCDlgAstrolabe@@"
+  },
+  {
+    "offset": "0x1b5c340",
+    "va": "0x141b5dd40",
+    "text": ".?AVAstrolabeLockedMoneyMessageBoxHandler@?1??CheckMoneyLocked@CDlgAstrolabe@@QEAAX_N@Z@"
+  },
+  {
+    "offset": "0x1b5c3b0",
+    "va": "0x141b5ddb0",
+    "text": ".?AVCECAstrolabeIncPointValueMediator@@"
+  },
+  {
+    "offset": "0x1b5c3e8",
+    "va": "0x141b5dde8",
+    "text": ".?AVCDlgAstrolabeIncPointValue@@"
+  },
+  {
+    "offset": "0x1b5c420",
+    "va": "0x141b5de20",
+    "text": ".?AVCECAstrolabeRandomAddOnMediator@@"
+  },
+  {
+    "offset": "0x1b5c458",
+    "va": "0x141b5de58",
+    "text": ".?AVCDlgAstrolabeRandomAddOn@@"
+  },
+  {
+    "offset": "0x1b5c4c8",
+    "va": "0x141b5dec8",
+    "text": ".?AVCECAstrolabeSwallowMediator@@"
+  },
+  {
+    "offset": "0x1b5c500",
+    "va": "0x141b5df00",
+    "text": ".?AVCDlgAstrolabeSwallow@@"
+  },
+  {
+    "offset": "0x1b5d308",
+    "va": "0x141b5ed08",
+    "text": ".?AVCDlgBossRushMain@@"
+  },
+  {
+    "offset": "0x1b5d420",
+    "va": "0x141b5ee20",
+    "text": ".?AVc_NodePool@?$AList2@UAuctionMessage@CDlgBShop@@AEAU12@@@"
+  },
+  {
+    "offset": "0x1b5d630",
+    "va": "0x141b5f030",
+    "text": ".?AVCDlgCampMain@@"
+  },
+  {
+    "offset": "0x1b5daa8",
+    "va": "0x141b5f4a8",
+    "text": ".?AVMovementAlongTreeNode@CDlgCampTokenTree@@"
+  },
+  {
+    "offset": "0x1b5db40",
+    "va": "0x141b5f540",
+    "text": ".?AVCECUpdateProbTimer@?3??UpdateOpenNode@CDlgCampTokenTree@@QEAAXEE@Z@"
+  },
+  {
+    "offset": "0x1b5dba0",
+    "va": "0x141b5f5a0",
+    "text": ".?AVActiveNewNodeMsgHandler@?1??OnCommandActive@CDlgCampTokenTree@@QEAAXPEBD@Z@"
+  },
+  {
+    "offset": "0x1b5dc90",
+    "va": "0x141b5f690",
+    "text": ".?AVRecallLeafMsgHandler@?1??OnCommandRecallLeafNode@CDlgCampTokenTree@@QEAAXPEBD@Z@"
+  },
+  {
+    "offset": "0x1b5e538",
+    "va": "0x141b5ff38",
+    "text": ".?AVCDlgCollectionClothesMain@@"
+  },
+  {
+    "offset": "0x1b5e690",
+    "va": "0x141b60090",
+    "text": ".?AVCDlgCollectionMain@@"
+  },
+  {
+    "offset": "0x1b5e890",
+    "va": "0x141b60290",
+    "text": ".?AVCDlgCommerateBookMain@@"
+  },
+  {
+    "offset": "0x1b5f5e8",
+    "va": "0x141b60fe8",
+    "text": ".?AVCDlgDomainCondition@@"
+  },
+  {
+    "offset": "0x1b5f7e0",
+    "va": "0x141b611e0",
+    "text": ".?AVCDlgServantMain@@"
+  },
+  {
+    "offset": "0x1b60c08",
+    "va": "0x141b62608",
+    "text": ".?AVCDlgEquipSoulBase@@"
+  },
+  {
+    "offset": "0x1b60c80",
+    "va": "0x141b62680",
+    "text": ".?AVCECEquipSoulAndSpriteMediator@@"
+  },
+  {
+    "offset": "0x1b60cb8",
+    "va": "0x141b626b8",
+    "text": ".?AVCDlgEquipSoulDetect@@"
+  },
+  {
+    "offset": "0x1b60cf0",
+    "va": "0x141b626f0",
+    "text": ".?AVEquipSoulDetectMessageBoxHandler@?4??OnCommandDetect@CDlgEquipSoulDetect@@QEAAXPEBD@Z@"
+  },
+  {
+    "offset": "0x1b60d60",
+    "va": "0x141b62760",
+    "text": ".?AVLockOrUnLockHandler@?1??OnCommandLock@CDlgEquipSoulDetect@@QEAAXPEBD@Z@"
+  },
+  {
+    "offset": "0x1b60dc0",
+    "va": "0x141b627c0",
+    "text": ".?AVEquipSoulDetectMoneyMessageBoxHandler@?1??LockOrUnlockQiHun@CDlgEquipSoulDetect@@QEAAX_NH@Z@"
+  },
+  {
+    "offset": "0x1b60e38",
+    "va": "0x141b62838",
+    "text": ".?AVCDlgEquipSoulRefresh@@"
+  },
+  {
+    "offset": "0x1b60e70",
+    "va": "0x141b62870",
+    "text": ".?AVLockOrUnLockHandler@?1??OnCommand_LockItem@CDlgEquipSoulRefresh@@QEAAXPEBD@Z@"
+  },
+  {
+    "offset": "0x1b60ee0",
+    "va": "0x141b628e0",
+    "text": ".?AVEquipSoulRefreshMoneyMessageBoxHandler@?1??LockOrUnlockQiHun@CDlgEquipSoulRefresh@@QEAAX_NH@Z@"
+  },
+  {
+    "offset": "0x1b60f58",
+    "va": "0x141b62958",
+    "text": ".?AVCDlgEquipSoulResolve@@"
+  },
+  {
+    "offset": "0x1b60fd8",
+    "va": "0x141b629d8",
+    "text": ".?AVCDlgEquipSoulSet@@"
+  },
+  {
+    "offset": "0x1b61000",
+    "va": "0x141b62a00",
+    "text": ".?AVCDlgEquipSoulSwallow@@"
+  },
+  {
+    "offset": "0x1b61030",
+    "va": "0x141b62a30",
+    "text": ".?AVSwallowAllHandler@?4??OnCommand_SwallowAll@CDlgEquipSoulSwallow@@QEAAXPEBD@Z@"
+  },
+  {
+    "offset": "0x1b610a0",
+    "va": "0x141b62aa0",
+    "text": ".?AVLockOrUnLockHandler@?1??OnCommand_LockItem@CDlgEquipSoulSwallow@@QEAAXPEBD@Z@"
+  },
+  {
+    "offset": "0x1b61110",
+    "va": "0x141b62b10",
+    "text": ".?AVSwallowItemHandler@?N@??BeginSwallow@CDlgEquipSoulSwallow@@QEAAXXZ@"
+  },
+  {
+    "offset": "0x1b61168",
+    "va": "0x141b62b68",
+    "text": ".?AVCDlgEquipSoulTransfer@@"
+  },
+  {
+    "offset": "0x1b611a0",
+    "va": "0x141b62ba0",
+    "text": ".?AVTransferHandler@?N@??OnCommand_Transfer@CDlgEquipSoulTransfer@@QEAAXPEBD@Z@"
+  },
+  {
+    "offset": "0x1b61200",
+    "va": "0x141b62c00",
+    "text": ".?AVLockOrUnLockHandler@?1??OnCommand_Lock@CDlgEquipSoulTransfer@@QEAAXPEBD@Z@"
+  },
+  {
+    "offset": "0x1b61260",
+    "va": "0x141b62c60",
+    "text": ".?AVEquipSoulTransferMoneyMessageBoxHandler@?1??LockOrUnlockQiHun@CDlgEquipSoulTransfer@@QEAAX_NH@Z@"
+  },
+  {
+    "offset": "0x1b61b70",
+    "va": "0x141b63570",
+    "text": ".?AVCDlgFactionPetMain@@"
+  },
+  {
+    "offset": "0x1b61ba0",
+    "va": "0x141b635a0",
+    "text": ".?AVPetWalkConfirmBox@?3??OnCommand_Walk@CDlgFactionPetMain@@QEAAXPEBD@Z@"
+  },
+  {
+    "offset": "0x1b61c00",
+    "va": "0x141b63600",
+    "text": ".?AVPetBlessConfirmBox@?6??OnCommand_Bless@CDlgFactionPetMain@@QEAAXPEBD@Z@"
+  },
+  {
+    "offset": "0x1b61c60",
+    "va": "0x141b63660",
+    "text": ".?AVPetChangeConfirmBox@?3??OnCommand_Change@CDlgFactionPetMain@@QEAAXPEBD@Z@"
+  },
+  {
+    "offset": "0x1b62d00",
+    "va": "0x141b64700",
+    "text": ".?AVCDlgFirstRechargeGiftMain@@"
+  },
+  {
+    "offset": "0x1b64100",
+    "va": "0x141b65b00",
+    "text": ".?AVCDlgGMViewWarMain@@"
+  },
+  {
+    "offset": "0x1b64188",
+    "va": "0x141b65b88",
+    "text": ".?AVCDlgGMViewWarTeamMain@@"
+  },
+  {
+    "offset": "0x1b64478",
+    "va": "0x141b65e78",
+    "text": ".?AVCECGuardianBeastMainMediator@@"
+  },
+  {
+    "offset": "0x1b64c48",
+    "va": "0x141b66648",
+    "text": ".?AVCDlgGuardianBeastMain@@"
+  },
+  {
+    "offset": "0x1b65498",
+    "va": "0x141b66e98",
+    "text": ".?AVCECDlgGuildpowerhelpMainMediator@@"
+  },
+  {
+    "offset": "0x1b654d0",
+    "va": "0x141b66ed0",
+    "text": ".?AVCDlgGuildpowerhelpMain@@"
+  },
+  {
+    "offset": "0x1b65e10",
+    "va": "0x141b67810",
+    "text": ".?AVCECDlgGuildpowerMainMediator@@"
+  },
+  {
+    "offset": "0x1b65e48",
+    "va": "0x141b67848",
+    "text": ".?AVCDlgGuildpowerMain@@"
+  },
+  {
+    "offset": "0x1b66118",
+    "va": "0x141b67b18",
+    "text": ".?AVCDlgHighPolyCustomizeBodyMain@@"
+  },
+  {
+    "offset": "0x1b66150",
+    "va": "0x141b67b50",
+    "text": ".?AVCDlgHighPolyCustomizeDefaultMain@@"
+  },
+  {
+    "offset": "0x1b66248",
+    "va": "0x141b67c48",
+    "text": ".?AVCDlgHighPolyCustomizeFaceMain@@"
+  },
+  {
+    "offset": "0x1b662b8",
+    "va": "0x141b67cb8",
+    "text": ".?AVCDlgHighPolyCustomizeMain@@"
+  },
+  {
+    "offset": "0x1b66348",
+    "va": "0x141b67d48",
+    "text": ".?AVCDlgHighPolyCustomizePreMain@@"
+  },
+  {
+    "offset": "0x1b66588",
+    "va": "0x141b67f88",
+    "text": ".?AVCECHomeMainMediator@@"
+  },
+  {
+    "offset": "0x1b66cf0",
+    "va": "0x141b686f0",
+    "text": ".?AVCDlgHomeMain@@"
+  },
+  {
+    "offset": "0x1b66d18",
+    "va": "0x141b68718",
+    "text": ".?AVCDlgHomeMainInfo@@"
+  },
+  {
+    "offset": "0x1b67220",
+    "va": "0x141b68c20",
+    "text": ".?AVCDlgHomeSkinMain@@"
+  },
+  {
+    "offset": "0x1b67ec0",
+    "va": "0x141b698c0",
+    "text": ".?AVCDlgHPCMakeupMain@@"
+  },
+  {
+    "offset": "0x1b68248",
+    "va": "0x141b69c48",
+    "text": ".?AVCDlgIdentifyItemMain@@"
+  },
+  {
+    "offset": "0x1b68278",
+    "va": "0x141b69c78",
+    "text": ".?AVCECCloseDlgTimer@CDlgIdentifyItemMain@@"
+  },
+  {
+    "offset": "0x1b682c0",
+    "va": "0x141b69cc0",
+    "text": ".?AVCECAward@?6??OnCommandIdentify@CDlgIdentifyItemMain@@QEAAXPEBD@Z@"
+  },
+  {
+    "offset": "0x1b68390",
+    "va": "0x141b69d90",
+    "text": ".?AVCDlgMailWrite@@"
+  },
+  {
+    "offset": "0x1b686e0",
+    "va": "0x141b6a0e0",
+    "text": ".?AVCDlgRedBookMain@@"
+  },
+  {
+    "offset": "0x1b68b70",
+    "va": "0x141b6a570",
+    "text": ".?AVCDlgLoanMain@@"
+  },
+  {
+    "offset": "0x1b68d00",
+    "va": "0x141b6a700",
+    "text": ".?AVSecondSure@?CM@??OnCommand_DownPayment@CDlgLoanMain@@QEAAXPEBD@Z@"
+  },
+  {
+    "offset": "0x1b690c0",
+    "va": "0x141b6aac0",
+    "text": ".?AVCECLotteryMainMediator@@"
+  },
+  {
+    "offset": "0x1b69150",
+    "va": "0x141b6ab50",
+    "text": ".?AVCDlgLotteryMain@@"
+  },
+  {
+    "offset": "0x1b69180",
+    "va": "0x141b6ab80",
+    "text": ".?AVUpdataUI@?1??SetBoxInfo@CDlgLotteryMain@@QEAAXXZ@"
+  },
+  {
+    "offset": "0x1b691d0",
+    "va": "0x141b6abd0",
+    "text": ".?AVUpdataUI1@?1??SetBoxInfo@CDlgLotteryMain@@QEAAXXZ@"
+  },
+  {
+    "offset": "0x1b69220",
+    "va": "0x141b6ac20",
+    "text": ".?AVUpdataUI@?1??SetBoxInfo@CDlgLotteryMain@@QEAAXV?$vector@UCardInfo@CECLotteryMain@@V?$allocator@UCardInfo@CECLotteryMain@@@std@@@std@@_N@Z@"
+  },
+  {
+    "offset": "0x1b692c0",
+    "va": "0x141b6acc0",
+    "text": ".?AVUpdataUI@?BL@??SetSomeCardInfo@CDlgLotteryMain@@QEAAXHUCardInfo@CECLotteryMain@@_N@Z@"
+  },
+  {
+    "offset": "0x1b69330",
+    "va": "0x141b6ad30",
+    "text": ".?AVUpdataUI@?1??SetSomeCardInfo@CDlgLotteryMain@@QEAAXUCardInfo@CECLotteryMain@@@Z@"
+  },
+  {
+    "offset": "0x1b69398",
+    "va": "0x141b6ad98",
+    "text": ".?AVCDlgLowPolyCustomizeBodyMain@@"
+  },
+  {
+    "offset": "0x1b693d0",
+    "va": "0x141b6add0",
+    "text": ".?AVCDlgLowPolyCustomizeDefaultMain@@"
+  },
+  {
+    "offset": "0x1b694c8",
+    "va": "0x141b6aec8",
+    "text": ".?AVCDlgLowPolyCustomizeFaceMain@@"
+  },
+  {
+    "offset": "0x1b69500",
+    "va": "0x141b6af00",
+    "text": ".?AVCDlgLowPolyCustomizeMain@@"
+  },
+  {
+    "offset": "0x1b69590",
+    "va": "0x141b6af90",
+    "text": ".?AVCDlgLowPolyCustomizePreMain@@"
+  },
+  {
+    "offset": "0x1b69a98",
+    "va": "0x141b6b498",
+    "text": ".?AVCDlgLPCMakeupMain@@"
+  },
+  {
+    "offset": "0x1b69b10",
+    "va": "0x141b6b510",
+    "text": ".?AVGMailHeader@GNET@@"
+  },
+  {
+    "offset": "0x1b69b38",
+    "va": "0x141b6b538",
+    "text": ".?AV?$RpcDataVector@VGMailHeader@GNET@@@GNET@@"
+  },
+  {
+    "offset": "0x1b69b78",
+    "va": "0x141b6b578",
+    "text": ".?AVCDlgMailList@@"
+  },
+  {
+    "offset": "0x1b69ba0",
+    "va": "0x141b6b5a0",
+    "text": ".?AV?$STLContainer@V?$vector@VGMailHeader@GNET@@V?$allocator@VGMailHeader@GNET@@@std@@@std@@@GNET@@"
+  },
+  {
+    "offset": "0x1b69c18",
+    "va": "0x141b6b618",
+    "text": ".?AVCDlgMailOption@@"
+  },
+  {
+    "offset": "0x1b69c40",
+    "va": "0x141b6b640",
+    "text": ".?AVGMail@GNET@@"
+  },
+  {
+    "offset": "0x1b69c68",
+    "va": "0x141b6b668",
+    "text": ".?AVCDlgMailRead@@"
+  },
+  {
+    "offset": "0x1b69c90",
+    "va": "0x141b6b690",
+    "text": ".?AVCDlgMailToFriends@@"
+  },
+  {
+    "offset": "0x1b69d30",
+    "va": "0x141b6b730",
+    "text": ".?AVCMailtoFriendReminder@@"
+  },
+  {
+    "offset": "0x1b69d90",
+    "va": "0x141b6b790",
+    "text": ".?AV?$SimpleClickShortcut@VCDlgMailWrite@@@CECShortcutMgr@@"
+  },
+  {
+    "offset": "0x1b69de0",
+    "va": "0x141b6b7e0",
+    "text": ".?AVSendMailMessageBoxHandler@?1??OnCommandSend@CDlgMailWrite@@QEAAXPEBD@Z@"
+  },
+  {
+    "offset": "0x1b6a238",
+    "va": "0x141b6bc38",
+    "text": ".?AVCDlgMeridians@@"
+  },
+  {
+    "offset": "0x1b6a260",
+    "va": "0x141b6bc60",
+    "text": ".?AVCDlgMeridiansImpact@@"
+  },
+  {
+    "offset": "0x1b6a4a0",
+    "va": "0x141b6bea0",
+    "text": ".?AVCECDlgNewserverMainMediator@@"
+  },
+  {
+    "offset": "0x1b6b538",
+    "va": "0x141b6cf38",
+    "text": ".?AVCDlgNewserverMain@@"
+  },
+  {
+    "offset": "0x1b6c0a8",
+    "va": "0x141b6daa8",
+    "text": ".?AVCDlgPanGuBackpackMain@@"
+  },
+  {
+    "offset": "0x1b6c600",
+    "va": "0x141b6e000",
+    "text": ".?AVCDlgPanguMainExhange@@"
+  },
+  {
+    "offset": "0x1b6c820",
+    "va": "0x141b6e220",
+    "text": ".?AVCDlgPanguLevelMain@@"
+  },
+  {
+    "offset": "0x1b6c850",
+    "va": "0x141b6e250",
+    "text": ".?AVCDlgPanguLevelMainGrowSub@@"
+  },
+  {
+    "offset": "0x1b6c880",
+    "va": "0x141b6e280",
+    "text": ".?AVCDlgPanguLevelMainGrow1Sub@@"
+  },
+  {
+    "offset": "0x1b6c8b8",
+    "va": "0x141b6e2b8",
+    "text": ".?AVCDlgPanguLevelMainGrowbonus1Sub@@"
+  },
+  {
+    "offset": "0x1b6c8f0",
+    "va": "0x141b6e2f0",
+    "text": ".?AVCDlgPanguLevelMainGrowbonus2Sub@@"
+  },
+  {
+    "offset": "0x1b6c928",
+    "va": "0x141b6e328",
+    "text": ".?AVCDlgPanguLevelMainBreakAdvancetipsSub@@"
+  },
+  {
+    "offset": "0x1b6c968",
+    "va": "0x141b6e368",
+    "text": ".?AVCDlgPanguLevelMainSpecializeSub@@"
+  },
+  {
+    "offset": "0x1b6c9a0",
+    "va": "0x141b6e3a0",
+    "text": ".?AVCDlgPanguLevelMainGrowHelpSub@@"
+  },
+  {
+    "offset": "0x1b6cb48",
+    "va": "0x141b6e548",
+    "text": ".?AVCDlgPanguMeridians@@"
+  },
+  {
+    "offset": "0x1b6eba8",
+    "va": "0x141b705a8",
+    "text": ".?AVCDlgRecallActivityMain@@"
+  },
+  {
+    "offset": "0x1b6ed88",
+    "va": "0x141b70788",
+    "text": ".?AUCallbackAfterMove@CDlgRedBookMain@@"
+  },
+  {
+    "offset": "0x1b6eea0",
+    "va": "0x141b708a0",
+    "text": ".?AUGetAwardAfterMove@?M@??OnCommandCurAward@CDlgRedBookMain@@QEAAXPEBD@Z@"
+  },
+  {
+    "offset": "0x1b6ef00",
+    "va": "0x141b70900",
+    "text": ".?AVSendAwardAllCmdHandler@?9??OnCommandAwardAll@CDlgRedBookMain@@QEAAXPEBD@Z@"
+  },
+  {
+    "offset": "0x1b6ef60",
+    "va": "0x141b70960",
+    "text": ".?AVCECHideGfx@?1??ShowOpenVipAwardGfx@CDlgRedBookMain@@QEAAX_N@Z@"
+  },
+  {
+    "offset": "0x1b6f540",
+    "va": "0x141b70f40",
+    "text": ".?AVCDlgRefluxActivityMain_2022@@"
+  },
+  {
+    "offset": "0x1b6fe08",
+    "va": "0x141b71808",
+    "text": ".?AVCDlgRuneMain@@"
+  },
+  {
+    "offset": "0x1b6fe80",
+    "va": "0x141b71880",
+    "text": ".?AV?$SimpleClickShortcut@VCDlgRuneMain@@@CECShortcutMgr@@"
+  },
+  {
+    "offset": "0x1b70f50",
+    "va": "0x141b72950",
+    "text": ".?AVCDlgSimulatorAstrolabe@@"
+  },
+  {
+    "offset": "0x1b70fa8",
+    "va": "0x141b729a8",
+    "text": ".?AVCDlgSimulatorCTMain@@"
+  },
+  {
+    "offset": "0x1b71370",
+    "va": "0x141b72d70",
+    "text": ".?AVCDlgSimulatorSoulSetting@@"
+  },
+  {
+    "offset": "0x1b71428",
+    "va": "0x141b72e28",
+    "text": ".?AVCDlgSimulatorMain@@"
+  },
+  {
+    "offset": "0x1b71658",
+    "va": "0x141b73058",
+    "text": ".?AVCDlgSimulatorSoul@@"
+  },
+  {
+    "offset": "0x1b71870",
+    "va": "0x141b73270",
+    "text": ".?AVCDlgTournamentMain@@"
+  },
+  {
+    "offset": "0x1b71e58",
+    "va": "0x141b73858",
+    "text": ".?AVCECSoloTowerChallengeAwardMediator@@"
+  },
+  {
+    "offset": "0x1b71e98",
+    "va": "0x141b73898",
+    "text": ".?AVCDlgSoloTowerChallengeAward@@"
+  },
+  {
+    "offset": "0x1b71ed0",
+    "va": "0x141b738d0",
+    "text": ".?AVCECSoloTowerChallengeConfirmMediator@@"
+  },
+  {
+    "offset": "0x1b71f10",
+    "va": "0x141b73910",
+    "text": ".?AVCDlgSoloTowerChallengeConfirm@@"
+  },
+  {
+    "offset": "0x1b71f48",
+    "va": "0x141b73948",
+    "text": ".?AVCECSoloTowerChallengeRankMediator@@"
+  },
+  {
+    "offset": "0x1b71f80",
+    "va": "0x141b73980",
+    "text": ".?AVCDlgSoloTowerChallengeRankLocal@@"
+  },
+  {
+    "offset": "0x1b71fb8",
+    "va": "0x141b739b8",
+    "text": ".?AVCDlgSoloTowerChallengeRankGlobal@@"
+  },
+  {
+    "offset": "0x1b71ff0",
+    "va": "0x141b739f0",
+    "text": ".?AVCECSoloTowerChallengeScoreCostMediator@@"
+  },
+  {
+    "offset": "0x1b72030",
+    "va": "0x141b73a30",
+    "text": ".?AVCDlgSoloTowerChallengeScoreCost@@"
+  },
+  {
+    "offset": "0x1b72068",
+    "va": "0x141b73a68",
+    "text": ".?AVCECSoloTowerChallengeSelectLayerMediator@@"
+  },
+  {
+    "offset": "0x1b720a8",
+    "va": "0x141b73aa8",
+    "text": ".?AVCDlgSoloTowerChallengeSelectLayer@@"
+  },
+  {
+    "offset": "0x1b72140",
+    "va": "0x141b73b40",
+    "text": ".?AVCECSoloTowerChallengeStateMediator@@"
+  },
+  {
+    "offset": "0x1b72180",
+    "va": "0x141b73b80",
+    "text": ".?AVCDlgSoloTowerChallengeState@@"
+  },
+  {
+    "offset": "0x1b724e0",
+    "va": "0x141b73ee0",
+    "text": ".?AVCDlgSpringFestival2021Main@@"
+  },
+  {
+    "offset": "0x1b72fd8",
+    "va": "0x141b749d8",
+    "text": ".?AVCDlgStoryBookMain@@"
+  },
+  {
+    "offset": "0x1b73b50",
+    "va": "0x141b75550",
+    "text": ".?AVCDlgTeamMain@@"
+  },
+  {
+    "offset": "0x1b74280",
+    "va": "0x141b75c80",
+    "text": ".?AVCDlgWarTokenMain@@"
+  },
+  {
+    "offset": "0x1b742e0",
+    "va": "0x141b75ce0",
+    "text": ".?AVSendBuyCmdMsgHandler@?1??SendBuyCmd@CDlgWarTokenMain@@IEAAXHD@Z@"
+  },
+  {
+    "offset": "0x1b74420",
+    "va": "0x141b75e20",
+    "text": ".?AVCDlgWarTower@@"
+  },
+  {
+    "offset": "0x1b74450",
+    "va": "0x141b75e50",
+    "text": ".?AVWarTowerMessageBoxHandler@?1??OnCommandConfirm@CDlgWarTower@@QEAAXPEBD@Z@"
+  },
+  {
+    "offset": "0x1b74700",
+    "va": "0x141b76100",
+    "text": ".?AVc_NodePool@?$AList2@UPrepostInfo@CDlgWebMyShop@@AEAU12@@@"
+  },
+  {
+    "offset": "0x1b75168",
+    "va": "0x141b76b68",
+    "text": ".?AVCECIvtrAstrolabe@@"
+  },
+  {
+    "offset": "0x1b75a90",
+    "va": "0x141b77490",
+    "text": ".?AVc_NodePool@?$AList2@PEAXPEAX@@"
+  },
+  {
+    "offset": "0x1b7a830",
+    "va": "0x141b7c230",
+    "text": ".?AVCDlgArenaAndPeakMain@@"
+  },
+  {
+    "offset": "0x1b7aed8",
+    "va": "0x141b7c8d8",
+    "text": ".?AVCECIvtrAstrolabeIncInnerPointValue@@"
+  },
+  {
+    "offset": "0x1b7af88",
+    "va": "0x141b7c988",
+    "text": ".?AVCECIvtrAstrolabeIncExp@@"
+  },
+  {
+    "offset": "0x1b7afb8",
+    "va": "0x141b7c9b8",
+    "text": ".?AVCECAstrolabeSwallowMediatorState@@"
+  },
+  {
+    "offset": "0x1b7aff0",
+    "va": "0x141b7c9f0",
+    "text": ".?AVCECAstrolabeSwallowMediatorStateNone@@"
+  },
+  {
+    "offset": "0x1b7b030",
+    "va": "0x141b7ca30",
+    "text": ".?AVCECAstrolabeSwallowMediatorStateWaitSwallowee@@"
+  },
+  {
+    "offset": "0x1b7b080",
+    "va": "0x141b7ca80",
+    "text": ".?AVCECAstrolabeSwallowMediatorStateWaitConfirmSwallowee@@"
+  },
+  {
+    "offset": "0x1b7b0d0",
+    "va": "0x141b7cad0",
+    "text": ".?AVCECAstrolabeSwallowMediatorStateWaitChoose@@"
+  },
+  {
+    "offset": "0x1b7b120",
+    "va": "0x141b7cb20",
+    "text": ".?AVCECAstrolabeSwallowMediatorStateWaitConfirm@@"
+  },
+  {
+    "offset": "0x1b7b170",
+    "va": "0x141b7cb70",
+    "text": ".?AVCECAstrolabeSwallowMediatorStateWaitServer@@"
+  },
+  {
+    "offset": "0x1b7b1c0",
+    "va": "0x141b7cbc0",
+    "text": ".?AVCECAstrolabeSwallowMediatorStateWaitServer2@@"
+  },
+  {
+    "offset": "0x1b7b230",
+    "va": "0x141b7cc30",
+    "text": ".?AVConfirmUnLockAstrolabeCallback@?1??OnSwallowLockedAstrolabe@CECAstrolabeSwallowMediator@@QEAAXH@Z@"
+  },
+  {
+    "offset": "0x1b7b2b0",
+    "va": "0x141b7ccb0",
+    "text": ".?AVUnLockAstrolabeByChangeMoneyCallback@?3??OnConfirmUnLockAstrolabe@CECAstrolabeSwallowMediator@@QEAAXH@Z@"
+  },
+  {
+    "offset": "0x1b7b620",
+    "va": "0x141b7d020",
+    "text": ".?AVc_NodePool@?$AList2@HH@@"
+  },
+  {
+    "offset": "0x1b7b6c0",
+    "va": "0x141b7d0c0",
+    "text": ".?AVc_NodePool@?$AList2@Ucmd_use_item@C2S@@AEAU12@@@"
+  },
+  {
+    "offset": "0x1b7b760",
+    "va": "0x141b7d160",
+    "text": ".?AVc_NodePool@?$AList2@VGetPlayerBriefInfo@GNET@@AEAV12@@@"
+  },
+  {
+    "offset": "0x1b7b800",
+    "va": "0x141b7d200",
+    "text": ".?AVc_NodePool@?$AList2@UpresentInfo@CECC2SCmdCache@@AEAU12@@@"
+  },
+  {
+    "offset": "0x1b7c918",
+    "va": "0x141b7e318",
+    "text": ".?AVCECDomain@@"
+  },
+  {
+    "offset": "0x1b7c938",
+    "va": "0x141b7e338",
+    "text": ".?AVCECDomainInfo@@"
+  },
+  {
+    "offset": "0x1b7c960",
+    "va": "0x141b7e360",
+    "text": ".?AVCECDomainCountryInfo@@"
+  },
+  {
+    "offset": "0x1b7c990",
+    "va": "0x141b7e390",
+    "text": ".?AVCECDomainCountry@@"
+  },
+  {
+    "offset": "0x1b7c9b8",
+    "va": "0x141b7e3b8",
+    "text": ".?AVCECDomainGuildInfo@@"
+  },
+  {
+    "offset": "0x1b7fcf0",
+    "va": "0x141b816f0",
+    "text": ".?AVCDlgAchievementMain@@"
+  },
+  {
+    "offset": "0x1b80158",
+    "va": "0x141b81b58",
+    "text": ".?AVCDlgProfilerMain@@"
+  },
+  {
+    "offset": "0x1b80180",
+    "va": "0x141b81b80",
+    "text": ".?AVCDlgItemTipMain@@"
+  },
+  {
+    "offset": "0x1b80890",
+    "va": "0x141b82290",
+    "text": ".?AVRandomAttribute@?4??OnCommand_Random@CECGuardianBeastMainMediator@@QEAAXXZ@"
+  },
+  {
+    "offset": "0x1b808f0",
+    "va": "0x141b822f0",
+    "text": ".?AVAddMatchTimes@?4??OnCommand_AddMatchTimes@CECGuardianBeastMainMediator@@QEAAXH@Z@"
+  },
+  {
+    "offset": "0x1b83a78",
+    "va": "0x141b85478",
+    "text": ".?AVCECItemPropertyAstrolabeZoomer@@"
+  },
+  {
+    "offset": "0x1b83ab0",
+    "va": "0x141b854b0",
+    "text": ".?AVCECItemPropertyAstrolabeZoomer2@@"
+  },
+  {
+    "offset": "0x1b842e0",
+    "va": "0x141b85ce0",
+    "text": ".?AVCECIvtrAstrolabeRandomAddon@@"
+  },
+  {
+    "offset": "0x1b85160",
+    "va": "0x141b86b60",
+    "text": ".?AVc_NodePool@?$AList2@VCECAttackEvent@@AEBV1@@@"
+  },
+  {
+    "offset": "0x1b85380",
+    "va": "0x141b86d80",
+    "text": ".?AVc_NodePool@?$AList2@UECMSG@@AEAU1@@@"
+  },
+  {
+    "offset": "0x1b86210",
+    "va": "0x141b87c10",
+    "text": ".?AVCECGFXShowMainDlgTimer@@"
+  },
+  {
+    "offset": "0x1b878f0",
+    "va": "0x141b892f0",
+    "text": ".?AVCECAstrolabeSimulator@@"
+  },
+  {
+    "offset": "0x1b87950",
+    "va": "0x141b89350",
+    "text": ".?AVCECMeridiansSimulator@@"
+  },
+  {
+    "offset": "0x1b89fb0",
+    "va": "0x141b8b9b0",
+    "text": ".?AV?$CECState@VCECSoloTowerChallenge@@@@"
+  },
+  {
+    "offset": "0x1b89ff0",
+    "va": "0x141b8b9f0",
+    "text": ".?AVCECSoloTowerChallengeState@@"
+  },
+  {
+    "offset": "0x1b8a028",
+    "va": "0x141b8ba28",
+    "text": ".?AVCECSoloTowerChallengeStateIdle@@"
+  },
+  {
+    "offset": "0x1b8a060",
+    "va": "0x141b8ba60",
+    "text": ".?AVCECSoloTowerChallengeStateChallenging@@"
+  },
+  {
+    "offset": "0x1b8a0a0",
+    "va": "0x141b8baa0",
+    "text": ".?AV?$CECStateComponent@VCECSoloTowerChallenge@@@@"
+  },
+  {
+    "offset": "0x1b8a0f0",
+    "va": "0x141b8baf0",
+    "text": ".?AV?$CECState@VCECSoloTowerChallengeAwardMediator@@@@"
+  },
+  {
+    "offset": "0x1b8a138",
+    "va": "0x141b8bb38",
+    "text": ".?AVCECSoloTowerChallengeAwardUIState@@"
+  },
+  {
+    "offset": "0x1b8a170",
+    "va": "0x141b8bb70",
+    "text": ".?AVCECSoloTowerChallengeUIStateShowPoker@@"
+  },
+  {
+    "offset": "0x1b8a1b0",
+    "va": "0x141b8bbb0",
+    "text": ".?AVCECSoloTowerChallengeUIStateWait@@"
+  },
+  {
+    "offset": "0x1b8a1e8",
+    "va": "0x141b8bbe8",
+    "text": ".?AVCECSoloTowerChallengeUIStateAward@@"
+  },
+  {
+    "offset": "0x1b8a220",
+    "va": "0x141b8bc20",
+    "text": ".?AVCECSoloTowerChallengeUIStateNotShow@@"
+  },
+  {
+    "offset": "0x1b8a260",
+    "va": "0x141b8bc60",
+    "text": ".?AV?$CECStateComponent@VCECSoloTowerChallengeAwardMediator@@@@"
+  },
+  {
+    "offset": "0x1b8a2b0",
+    "va": "0x141b8bcb0",
+    "text": ".?AV?$CECState@VCECSoloTowerChallengeSelectLayerMediator@@@@"
+  },
+  {
+    "offset": "0x1b8a300",
+    "va": "0x141b8bd00",
+    "text": ".?AVCECSoloTowerChallengeSelectLayerState@@"
+  },
+  {
+    "offset": "0x1b8a340",
+    "va": "0x141b8bd40",
+    "text": ".?AVCECSoloTowerChallengeSelectLayerStateIdle@@"
+  },
+  {
+    "offset": "0x1b8a380",
+    "va": "0x141b8bd80",
+    "text": ".?AVCECSoloTowerChallengeSelectLayerStateGreetingNPC@@"
+  },
+  {
+    "offset": "0x1b8a3d0",
+    "va": "0x141b8bdd0",
+    "text": ".?AVCECSoloTowerChallengeSelectLayerStateSelectingLayer@@"
+  },
+  {
+    "offset": "0x1b8a420",
+    "va": "0x141b8be20",
+    "text": ".?AV?$CECStateComponent@VCECSoloTowerChallengeSelectLayerMediator@@@@"
+  },
+  {
+    "offset": "0x1b8a480",
+    "va": "0x141b8be80",
+    "text": ".?AUSceneServiceNPCFinder@?1??FindSelectLayerNPC@CECSoloTowerChallengeSelectLayerMediator@@AEBA?AVCECSceneNPCID@@XZ@"
+  },
+  {
+    "offset": "0x1b8aae0",
+    "va": "0x141b8c4e0",
+    "text": ".?AV_Node_base@std@@"
+  },
+  {
+    "offset": "0x1b8ab08",
+    "va": "0x141b8c508",
+    "text": ".?AV_Root_node@std@@"
+  },
+  {
+    "offset": "0x1b8ab30",
+    "va": "0x141b8c530",
+    "text": ".?AV_Node_end_group@std@@"
+  },
+  {
+    "offset": "0x1b8ab60",
+    "va": "0x141b8c560",
+    "text": ".?AV_Node_assert@std@@"
+  },
+  {
+    "offset": "0x1b8ab88",
+    "va": "0x141b8c588",
+    "text": ".?AV_Node_capture@std@@"
+  },
+  {
+    "offset": "0x1b8abb0",
+    "va": "0x141b8c5b0",
+    "text": ".?AV_Node_back@std@@"
+  },
+  {
+    "offset": "0x1b8abd8",
+    "va": "0x141b8c5d8",
+    "text": ".?AV_Node_endif@std@@"
+  },
+  {
+    "offset": "0x1b8ac00",
+    "va": "0x141b8c600",
+    "text": ".?AV_Node_if@std@@"
+  },
+  {
+    "offset": "0x1b8ac28",
+    "va": "0x141b8c628",
+    "text": ".?AV_Node_rep@std@@"
+  },
+  {
+    "offset": "0x1b8ac50",
+    "va": "0x141b8c650",
+    "text": ".?AV_Node_end_rep@std@@"
+  },
+  {
+    "offset": "0x1b8ac80",
+    "va": "0x141b8c680",
+    "text": ".?AV?$_Node_class@_WV?$regex_traits@_W@std@@@std@@"
+  },
+  {
+    "offset": "0x1b8acc8",
+    "va": "0x141b8c6c8",
+    "text": ".?AV?$_Node_str@_W@std@@"
+  },
+  {
+    "offset": "0x1b8b150",
+    "va": "0x141b8cb50",
+    "text": ".?AVCefMainArgs@@"
+  },
+  {
+    "offset": "0x1b8b178",
+    "va": "0x141b8cb78",
+    "text": ".?AV?$CefStructBase@UCefMainArgsTraits@@@@"
+  },
+  {
+    "offset": "0x1b8b1b8",
+    "va": "0x141b8cbb8",
+    "text": ".?AU_cef_main_args_t@@"
+  },
+  {
+    "offset": "0x1b8beb8",
+    "va": "0x141b8d8b8",
+    "text": ".?AVLDDomainInfo@GNET@@"
+  },
+  {
+    "offset": "0x1b8ca10",
+    "va": "0x141b8e410",
+    "text": ".?AVPlayerSendMassMail@GNET@@"
+  },
+  {
+    "offset": "0x1b8d438",
+    "va": "0x141b8ee38",
+    "text": ".?AVLDDomainBattleEnterSuccessNotice@GNET@@"
+  },
+  {
+    "offset": "0x1b8d798",
+    "va": "0x141b8f198",
+    "text": ".?AVSendAUMail@GNET@@"
+  },
+  {
+    "offset": "0x1b8dbd8",
+    "va": "0x141b8f5d8",
+    "text": ".?AVCheckNewMail@GNET@@"
+  },
+  {
+    "offset": "0x1b8dc00",
+    "va": "0x141b8f600",
+    "text": ".?AVGetMail@GNET@@"
+  },
+  {
+    "offset": "0x1b8dc28",
+    "va": "0x141b8f628",
+    "text": ".?AVGetMailList@GNET@@"
+  },
+  {
+    "offset": "0x1b8dc50",
+    "va": "0x141b8f650",
+    "text": ".?AVPlayerSendMail@GNET@@"
+  },
+  {
+    "offset": "0x1b8dc80",
+    "va": "0x141b8f680",
+    "text": ".?AVGetMailAttachObj@GNET@@"
+  },
+  {
+    "offset": "0x1b8dcb0",
+    "va": "0x141b8f6b0",
+    "text": ".?AVPreserveMail@GNET@@"
+  },
+  {
+    "offset": "0x1b8dcd8",
+    "va": "0x141b8f6d8",
+    "text": ".?AVDeleteMail@GNET@@"
+  },
+  {
+    "offset": "0x1b8eef0",
+    "va": "0x141b908f0",
+    "text": ".?AVMNGetDomainData@GNET@@"
+  },
+  {
+    "offset": "0x1b90598",
+    "va": "0x141b91f98",
+    "text": ".?AVGSendAUMailRecord@GNET@@"
+  },
+  {
+    "offset": "0x1b905f8",
+    "va": "0x141b91ff8",
+    "text": ".?AVGCountryBattleDomain@GNET@@"
+  },
+  {
+    "offset": "0x1b90878",
+    "va": "0x141b92278",
+    "text": ".?AVGUniqueDataElemNode@GNET@@"
+  },
+  {
+    "offset": "0x1b90918",
+    "va": "0x141b92318",
+    "text": ".?AVMNDomainData@GNET@@"
+  },
+  {
+    "offset": "0x1b90df0",
+    "va": "0x141b927f0",
+    "text": ".?AV?$RpcDataVector@VLDDomainInfo@GNET@@@GNET@@"
+  },
+  {
+    "offset": "0x1b91140",
+    "va": "0x141b92b40",
+    "text": ".?AV?$RpcDataVector@VMNDomainData@GNET@@@GNET@@"
+  },
+  {
+    "offset": "0x1b91180",
+    "va": "0x141b92b80",
+    "text": ".?AV?$RpcDataVector@VGUniqueDataElemNode@GNET@@@GNET@@"
+  },
+  {
+    "offset": "0x1b913d0",
+    "va": "0x141b92dd0",
+    "text": ".?AV?$RpcDataVector@VGSendAUMailRecord@GNET@@@GNET@@"
+  },
+  {
+    "offset": "0x1b91aa0",
+    "va": "0x141b934a0",
+    "text": ".?AVAnnounceNewMail@GNET@@"
+  },
+  {
+    "offset": "0x1b927d8",
+    "va": "0x141b941d8",
+    "text": ".?AVGetMailList_Re@GNET@@"
+  },
+  {
+    "offset": "0x1b92808",
+    "va": "0x141b94208",
+    "text": ".?AVGetMail_Re@GNET@@"
+  },
+  {
+    "offset": "0x1b92830",
+    "va": "0x141b94230",
+    "text": ".?AVGetMailAttachObj_Re@GNET@@"
+  },
+  {
+    "offset": "0x1b92860",
+    "va": "0x141b94260",
+    "text": ".?AVDeleteMail_Re@GNET@@"
+  },
+  {
+    "offset": "0x1b92890",
+    "va": "0x141b94290",
+    "text": ".?AVPreserveMail_Re@GNET@@"
+  },
+  {
+    "offset": "0x1b928c0",
+    "va": "0x141b942c0",
+    "text": ".?AVPlayerSendMail_Re@GNET@@"
+  },
+  {
+    "offset": "0x1b92a40",
+    "va": "0x141b94440",
+    "text": ".?AVUpdateRemainTime@GNET@@"
+  },
+  {
+    "offset": "0x1b936a8",
+    "va": "0x141b950a8",
+    "text": ".?AVSendAUMail_Re@GNET@@"
+  },
+  {
+    "offset": "0x1b93d00",
+    "va": "0x141b95700",
+    "text": ".?AVMNGetDomainData_Re@GNET@@"
+  },
+  {
+    "offset": "0x1b94900",
+    "va": "0x141b96300",
+    "text": ".?AV?$STLContainer@V?$vector@VLDDomainInfo@GNET@@V?$allocator@VLDDomainInfo@GNET@@@std@@@std@@@GNET@@"
+  },
+  {
+    "offset": "0x1b94f00",
+    "va": "0x141b96900",
+    "text": ".?AV?$STLContainer@V?$vector@VMNDomainData@GNET@@V?$allocator@VMNDomainData@GNET@@@std@@@std@@@GNET@@"
+  },
+  {
+    "offset": "0x1b94f80",
+    "va": "0x141b96980",
+    "text": ".?AV?$STLContainer@V?$vector@VGUniqueDataElemNode@GNET@@V?$allocator@VGUniqueDataElemNode@GNET@@@std@@@std@@@GNET@@"
+  },
+  {
+    "offset": "0x1b95380",
+    "va": "0x141b96d80",
+    "text": ".?AV?$STLContainer@V?$vector@VGSendAUMailRecord@GNET@@V?$allocator@VGSendAUMailRecord@GNET@@@std@@@std@@@GNET@@"
+  },
+  {
+    "offset": "0x1b96240",
+    "va": "0x141b97c40",
+    "text": ".?AV?$STLContainer@V?$vector@VGCountryBattleDomain@GNET@@V?$allocator@VGCountryBattleDomain@GNET@@@std@@@std@@@GNET@@"
+  },
+  {
+    "offset": "0x1b99ca0",
+    "va": "0x141b9b6a0",
+    "text": ".?AVAstrolabeEssenceExtractor@@"
+  },
+  {
+    "offset": "0x1b9b800",
+    "va": "0x141b9d200",
+    "text": ".?AV?$APtrList@PEAUACT_NODE@A3DSMActionChannel@@@@"
+  },
+  {
+    "offset": "0x1b9b9f0",
+    "va": "0x141b9d3f0",
+    "text": ".?AV?$AList2@UTRACKNODE@A3DTrackMan@@AEAU12@@@"
+  },
+  {
+    "offset": "0x1b9ba30",
+    "va": "0x141b9d430",
+    "text": ".?AVc_NodePool@?$AList2@UTRACKNODE@A3DTrackMan@@AEAU12@@@"
+  },
+  {
+    "offset": "0x1b9cf38",
+    "va": "0x141b9e938",
+    "text": ".?AV?$APtrList@PEAUMESHNODE@A3DSkinRender@@@@"
+  },
+  {
+    "offset": "0x1b9cfc8",
+    "va": "0x141b9e9c8",
+    "text": ".?AV?$APtrArray@PEAUMESHNODE@A3DSkinRender@@@@"
+  },
+  {
+    "offset": "0x1b9d090",
+    "va": "0x141b9ea90",
+    "text": ".?AV?$APtrList@PEAUMESHNODE@A3DSkinRenderWithEffect@@@@"
+  },
+  {
+    "offset": "0x1b9d130",
+    "va": "0x141b9eb30",
+    "text": ".?AV?$APtrArray@PEAUMESHNODE@A3DSkinRenderWithEffect@@@@"
+  },
+  {
+    "offset": "0x1b9d1d0",
+    "va": "0x141b9ebd0",
+    "text": ".?AVMeshNodeSortedListPool@AlphaMeshSortHelper@@"
+  },
+  {
+    "offset": "0x1b9d220",
+    "va": "0x141b9ec20",
+    "text": ".?AV?$PoolBase@UMeshNodeSortedList@AlphaMeshSortHelper@@@@"
+  },
+  {
+    "offset": "0x1b9d270",
+    "va": "0x141b9ec70",
+    "text": ".?AVMeshNodeWrapperPool@AlphaMeshSortHelper@@"
+  },
+  {
+    "offset": "0x1b9d2b0",
+    "va": "0x141b9ecb0",
+    "text": ".?AV?$PoolBase@UMeshNodeWrapper@AlphaMeshSortHelper@@@@"
+  },
+  {
+    "offset": "0x1b9d320",
+    "va": "0x141b9ed20",
+    "text": ".?AV?$APtrArray@PEAUMESHNODE@A3DMeshSorter@@@@"
+  },
+  {
+    "offset": "0x1b9d360",
+    "va": "0x141b9ed60",
+    "text": ".?AV?$APtrList@PEAUMESHNODE@A3DMeshSorter@@@@"
+  },
+  {
+    "offset": "0x1b9dbb0",
+    "va": "0x141b9f5b0",
+    "text": ".?AV?$AList2@USTREAM_NODE@A3DTrn2StreamMan@@AEAU12@@@"
+  },
+  {
+    "offset": "0x1b9dc00",
+    "va": "0x141b9f600",
+    "text": ".?AVc_NodePool@?$AList2@USTREAM_NODE@A3DTrn2StreamMan@@AEAU12@@@"
+  },
+  {
+    "offset": "0x1b9dd28",
+    "va": "0x141b9f728",
+    "text": ".?AV?$APtrList@PEAUChannelActNode@CECModel@@@@"
+  },
+  {
+    "offset": "0x1b9dda0",
+    "va": "0x141b9f7a0",
+    "text": ".?AV?$AList2@UNODE@TrackBoneVelocity@@AEAU12@@@"
+  },
+  {
+    "offset": "0x1b9dde0",
+    "va": "0x141b9f7e0",
+    "text": ".?AVc_NodePool@?$AList2@UNODE@TrackBoneVelocity@@AEAU12@@@"
+  },
+  {
+    "offset": "0x1b9f7d0",
+    "va": "0x141ba11d0",
+    "text": ".?AVPhysD6JointDriveInfo@@"
+  },
+  {
+    "offset": "0x1ba1640",
+    "va": "0x141ba3040",
+    "text": ".?AVc_NodePool@?$AList2@VCWndManager@@AEAV1@@@"
+  },
+  {
+    "offset": "0x1ba1ef0",
+    "va": "0x141ba38f0",
+    "text": ".?AVc_NodePool@?$AList2@PEAUs_LISTPOSITION@@AEAPEAU1@@@"
+  },
+  {
+    "offset": "0x1ba20e8",
+    "va": "0x141ba3ae8",
+    "text": ".?AVc_NodePool@?$AList2@VAWString@@AEAV1@@@"
+  },
+  {
+    "offset": "0x1ba2a78",
+    "va": "0x141ba4478",
+    "text": ".?AVc_NodePool@?$AList2@V?$APoint@H@@AEAV1@@@"
+  },
+  {
+    "offset": "0x1ba2b78",
+    "va": "0x141ba4578",
+    "text": ".?AVFWDialogMain@@"
+  },
+  {
+    "offset": "0x1ba3330",
+    "va": "0x141ba4d30",
+    "text": ".?AVc_NodePool@?$AList2@URatio@FWGlyphComposite@@AEAU12@@@"
+  }
+]

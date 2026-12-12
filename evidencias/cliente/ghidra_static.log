@@ -1,0 +1,195 @@
+2026-12-11 19:49:13 INFO  (LoggingInitialization) Using log config file: jar:file:/C:/Users/Marcos%20Eduardo/Desktop/ghidra-master/investigation/tools/ghidra_11.0.3_PUBLIC/Ghidra/Framework/Generic/lib/Generic.jar!/generic.log4j.xml  
+2026-12-11 19:49:13 INFO  (LoggingInitialization) Using log file: .\investigation\evidence\ghidra_static.log  
+2026-12-11 19:49:13 INFO  (Preferences) Loading user preferences: C:\Users\Marcos Eduardo\Desktop\ghidra-master\investigation\tools\home\.ghidra\.ghidra_11.0.3_PUBLIC\preferences  
+2026-12-11 19:49:13 INFO  (ClassSearcher) Searching for classes...  
+2026-12-11 19:49:15 INFO  (ClassSearcher) Class search complete (1866 ms)  
+2026-12-11 19:49:15 INFO  (SSLContextInitializer) Initializing SSL Context  
+2026-12-11 19:49:15 INFO  (SecureRandomFactory) Initializing Random Number Generator...  
+2026-12-11 19:49:15 INFO  (SecureRandomFactory) Random Number Generator initialization complete: SHA1PRNG  
+2026-12-11 19:49:15 INFO  (ApplicationTrustManagerFactory) Trust manager disabled, cacerts have not been set  
+2026-12-11 19:49:25 INFO  (LoggingInitialization) Using log config file: jar:file:/C:/Users/Marcos%20Eduardo/Desktop/ghidra-master/investigation/tools/ghidra_11.0.3_PUBLIC/Ghidra/Framework/Generic/lib/Generic.jar!/generic.log4j.xml  
+2026-12-11 19:49:25 INFO  (LoggingInitialization) Using log file: .\investigation\evidence\ghidra_static.log  
+2026-12-11 19:49:25 INFO  (Preferences) Loading user preferences: C:\Users\Marcos Eduardo\Desktop\ghidra-master\investigation\tools\home\.ghidra\.ghidra_11.0.3_PUBLIC\preferences  
+2026-12-11 19:49:25 INFO  (ClassSearcher) Searching for classes...  
+2026-12-11 19:49:26 INFO  (ClassSearcher) Class search complete (1472 ms)  
+2026-12-11 19:49:26 INFO  (SSLContextInitializer) Initializing SSL Context  
+2026-12-11 19:49:26 INFO  (SecureRandomFactory) Initializing Random Number Generator...  
+2026-12-11 19:49:26 INFO  (SecureRandomFactory) Random Number Generator initialization complete: SHA1PRNG  
+2026-12-11 19:49:26 INFO  (ApplicationTrustManagerFactory) Trust manager disabled, cacerts have not been set  
+2026-12-11 19:49:27 INFO  (HeadlessAnalyzer) HEADLESS Script Paths:
+    C:\Users\Marcos Eduardo\Desktop\ghidra-master\investigation\tools\ghidra_11.0.3_PUBLIC\Ghidra\Processors\DATA\ghidra_scripts
+    C:\Users\Marcos Eduardo\Desktop\ghidra-master\investigation\tools\ghidra_11.0.3_PUBLIC\Ghidra\Features\FileFormats\ghidra_scripts
+    C:\Users\Marcos Eduardo\Desktop\ghidra-master\investigation\tools\ghidra_11.0.3_PUBLIC\Ghidra\Features\MicrosoftCodeAnalyzer\ghidra_scripts
+    C:\Users\Marcos Eduardo\Desktop\ghidra-master\investigation\tools\ghidra_11.0.3_PUBLIC\Ghidra\Features\BSim\ghidra_scripts
+    C:\Users\Marcos Eduardo\Desktop\ghidra-master\investigation\tools\ghidra_11.0.3_PUBLIC\Ghidra\Debug\Debugger-agent-frida\ghidra_scripts
+    C:\Users\Marcos Eduardo\Desktop\ghidra-master\investigation\tools\ghidra_11.0.3_PUBLIC\Ghidra\Features\SystemEmulation\ghidra_scripts
+    C:\Users\Marcos Eduardo\Desktop\ghidra-master\investigation\tools\ghidra_11.0.3_PUBLIC\Ghidra\Processors\Atmel\ghidra_scripts
+    C:\Users\Marcos Eduardo\Desktop\ghidra-master\investigation\scripts
+    C:\Users\Marcos Eduardo\Desktop\ghidra-master\investigation\tools\ghidra_11.0.3_PUBLIC\Ghidra\Features\GnuDemangler\ghidra_scripts
+    C:\Users\Marcos Eduardo\Desktop\ghidra-master\investigation\tools\ghidra_11.0.3_PUBLIC\Ghidra\Debug\Debugger\ghidra_scripts
+    C:\Users\Marcos Eduardo\Desktop\ghidra-master\investigation\tools\ghidra_11.0.3_PUBLIC\Ghidra\Features\Decompiler\ghidra_scripts
+    C:\Users\Marcos Eduardo\Desktop\ghidra-master\investigation\tools\ghidra_11.0.3_PUBLIC\Ghidra\Processors\8051\ghidra_scripts
+    C:\Users\Marcos Eduardo\Desktop\ghidra-master\investigation\tools\ghidra_11.0.3_PUBLIC\Ghidra\Processors\PIC\ghidra_scripts
+    C:\Users\Marcos Eduardo\Desktop\ghidra-master\investigation\tools\ghidra_11.0.3_PUBLIC\Ghidra\Features\BytePatterns\ghidra_scripts
+    C:\Users\Marcos Eduardo\Desktop\ghidra-master\investigation\tools\ghidra_11.0.3_PUBLIC\Ghidra\Features\Base\ghidra_scripts
+    C:\Users\Marcos Eduardo\Desktop\ghidra-master\investigation\tools\ghidra_11.0.3_PUBLIC\Ghidra\Processors\JVM\ghidra_scripts
+    C:\Users\Marcos Eduardo\Desktop\ghidra-master\investigation\tools\ghidra_11.0.3_PUBLIC\Ghidra\Features\PDB\ghidra_scripts
+    C:\Users\Marcos Eduardo\Desktop\ghidra-master\investigation\tools\ghidra_11.0.3_PUBLIC\Ghidra\Debug\Debugger-agent-dbgmodel-traceloader\ghidra_scripts
+    C:\Users\Marcos Eduardo\Desktop\ghidra-master\investigation\tools\ghidra_11.0.3_PUBLIC\Ghidra\Debug\Debugger-rmi-trace\ghidra_scripts
+    C:\Users\Marcos Eduardo\Desktop\ghidra-master\investigation\tools\ghidra_11.0.3_PUBLIC\Ghidra\Features\Python\ghidra_scripts
+    C:\Users\Marcos Eduardo\Desktop\ghidra-master\investigation\tools\ghidra_11.0.3_PUBLIC\Ghidra\Features\VersionTracking\ghidra_scripts
+    C:\Users\Marcos Eduardo\Desktop\ghidra-master\investigation\tools\ghidra_11.0.3_PUBLIC\Ghidra\Features\FunctionID\ghidra_scripts  
+2026-12-11 19:49:27 INFO  (HeadlessAnalyzer) HEADLESS: execution starts  
+2026-12-11 19:49:27 INFO  (HeadlessAnalyzer) Creating project: C:\Users\Marcos Eduardo\Desktop\ghidra-master\.\investigation\ConduitStatic  
+2026-12-11 19:49:27 INFO  (DefaultProject) Creating project: C:\Users\Marcos Eduardo\Desktop\ghidra-master\.\investigation\ConduitStatic  
+2026-12-11 19:49:27 INFO  (HeadlessAnalyzer) REPORT: Processing input files:   
+2026-12-11 19:49:27 INFO  (HeadlessAnalyzer)      project: C:\Users\Marcos Eduardo\Desktop\ghidra-master\.\investigation\ConduitStatic  
+2026-12-11 19:49:27 INFO  (HeadlessAnalyzer) IMPORTING: file:///C:/Users/Marcos Eduardo/Desktop/ghidra-master/elementclient_64.exe  
+2026-12-11 19:49:29 ERROR (AutoImporter) Loader does not support -loader-loadExternalLibs argument  
+2026-12-11 19:49:29 ERROR (HeadlessAnalyzer) The AutoImporter could not successfully load file:///C:/Users/Marcos Eduardo/Desktop/ghidra-master/elementclient_64.exe with the provided import parameters. Please ensure that any specified processor/cspec arguments are compatible with the loader that is used during import and try again.  
+2026-12-11 19:49:29 ERROR (HeadlessAnalyzer) NOTE: Import failure may be due to missing opinion for "PeLoader". If so, please contact Ghidra team for assistance.  
+2026-12-11 19:49:29 ERROR (HeadlessAnalyzer) REPORT: Import failed for file: file:///C:/Users/Marcos Eduardo/Desktop/ghidra-master/elementclient_64.exe  
+2026-12-11 19:49:29 DEBUG (DefaultProjectData) Closing ProjectData: C:\Users\Marcos Eduardo\Desktop\ghidra-master\.\investigation\ConduitStatic.rep  
+2026-12-11 19:49:29 DEBUG (DefaultProjectData) Disposing ProjectData: C:\Users\Marcos Eduardo\Desktop\ghidra-master\.\investigation\ConduitStatic.rep  
+2026-12-11 19:49:51 INFO  (LoggingInitialization) Using log config file: jar:file:/C:/Users/Marcos%20Eduardo/Desktop/ghidra-master/investigation/tools/ghidra_11.0.3_PUBLIC/Ghidra/Framework/Generic/lib/Generic.jar!/generic.log4j.xml  
+2026-12-11 19:49:51 INFO  (LoggingInitialization) Using log file: .\investigation\evidence\ghidra_static.log  
+2026-12-11 19:49:51 INFO  (Preferences) Loading user preferences: C:\Users\Marcos Eduardo\Desktop\ghidra-master\investigation\tools\home\.ghidra\.ghidra_11.0.3_PUBLIC\preferences  
+2026-12-11 19:49:51 INFO  (ClassSearcher) Searching for classes...  
+2026-12-11 19:49:52 INFO  (ClassSearcher) Class search complete (1431 ms)  
+2026-12-11 19:49:52 INFO  (SSLContextInitializer) Initializing SSL Context  
+2026-12-11 19:49:52 INFO  (SecureRandomFactory) Initializing Random Number Generator...  
+2026-12-11 19:49:52 INFO  (SecureRandomFactory) Random Number Generator initialization complete: SHA1PRNG  
+2026-12-11 19:49:52 INFO  (ApplicationTrustManagerFactory) Trust manager disabled, cacerts have not been set  
+2026-12-11 19:49:53 INFO  (HeadlessAnalyzer) HEADLESS Script Paths:
+    C:\Users\Marcos Eduardo\Desktop\ghidra-master\investigation\tools\ghidra_11.0.3_PUBLIC\Ghidra\Processors\DATA\ghidra_scripts
+    C:\Users\Marcos Eduardo\Desktop\ghidra-master\investigation\tools\ghidra_11.0.3_PUBLIC\Ghidra\Features\FileFormats\ghidra_scripts
+    C:\Users\Marcos Eduardo\Desktop\ghidra-master\investigation\tools\ghidra_11.0.3_PUBLIC\Ghidra\Features\MicrosoftCodeAnalyzer\ghidra_scripts
+    C:\Users\Marcos Eduardo\Desktop\ghidra-master\investigation\tools\ghidra_11.0.3_PUBLIC\Ghidra\Features\BSim\ghidra_scripts
+    C:\Users\Marcos Eduardo\Desktop\ghidra-master\investigation\tools\ghidra_11.0.3_PUBLIC\Ghidra\Debug\Debugger-agent-frida\ghidra_scripts
+    C:\Users\Marcos Eduardo\Desktop\ghidra-master\investigation\tools\ghidra_11.0.3_PUBLIC\Ghidra\Features\SystemEmulation\ghidra_scripts
+    C:\Users\Marcos Eduardo\Desktop\ghidra-master\investigation\tools\ghidra_11.0.3_PUBLIC\Ghidra\Processors\Atmel\ghidra_scripts
+    C:\Users\Marcos Eduardo\Desktop\ghidra-master\investigation\scripts
+    C:\Users\Marcos Eduardo\Desktop\ghidra-master\investigation\tools\ghidra_11.0.3_PUBLIC\Ghidra\Features\GnuDemangler\ghidra_scripts
+    C:\Users\Marcos Eduardo\Desktop\ghidra-master\investigation\tools\ghidra_11.0.3_PUBLIC\Ghidra\Debug\Debugger\ghidra_scripts
+    C:\Users\Marcos Eduardo\Desktop\ghidra-master\investigation\tools\ghidra_11.0.3_PUBLIC\Ghidra\Features\Decompiler\ghidra_scripts
+    C:\Users\Marcos Eduardo\Desktop\ghidra-master\investigation\tools\ghidra_11.0.3_PUBLIC\Ghidra\Processors\8051\ghidra_scripts
+    C:\Users\Marcos Eduardo\Desktop\ghidra-master\investigation\tools\ghidra_11.0.3_PUBLIC\Ghidra\Processors\PIC\ghidra_scripts
+    C:\Users\Marcos Eduardo\Desktop\ghidra-master\investigation\tools\ghidra_11.0.3_PUBLIC\Ghidra\Features\BytePatterns\ghidra_scripts
+    C:\Users\Marcos Eduardo\Desktop\ghidra-master\investigation\tools\ghidra_11.0.3_PUBLIC\Ghidra\Features\Base\ghidra_scripts
+    C:\Users\Marcos Eduardo\Desktop\ghidra-master\investigation\tools\ghidra_11.0.3_PUBLIC\Ghidra\Processors\JVM\ghidra_scripts
+    C:\Users\Marcos Eduardo\Desktop\ghidra-master\investigation\tools\ghidra_11.0.3_PUBLIC\Ghidra\Features\PDB\ghidra_scripts
+    C:\Users\Marcos Eduardo\Desktop\ghidra-master\investigation\tools\ghidra_11.0.3_PUBLIC\Ghidra\Debug\Debugger-agent-dbgmodel-traceloader\ghidra_scripts
+    C:\Users\Marcos Eduardo\Desktop\ghidra-master\investigation\tools\ghidra_11.0.3_PUBLIC\Ghidra\Debug\Debugger-rmi-trace\ghidra_scripts
+    C:\Users\Marcos Eduardo\Desktop\ghidra-master\investigation\tools\ghidra_11.0.3_PUBLIC\Ghidra\Features\Python\ghidra_scripts
+    C:\Users\Marcos Eduardo\Desktop\ghidra-master\investigation\tools\ghidra_11.0.3_PUBLIC\Ghidra\Features\VersionTracking\ghidra_scripts
+    C:\Users\Marcos Eduardo\Desktop\ghidra-master\investigation\tools\ghidra_11.0.3_PUBLIC\Ghidra\Features\FunctionID\ghidra_scripts  
+2026-12-11 19:49:53 INFO  (HeadlessAnalyzer) HEADLESS: execution starts  
+2026-12-11 19:49:53 INFO  (HeadlessAnalyzer) Opening existing project: C:\Users\Marcos Eduardo\Desktop\ghidra-master\.\investigation\ConduitStatic  
+2026-12-11 19:49:53 INFO  (HeadlessProject) Opening project: C:\Users\Marcos Eduardo\Desktop\ghidra-master\.\investigation\ConduitStatic  
+2026-12-11 19:49:53 INFO  (HeadlessAnalyzer) REPORT: Processing input files:   
+2026-12-11 19:49:53 INFO  (HeadlessAnalyzer)      project: C:\Users\Marcos Eduardo\Desktop\ghidra-master\.\investigation\ConduitStatic  
+2026-12-11 19:49:53 INFO  (HeadlessAnalyzer) IMPORTING: file:///C:/Users/Marcos Eduardo/Desktop/ghidra-master/elementclient_64.exe  
+2026-12-11 19:49:55 INFO  (AutoImporter) Successfully applied "-loader-loadLocalLibraries" to "Load Local Libraries From Disk" (old: "false", new: "false")  
+2026-12-11 19:49:55 INFO  (AutoImporter) Successfully applied "-loader-loadSystemLibraries" to "Load System Libraries From Disk" (old: "false", new: "false")  
+2026-12-11 19:49:55 INFO  (AutoImporter) Successfully applied "-loader-linkExistingProjectLibraries" to "Link Existing Project Libraries" (old: "true", new: "false")  
+2026-12-11 19:49:55 INFO  (AutoImporter) Successfully applied "-loader-libraryLoadDepth" to "Recursive Library Load Depth" (old: "1", new: "0")  
+2026-12-11 19:49:55 INFO  (AutoImporter) Using Loader: Portable Executable (PE)  
+2026-12-11 19:49:55 INFO  (AutoImporter) Using Language/Compiler: x86:LE:64:default:windows  
+2026-12-11 19:49:56 INFO  (TLSDirectory) TLS callbacks at 141400fe0  
+2026-12-11 19:50:10 INFO  (HeadlessAnalyzer) IMPORTING: Loaded 0 additional files  
+2026-12-11 19:50:10 INFO  (HeadlessAnalyzer) ANALYZING all memory and code: file:///C:/Users/Marcos Eduardo/Desktop/ghidra-master/elementclient_64.exe  
+2026-12-11 19:50:10 DEBUG (SymbolServerService) SymbolServerService: querying Program's Import Location - C:\Users\Marcos Eduardo\Desktop\ghidra-master for ElementClient_64.pdb, bc743dbb-9e7b-494e-afd3-ab6ac56c8637, 101, 0, ???  
+2026-12-11 19:50:10 DEBUG (SymbolServerService) SymbolServerService: got 0 results from Program's Import Location - C:\Users\Marcos Eduardo\Desktop\ghidra-master  
+2026-12-11 19:50:10 DEBUG (SymbolServerService) SymbolServerService: found 0 matches  
+2026-12-11 19:50:10 INFO  (PdbUniversalAnalyzer) Skipping PDB processing: failed to locate PDB file in configured locations  
+2026-12-11 19:50:10 INFO  (PdbUniversalAnalyzer) Use a script to set the PDB file location. I.e.,
+    PdbAnalyzer.setPdbFileOption(currentProgram, new File("/path/to/pdb/file.pdb")); or
+    PdbUniversalAnalyzer.setPdbFileOption(currentProgram, new File("/path/to/pdb/file.pdb"));
+Or set the symbol server search configuration using:    PdbPlugin.saveSymbolServerServiceConfig(...);
+ This must be done using a pre-script (prior to analysis).  
+2026-12-11 19:50:12 INFO  (PackedDatabaseCache) Packed database cache: C:\Users\Marcos Eduardo\Desktop\ghidra-master\investigation\tools\home\Ghidra\packed-db-cache  
+2026-12-11 19:50:12 DEBUG (PackedDatabaseCache) Using cached packed database: C:\Users\Marcos Eduardo\Desktop\ghidra-master\investigation\tools\ghidra_11.0.3_PUBLIC\Ghidra\Features\Base\data\typeinfo\win32\windows_vs12_64.gdt  
+2026-12-11 19:51:13 INFO  (FileSystemInstanceManager) Evicting 33 filesystems from cache  
+2026-12-11 19:51:13 DEBUG (FileSystemInstanceManager) Closing unused filesystem [file:///C:/Program Files/Common Files/Oracle/Java/javapath]  
+2026-12-11 19:51:13 DEBUG (FileSystemInstanceManager) Closing unused filesystem [file:///C:/Program Files (x86)/Windows Kits/10/Windows Performance Toolkit]  
+2026-12-11 19:51:13 DEBUG (FileSystemInstanceManager) Closing unused filesystem [file:///C:/Program Files/Python311]  
+2026-12-11 19:51:13 DEBUG (FileSystemInstanceManager) Closing unused filesystem [file:///C:/Program Files/Common Files/Intel/WirelessCommon]  
+2026-12-11 19:51:13 DEBUG (FileSystemInstanceManager) Closing unused filesystem [file:///C:/Program Files (x86)/NVIDIA Corporation/PhysX/Common]  
+2026-12-11 19:51:13 DEBUG (FileSystemInstanceManager) Closing unused filesystem [file:///C:/Program Files/Java/jdk-17/bin]  
+2026-12-11 19:51:13 DEBUG (FileSystemInstanceManager) Closing unused filesystem [file:///C:/Program Files/starship/bin]  
+2026-12-11 19:51:13 DEBUG (FileSystemInstanceManager) Closing unused filesystem [file:///C:/Program Files/Git/cmd]  
+2026-12-11 19:51:13 DEBUG (FileSystemInstanceManager) Closing unused filesystem [file:///C:/Users/Marcos Eduardo/AppData/Roaming/npm]  
+2026-12-11 19:51:13 DEBUG (FileSystemInstanceManager) Closing unused filesystem [file:///C:/Users/Marcos Eduardo/AppData/Roaming/Python/Python311/Scripts]  
+2026-12-11 19:51:13 DEBUG (FileSystemInstanceManager) Closing unused filesystem [file:///C:/Users/Marcos Eduardo/.codex/tmp/arg0-windows/codex-arg0T2Dkvi]  
+2026-12-11 19:51:13 DEBUG (FileSystemInstanceManager) Closing unused filesystem [file:///C:/spark-3.5.5/bin]  
+2026-12-11 19:51:13 DEBUG (FileSystemInstanceManager) Closing unused filesystem [file:///C:/Program Files/Microsoft SQL Server/170/Tools/Binn]  
+2026-12-11 19:51:13 DEBUG (FileSystemInstanceManager) Closing unused filesystem [file:///C:/Program Files/dotnet]  
+2026-12-11 19:51:13 DEBUG (FileSystemInstanceManager) Closing unused filesystem [file:///C:/Windows/System32/OpenSSH]  
+2026-12-11 19:51:13 DEBUG (FileSystemInstanceManager) Closing unused filesystem [file:///C:/Windows/SysWOW64]  
+2026-12-11 19:51:13 DEBUG (FileSystemInstanceManager) Closing unused filesystem [file:///C:/Users/Marcos Eduardo/.vscode/extensions/openai.chatgpt-26.1209.21055-win32-x64/bin/windows-x86_64]  
+2026-12-11 19:51:13 DEBUG (FileSystemInstanceManager) Closing unused filesystem [file:///C:/Users/Marcos Eduardo/AppData/Local/Programs/Microsoft VS Code/bin]  
+2026-12-11 19:51:13 DEBUG (FileSystemInstanceManager) Closing unused filesystem [file:///C:/Program Files/NVIDIA Corporation/NVIDIA app/NvDLISR]  
+2026-12-11 19:51:13 DEBUG (FileSystemInstanceManager) Closing unused filesystem [file:///C:/Users/Marcos Eduardo/AppData/Local/Microsoft/WindowsApps]  
+2026-12-11 19:51:13 DEBUG (FileSystemInstanceManager) Closing unused filesystem [file:///C:/Windows/System32/wbem]  
+2026-12-11 19:51:13 DEBUG (FileSystemInstanceManager) Closing unused filesystem [file:///C:/Users/Marcos Eduardo/.sbx-denybin]  
+2026-12-11 19:51:13 DEBUG (FileSystemInstanceManager) Closing unused filesystem [file:///C:/Program Files/nodejs]  
+2026-12-11 19:51:13 DEBUG (FileSystemInstanceManager) Closing unused filesystem [file:///C:/Windows]  
+2026-12-11 19:51:13 DEBUG (FileSystemInstanceManager) Closing unused filesystem [file:///C:/Program Files/Microsoft SQL Server/150/Tools/Binn]  
+2026-12-11 19:51:13 DEBUG (FileSystemInstanceManager) Closing unused filesystem [file:///C:/php]  
+2026-12-11 19:51:13 DEBUG (FileSystemInstanceManager) Closing unused filesystem [file:///C:/Program Files/Python311/Scripts]  
+2026-12-11 19:51:13 DEBUG (FileSystemInstanceManager) Closing unused filesystem [file:///C:/MinGW/bin]  
+2026-12-11 19:51:13 DEBUG (FileSystemInstanceManager) Closing unused filesystem [file:///C:/hadoop/bin]  
+2026-12-11 19:51:13 DEBUG (FileSystemInstanceManager) Closing unused filesystem [file:///C:/Windows/System32/WindowsPowerShell/v1.0]  
+2026-12-11 19:51:13 DEBUG (FileSystemInstanceManager) Closing unused filesystem [file:///C:/Program Files/Intel/WiFi/bin]  
+2026-12-11 19:51:13 DEBUG (FileSystemInstanceManager) Closing unused filesystem [file:///C:/Windows/System32]  
+2026-12-11 19:51:13 DEBUG (FileSystemInstanceManager) Closing unused filesystem [file:///C:/Program Files/PuTTY]  
+2026-12-11 19:51:41 INFO  (DecompilerSwitchAnalyzer) hit non-returning function, restarting decompiler switch analyzer later  
+2026-12-11 19:52:00 WARN  (DecompileCallback) Decompiling 141154900: Unable to read bytes at ram:141c5d038  
+2026-12-11 19:54:10 INFO  (AutoAnalysisManager) -----------------------------------------------------
+    Call-Fixup Installer                       2.662 secs
+    Create Function                           12.058 secs
+    Decompiler Switch Analysis                11.591 secs
+    Decompiler Switch Analysis - One Time     79.303 secs
+    Disassemble                               35.906 secs
+    Disassemble Entry Points                   8.224 secs
+    Embedded Media                             0.294 secs
+    External Entry References                  0.000 secs
+    Function Start Search                      0.793 secs
+    Non-Returning Functions - Discovered      11.876 secs
+    Non-Returning Functions - Known            0.010 secs
+    PDB Universal                              0.014 secs
+    Shared Return Calls                       38.450 secs
+    Subroutine References                      4.948 secs
+    Windows x86 PE Exception Handling         34.074 secs
+    Windows x86 Thread Environment Block (TEB) Analyzer     0.012 secs
+-----------------------------------------------------
+     Total Time   240 secs
+-----------------------------------------------------
+  
+2026-12-11 19:54:10 ERROR (HeadlessAnalyzer) REPORT: Analysis timed out at 240 seconds. Processing not completed for file: file:///C:/Users/Marcos Eduardo/Desktop/ghidra-master/elementclient_64.exe  
+2026-12-11 19:54:12 INFO  (HeadlessAnalyzer) SCRIPT: C:\Users\Marcos Eduardo\Desktop\ghidra-master\investigation\scripts\ConduitExport.java  
+2026-12-11 19:54:19 INFO  (GhidraScript) ConduitExport.java> EXPORTED 218 functions to .\investigation\evidence\initial  
+2026-12-11 19:54:19 INFO  (HeadlessAnalyzer) ANALYZING changes made by post scripts: file:///C:/Users/Marcos Eduardo/Desktop/ghidra-master/elementclient_64.exe  
+2026-12-11 19:54:22 INFO  (AutoAnalysisManager) -----------------------------------------------------
+    Call Convention ID                         0.003 secs
+    Call-Fixup Installer                       0.001 secs
+    Create Function                            0.001 secs
+    Data Reference                             0.001 secs
+    Decompiler Switch Analysis                 0.273 secs
+    Non-Returning Functions - Discovered       0.004 secs
+    Reference                                  0.011 secs
+    Scalar Operand References                  0.010 secs
+    Shared Return Calls                        0.004 secs
+    Stack                                      0.258 secs
+    Subroutine References                      0.004 secs
+    WindowsResourceReference                   2.528 secs
+    x86 Constant Reference Analyzer            0.099 secs
+-----------------------------------------------------
+     Total Time   3 secs
+-----------------------------------------------------
+  
+2026-12-11 19:54:22 INFO  (HeadlessAnalyzer) REPORT: Post-analysis succeeded for file: file:///C:/Users/Marcos Eduardo/Desktop/ghidra-master/elementclient_64.exe  
+2026-12-11 19:54:24 INFO  (HeadlessAnalyzer) REPORT: Save succeeded for: /elementclient_64.exe (ConduitStatic:/elementclient_64.exe)  
+2026-12-11 19:54:24 INFO  (HeadlessAnalyzer) REPORT: Import succeeded  
+2026-12-11 19:54:24 DEBUG (DefaultProjectData) Closing ProjectData: C:\Users\Marcos Eduardo\Desktop\ghidra-master\.\investigation\ConduitStatic.rep  
+2026-12-11 19:54:24 DEBUG (DefaultProjectData) Disposing ProjectData: C:\Users\Marcos Eduardo\Desktop\ghidra-master\.\investigation\ConduitStatic.rep  

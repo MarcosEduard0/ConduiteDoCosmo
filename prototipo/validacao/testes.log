@@ -1,0 +1,27 @@
+test_closed_selection_and_wrong_vtable_fail (test_memory.ReaderTests.test_closed_selection_and_wrong_vtable_fail) ... ok
+test_resolves_manager_inventory_and_state_without_scanning (test_memory.ReaderTests.test_resolves_manager_inventory_and_state_without_scanning) ... ok
+test_special_item_is_detected_even_without_candidate (test_memory.ReaderTests.test_special_item_is_detected_even_without_candidate) ... ok
+test_wrong_config_and_slot_fail (test_memory.ReaderTests.test_wrong_config_and_slot_fail) ... ok
+test_only_one_elixir_reset_is_accepted (test_planner.ConfirmationTests.test_only_one_elixir_reset_is_accepted) ... ok
+test_advance_waits_for_result_and_settle (test_planner.PlannerTests.test_advance_waits_for_result_and_settle) ... ok
+test_already_active_target_does_not_spend_even_at_root (test_planner.PlannerTests.test_already_active_target_does_not_spend_even_at_root) ... ok
+test_animation_and_time_limit (test_planner.PlannerTests.test_animation_and_time_limit) ... ok
+test_budget_limits_do_not_send (test_planner.PlannerTests.test_budget_limits_do_not_send) ... ok
+test_external_resource_spend_stops (test_planner.PlannerTests.test_external_resource_spend_stops) ... ok
+test_invalid_state_changes_stop (test_planner.PlannerTests.test_invalid_state_changes_stop) ... ok
+test_manual_stop_never_plans_another_action (test_planner.PlannerTests.test_manual_stop_never_plans_another_action) ... ok
+test_no_duplicate_action_and_no_timeout_retry (test_planner.PlannerTests.test_no_duplicate_action_and_no_timeout_retry) ... ok
+test_real_catalog_path_method_is_callable (test_planner.PlannerTests.test_real_catalog_path_method_is_callable) ... ok
+test_reset_attribute_change_stops (test_planner.PlannerTests.test_reset_attribute_change_stops) ... ok
+test_target_requires_persisted_attribute (test_planner.PlannerTests.test_target_requires_persisted_attribute) ... ok
+test_unexpected_debit_and_nonchild_stop (test_planner.PlannerTests.test_unexpected_debit_and_nonchild_stop) ... ok
+test_wrong_branch_resets_and_reconciles_cost (test_planner.PlannerTests.test_wrong_branch_resets_and_reconciles_cost) ... ok
+test_zero_reset_budget_is_supported (test_planner.PlannerTests.test_zero_reset_budget_is_supported) ... ok
+test_no_calibration_never_launches_worker (test_start.StartTests.test_no_calibration_never_launches_worker) ... ok
+test_one_action_does_not_require_reset_calibration_or_ocr (test_start.StartTests.test_one_action_does_not_require_reset_calibration_or_ocr) ... ok
+test_reset_budget_requires_reset_and_yes_calibration (test_start.StartTests.test_reset_budget_requires_reset_and_yes_calibration) ... ok
+
+----------------------------------------------------------------------
+Ran 22 tests in 0.012s
+
+OK

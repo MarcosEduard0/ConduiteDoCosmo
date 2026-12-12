@@ -1,0 +1,1415 @@
+[
+  {
+    "item_id": 62847,
+    "item_name": "Conduíte do Cosmo: Medidor",
+    "config_id": 6142,
+    "tree_id": 6193,
+    "tree_name": "Armadura Leve Nível 92",
+    "level": 92,
+    "xml": "medal_random7.xml",
+    "leaves": [
+      {
+        "id": 17,
+        "attribute": "PV",
+        "addon_id": 3661,
+        "addon_name": "5_HP_Light",
+        "addon_level": 3,
+        "quality_squares": 3,
+        "path": [
+          1,
+          2,
+          7,
+          17
+        ],
+        "nominal_probability": 0.05000000074505806,
+        "point_center_xml": [
+          542.0,
+          655.0
+        ],
+        "image_center_xml": [
+          542.0,
+          657.0
+        ]
+      },
+      {
+        "id": 18,
+        "attribute": "Ataque físico",
+        "addon_id": 3666,
+        "addon_name": "5_Atq Fís",
+        "addon_level": 2,
+        "quality_squares": 2,
+        "path": [
+          1,
+          2,
+          7,
+          18
+        ],
+        "nominal_probability": 0.05000000074505806,
+        "point_center_xml": [
+          476.0,
+          627.0
+        ],
+        "image_center_xml": [
+          476.0,
+          629.0
+        ]
+      },
+      {
+        "id": 19,
+        "attribute": "Defesa física",
+        "addon_id": 3664,
+        "addon_name": "5_Def Fís_Leve",
+        "addon_level": 1,
+        "quality_squares": 1,
+        "path": [
+          1,
+          2,
+          8,
+          19
+        ],
+        "nominal_probability": 0.05000000074505806,
+        "point_center_xml": [
+          344.0,
+          627.0
+        ],
+        "image_center_xml": [
+          344.0,
+          629.0
+        ]
+      },
+      {
+        "id": 20,
+        "attribute": "Defesa mágica",
+        "addon_id": 3657,
+        "addon_name": "5_Def Mág_Leve",
+        "addon_level": 2,
+        "quality_squares": 2,
+        "path": [
+          1,
+          2,
+          8,
+          20
+        ],
+        "nominal_probability": 0.05000000074505806,
+        "point_center_xml": [
+          316.0,
+          561.0
+        ],
+        "image_center_xml": [
+          316.0,
+          563.0
+        ]
+      },
+      {
+        "id": 21,
+        "attribute": "PV",
+        "addon_id": 3661,
+        "addon_name": "5_HP_Light",
+        "addon_level": 5,
+        "quality_squares": 5,
+        "path": [
+          1,
+          3,
+          9,
+          21
+        ],
+        "nominal_probability": 0.05000000074505806,
+        "point_center_xml": [
+          344.0,
+          495.0
+        ],
+        "image_center_xml": [
+          344.0,
+          497.0
+        ]
+      },
+      {
+        "id": 22,
+        "attribute": "Ataque físico",
+        "addon_id": 3666,
+        "addon_name": "5_Atq Fís",
+        "addon_level": 2,
+        "quality_squares": 2,
+        "path": [
+          1,
+          3,
+          9,
+          22
+        ],
+        "nominal_probability": 0.05000000074505806,
+        "point_center_xml": [
+          316.0,
+          430.0
+        ],
+        "image_center_xml": [
+          316.0,
+          432.0
+        ]
+      },
+      {
+        "id": 23,
+        "attribute": "Defesa física",
+        "addon_id": 3664,
+        "addon_name": "5_Def Fís_Leve",
+        "addon_level": 1,
+        "quality_squares": 1,
+        "path": [
+          1,
+          3,
+          10,
+          23
+        ],
+        "nominal_probability": 0.05000000074505806,
+        "point_center_xml": [
+          344.0,
+          364.0
+        ],
+        "image_center_xml": [
+          344.0,
+          366.0
+        ]
+      },
+      {
+        "id": 24,
+        "attribute": "Defesa mágica",
+        "addon_id": 3657,
+        "addon_name": "5_Def Mág_Leve",
+        "addon_level": 3,
+        "quality_squares": 3,
+        "path": [
+          1,
+          3,
+          10,
+          24
+        ],
+        "nominal_probability": 0.05000000074505806,
+        "point_center_xml": [
+          372.0,
+          298.0
+        ],
+        "image_center_xml": [
+          372.0,
+          300.0
+        ]
+      },
+      {
+        "id": 25,
+        "attribute": "PV",
+        "addon_id": 3661,
+        "addon_name": "5_HP_Light",
+        "addon_level": 2,
+        "quality_squares": 2,
+        "path": [
+          1,
+          4,
+          11,
+          25
+        ],
+        "nominal_probability": 0.05000000074505806,
+        "point_center_xml": [
+          438.0,
+          269.0
+        ],
+        "image_center_xml": [
+          438.0,
+          271.0
+        ]
+      },
+      {
+        "id": 26,
+        "attribute": "Ataque físico",
+        "addon_id": 3666,
+        "addon_name": "5_Atq Fís",
+        "addon_level": 2,
+        "quality_squares": 2,
+        "path": [
+          1,
+          4,
+          11,
+          26
+        ],
+        "nominal_probability": 0.05000000074505806,
+        "point_center_xml": [
+          504.0,
+          241.0
+        ],
+        "image_center_xml": [
+          504.0,
+          243.0
+        ]
+      },
+      {
+        "id": 27,
+        "attribute": "Defesa física",
+        "addon_id": 3664,
+        "addon_name": "5_Def Fís_Leve",
+        "addon_level": 1,
+        "quality_squares": 1,
+        "path": [
+          1,
+          4,
+          12,
+          27
+        ],
+        "nominal_probability": 0.05000000074505806,
+        "point_center_xml": [
+          636.0,
+          241.0
+        ],
+        "image_center_xml": [
+          636.0,
+          243.0
+        ]
+      },
+      {
+        "id": 28,
+        "attribute": "Defesa mágica",
+        "addon_id": 3657,
+        "addon_name": "5_Def Mág_Leve",
+        "addon_level": 3,
+        "quality_squares": 3,
+        "path": [
+          1,
+          4,
+          12,
+          28
+        ],
+        "nominal_probability": 0.05000000074505806,
+        "point_center_xml": [
+          702.0,
+          269.0
+        ],
+        "image_center_xml": [
+          702.0,
+          271.0
+        ]
+      },
+      {
+        "id": 29,
+        "attribute": "PV",
+        "addon_id": 3661,
+        "addon_name": "5_HP_Light",
+        "addon_level": 1,
+        "quality_squares": 1,
+        "path": [
+          1,
+          5,
+          13,
+          29
+        ],
+        "nominal_probability": 0.05000000074505806,
+        "point_center_xml": [
+          768.0,
+          298.0
+        ],
+        "image_center_xml": [
+          768.0,
+          300.0
+        ]
+      },
+      {
+        "id": 30,
+        "attribute": "Ataque físico",
+        "addon_id": 3666,
+        "addon_name": "5_Atq Fís",
+        "addon_level": 2,
+        "quality_squares": 2,
+        "path": [
+          1,
+          5,
+          13,
+          30
+        ],
+        "nominal_probability": 0.05000000074505806,
+        "point_center_xml": [
+          796.0,
+          364.0
+        ],
+        "image_center_xml": [
+          796.0,
+          366.0
+        ]
+      },
+      {
+        "id": 31,
+        "attribute": "Defesa física",
+        "addon_id": 3664,
+        "addon_name": "5_Def Fís_Leve",
+        "addon_level": 1,
+        "quality_squares": 1,
+        "path": [
+          1,
+          5,
+          14,
+          31
+        ],
+        "nominal_probability": 0.05000000074505806,
+        "point_center_xml": [
+          824.0,
+          430.0
+        ],
+        "image_center_xml": [
+          824.0,
+          432.0
+        ]
+      },
+      {
+        "id": 32,
+        "attribute": "Defesa mágica",
+        "addon_id": 3657,
+        "addon_name": "5_Def Mág_Leve",
+        "addon_level": 1,
+        "quality_squares": 1,
+        "path": [
+          1,
+          5,
+          14,
+          32
+        ],
+        "nominal_probability": 0.05000000074505806,
+        "point_center_xml": [
+          796.0,
+          495.0
+        ],
+        "image_center_xml": [
+          796.0,
+          497.0
+        ]
+      },
+      {
+        "id": 33,
+        "attribute": "PV",
+        "addon_id": 3661,
+        "addon_name": "5_HP_Light",
+        "addon_level": 4,
+        "quality_squares": 4,
+        "path": [
+          1,
+          6,
+          15,
+          33
+        ],
+        "nominal_probability": 0.05000000074505806,
+        "point_center_xml": [
+          824.0,
+          561.0
+        ],
+        "image_center_xml": [
+          824.0,
+          563.0
+        ]
+      },
+      {
+        "id": 34,
+        "attribute": "Ataque físico",
+        "addon_id": 3666,
+        "addon_name": "5_Atq Fís",
+        "addon_level": 1,
+        "quality_squares": 1,
+        "path": [
+          1,
+          6,
+          15,
+          34
+        ],
+        "nominal_probability": 0.05000000074505806,
+        "point_center_xml": [
+          796.0,
+          627.0
+        ],
+        "image_center_xml": [
+          796.0,
+          629.0
+        ]
+      },
+      {
+        "id": 35,
+        "attribute": "Defesa física",
+        "addon_id": 3664,
+        "addon_name": "5_Def Fís_Leve",
+        "addon_level": 2,
+        "quality_squares": 2,
+        "path": [
+          1,
+          6,
+          16,
+          35
+        ],
+        "nominal_probability": 0.05000000074505806,
+        "point_center_xml": [
+          664.0,
+          627.0
+        ],
+        "image_center_xml": [
+          664.0,
+          629.0
+        ]
+      },
+      {
+        "id": 36,
+        "attribute": "Defesa mágica",
+        "addon_id": 3657,
+        "addon_name": "5_Def Mág_Leve",
+        "addon_level": 1,
+        "quality_squares": 1,
+        "path": [
+          1,
+          6,
+          16,
+          36
+        ],
+        "nominal_probability": 0.05000000074505806,
+        "point_center_xml": [
+          598.0,
+          655.0
+        ],
+        "image_center_xml": [
+          598.0,
+          657.0
+        ]
+      }
+    ]
+  },
+  {
+    "item_id": 64110,
+    "item_name": "Conduíte do Cosmo: Medida",
+    "config_id": 6287,
+    "tree_id": 6317,
+    "tree_name": "Armadura Pesada Nível 92",
+    "level": 92,
+    "xml": "medal_random7.xml",
+    "leaves": [
+      {
+        "id": 17,
+        "attribute": "PV",
+        "addon_id": 3662,
+        "addon_name": "5_HP_Heavy",
+        "addon_level": 3,
+        "quality_squares": 3,
+        "path": [
+          1,
+          2,
+          7,
+          17
+        ],
+        "nominal_probability": 0.05000000074505806,
+        "point_center_xml": [
+          542.0,
+          655.0
+        ],
+        "image_center_xml": [
+          542.0,
+          657.0
+        ]
+      },
+      {
+        "id": 18,
+        "attribute": "Ataque físico",
+        "addon_id": 3666,
+        "addon_name": "5_Atq Fís",
+        "addon_level": 2,
+        "quality_squares": 2,
+        "path": [
+          1,
+          2,
+          7,
+          18
+        ],
+        "nominal_probability": 0.05000000074505806,
+        "point_center_xml": [
+          476.0,
+          627.0
+        ],
+        "image_center_xml": [
+          476.0,
+          629.0
+        ]
+      },
+      {
+        "id": 19,
+        "attribute": "Defesa física",
+        "addon_id": 3665,
+        "addon_name": "5_Def Fís_Pesada",
+        "addon_level": 1,
+        "quality_squares": 1,
+        "path": [
+          1,
+          2,
+          8,
+          19
+        ],
+        "nominal_probability": 0.05000000074505806,
+        "point_center_xml": [
+          344.0,
+          627.0
+        ],
+        "image_center_xml": [
+          344.0,
+          629.0
+        ]
+      },
+      {
+        "id": 20,
+        "attribute": "Defesa mágica",
+        "addon_id": 3658,
+        "addon_name": "5_Def Mág_Pesada",
+        "addon_level": 2,
+        "quality_squares": 2,
+        "path": [
+          1,
+          2,
+          8,
+          20
+        ],
+        "nominal_probability": 0.05000000074505806,
+        "point_center_xml": [
+          316.0,
+          561.0
+        ],
+        "image_center_xml": [
+          316.0,
+          563.0
+        ]
+      },
+      {
+        "id": 21,
+        "attribute": "PV",
+        "addon_id": 3662,
+        "addon_name": "5_HP_Heavy",
+        "addon_level": 5,
+        "quality_squares": 5,
+        "path": [
+          1,
+          3,
+          9,
+          21
+        ],
+        "nominal_probability": 0.05000000074505806,
+        "point_center_xml": [
+          344.0,
+          495.0
+        ],
+        "image_center_xml": [
+          344.0,
+          497.0
+        ]
+      },
+      {
+        "id": 22,
+        "attribute": "Ataque físico",
+        "addon_id": 3666,
+        "addon_name": "5_Atq Fís",
+        "addon_level": 2,
+        "quality_squares": 2,
+        "path": [
+          1,
+          3,
+          9,
+          22
+        ],
+        "nominal_probability": 0.05000000074505806,
+        "point_center_xml": [
+          316.0,
+          430.0
+        ],
+        "image_center_xml": [
+          316.0,
+          432.0
+        ]
+      },
+      {
+        "id": 23,
+        "attribute": "Defesa física",
+        "addon_id": 3665,
+        "addon_name": "5_Def Fís_Pesada",
+        "addon_level": 1,
+        "quality_squares": 1,
+        "path": [
+          1,
+          3,
+          10,
+          23
+        ],
+        "nominal_probability": 0.05000000074505806,
+        "point_center_xml": [
+          344.0,
+          364.0
+        ],
+        "image_center_xml": [
+          344.0,
+          366.0
+        ]
+      },
+      {
+        "id": 24,
+        "attribute": "Defesa mágica",
+        "addon_id": 3658,
+        "addon_name": "5_Def Mág_Pesada",
+        "addon_level": 3,
+        "quality_squares": 3,
+        "path": [
+          1,
+          3,
+          10,
+          24
+        ],
+        "nominal_probability": 0.05000000074505806,
+        "point_center_xml": [
+          372.0,
+          298.0
+        ],
+        "image_center_xml": [
+          372.0,
+          300.0
+        ]
+      },
+      {
+        "id": 25,
+        "attribute": "PV",
+        "addon_id": 3662,
+        "addon_name": "5_HP_Heavy",
+        "addon_level": 2,
+        "quality_squares": 2,
+        "path": [
+          1,
+          4,
+          11,
+          25
+        ],
+        "nominal_probability": 0.05000000074505806,
+        "point_center_xml": [
+          438.0,
+          269.0
+        ],
+        "image_center_xml": [
+          438.0,
+          271.0
+        ]
+      },
+      {
+        "id": 26,
+        "attribute": "Ataque físico",
+        "addon_id": 3666,
+        "addon_name": "5_Atq Fís",
+        "addon_level": 2,
+        "quality_squares": 2,
+        "path": [
+          1,
+          4,
+          11,
+          26
+        ],
+        "nominal_probability": 0.05000000074505806,
+        "point_center_xml": [
+          504.0,
+          241.0
+        ],
+        "image_center_xml": [
+          504.0,
+          243.0
+        ]
+      },
+      {
+        "id": 27,
+        "attribute": "Defesa física",
+        "addon_id": 3665,
+        "addon_name": "5_Def Fís_Pesada",
+        "addon_level": 1,
+        "quality_squares": 1,
+        "path": [
+          1,
+          4,
+          12,
+          27
+        ],
+        "nominal_probability": 0.05000000074505806,
+        "point_center_xml": [
+          636.0,
+          241.0
+        ],
+        "image_center_xml": [
+          636.0,
+          243.0
+        ]
+      },
+      {
+        "id": 28,
+        "attribute": "Defesa mágica",
+        "addon_id": 3658,
+        "addon_name": "5_Def Mág_Pesada",
+        "addon_level": 3,
+        "quality_squares": 3,
+        "path": [
+          1,
+          4,
+          12,
+          28
+        ],
+        "nominal_probability": 0.05000000074505806,
+        "point_center_xml": [
+          702.0,
+          269.0
+        ],
+        "image_center_xml": [
+          702.0,
+          271.0
+        ]
+      },
+      {
+        "id": 29,
+        "attribute": "PV",
+        "addon_id": 3662,
+        "addon_name": "5_HP_Heavy",
+        "addon_level": 1,
+        "quality_squares": 1,
+        "path": [
+          1,
+          5,
+          13,
+          29
+        ],
+        "nominal_probability": 0.05000000074505806,
+        "point_center_xml": [
+          768.0,
+          298.0
+        ],
+        "image_center_xml": [
+          768.0,
+          300.0
+        ]
+      },
+      {
+        "id": 30,
+        "attribute": "Ataque físico",
+        "addon_id": 3666,
+        "addon_name": "5_Atq Fís",
+        "addon_level": 2,
+        "quality_squares": 2,
+        "path": [
+          1,
+          5,
+          13,
+          30
+        ],
+        "nominal_probability": 0.05000000074505806,
+        "point_center_xml": [
+          796.0,
+          364.0
+        ],
+        "image_center_xml": [
+          796.0,
+          366.0
+        ]
+      },
+      {
+        "id": 31,
+        "attribute": "Defesa física",
+        "addon_id": 3665,
+        "addon_name": "5_Def Fís_Pesada",
+        "addon_level": 1,
+        "quality_squares": 1,
+        "path": [
+          1,
+          5,
+          14,
+          31
+        ],
+        "nominal_probability": 0.05000000074505806,
+        "point_center_xml": [
+          824.0,
+          430.0
+        ],
+        "image_center_xml": [
+          824.0,
+          432.0
+        ]
+      },
+      {
+        "id": 32,
+        "attribute": "Defesa mágica",
+        "addon_id": 3658,
+        "addon_name": "5_Def Mág_Pesada",
+        "addon_level": 1,
+        "quality_squares": 1,
+        "path": [
+          1,
+          5,
+          14,
+          32
+        ],
+        "nominal_probability": 0.05000000074505806,
+        "point_center_xml": [
+          796.0,
+          495.0
+        ],
+        "image_center_xml": [
+          796.0,
+          497.0
+        ]
+      },
+      {
+        "id": 33,
+        "attribute": "PV",
+        "addon_id": 3662,
+        "addon_name": "5_HP_Heavy",
+        "addon_level": 4,
+        "quality_squares": 4,
+        "path": [
+          1,
+          6,
+          15,
+          33
+        ],
+        "nominal_probability": 0.05000000074505806,
+        "point_center_xml": [
+          824.0,
+          561.0
+        ],
+        "image_center_xml": [
+          824.0,
+          563.0
+        ]
+      },
+      {
+        "id": 34,
+        "attribute": "Ataque físico",
+        "addon_id": 3666,
+        "addon_name": "5_Atq Fís",
+        "addon_level": 1,
+        "quality_squares": 1,
+        "path": [
+          1,
+          6,
+          15,
+          34
+        ],
+        "nominal_probability": 0.05000000074505806,
+        "point_center_xml": [
+          796.0,
+          627.0
+        ],
+        "image_center_xml": [
+          796.0,
+          629.0
+        ]
+      },
+      {
+        "id": 35,
+        "attribute": "Defesa física",
+        "addon_id": 3665,
+        "addon_name": "5_Def Fís_Pesada",
+        "addon_level": 2,
+        "quality_squares": 2,
+        "path": [
+          1,
+          6,
+          16,
+          35
+        ],
+        "nominal_probability": 0.05000000074505806,
+        "point_center_xml": [
+          664.0,
+          627.0
+        ],
+        "image_center_xml": [
+          664.0,
+          629.0
+        ]
+      },
+      {
+        "id": 36,
+        "attribute": "Defesa mágica",
+        "addon_id": 3658,
+        "addon_name": "5_Def Mág_Pesada",
+        "addon_level": 1,
+        "quality_squares": 1,
+        "path": [
+          1,
+          6,
+          16,
+          36
+        ],
+        "nominal_probability": 0.05000000074505806,
+        "point_center_xml": [
+          598.0,
+          655.0
+        ],
+        "image_center_xml": [
+          598.0,
+          657.0
+        ]
+      }
+    ]
+  },
+  {
+    "item_id": 64111,
+    "item_name": "Conduíte do Cosmo: Peso",
+    "config_id": 6286,
+    "tree_id": 6407,
+    "tree_name": "Armadura de Tecido Nível 92",
+    "level": 92,
+    "xml": "medal_random7.xml",
+    "leaves": [
+      {
+        "id": 17,
+        "attribute": "PV",
+        "addon_id": 3660,
+        "addon_name": "5_HP_Robe",
+        "addon_level": 3,
+        "quality_squares": 3,
+        "path": [
+          1,
+          2,
+          7,
+          17
+        ],
+        "nominal_probability": 0.05000000074505806,
+        "point_center_xml": [
+          542.0,
+          655.0
+        ],
+        "image_center_xml": [
+          542.0,
+          657.0
+        ]
+      },
+      {
+        "id": 18,
+        "attribute": "Ataque mágico",
+        "addon_id": 3659,
+        "addon_name": "5_Atq Mág",
+        "addon_level": 2,
+        "quality_squares": 2,
+        "path": [
+          1,
+          2,
+          7,
+          18
+        ],
+        "nominal_probability": 0.05000000074505806,
+        "point_center_xml": [
+          476.0,
+          627.0
+        ],
+        "image_center_xml": [
+          476.0,
+          629.0
+        ]
+      },
+      {
+        "id": 19,
+        "attribute": "Defesa física",
+        "addon_id": 3663,
+        "addon_name": "5_Def Fís_Túnica",
+        "addon_level": 1,
+        "quality_squares": 1,
+        "path": [
+          1,
+          2,
+          8,
+          19
+        ],
+        "nominal_probability": 0.05000000074505806,
+        "point_center_xml": [
+          344.0,
+          627.0
+        ],
+        "image_center_xml": [
+          344.0,
+          629.0
+        ]
+      },
+      {
+        "id": 20,
+        "attribute": "Defesa mágica",
+        "addon_id": 3656,
+        "addon_name": "5_Def Mág_Túnica",
+        "addon_level": 2,
+        "quality_squares": 2,
+        "path": [
+          1,
+          2,
+          8,
+          20
+        ],
+        "nominal_probability": 0.05000000074505806,
+        "point_center_xml": [
+          316.0,
+          561.0
+        ],
+        "image_center_xml": [
+          316.0,
+          563.0
+        ]
+      },
+      {
+        "id": 21,
+        "attribute": "PV",
+        "addon_id": 3660,
+        "addon_name": "5_HP_Robe",
+        "addon_level": 5,
+        "quality_squares": 5,
+        "path": [
+          1,
+          3,
+          9,
+          21
+        ],
+        "nominal_probability": 0.05000000074505806,
+        "point_center_xml": [
+          344.0,
+          495.0
+        ],
+        "image_center_xml": [
+          344.0,
+          497.0
+        ]
+      },
+      {
+        "id": 22,
+        "attribute": "Ataque mágico",
+        "addon_id": 3659,
+        "addon_name": "5_Atq Mág",
+        "addon_level": 2,
+        "quality_squares": 2,
+        "path": [
+          1,
+          3,
+          9,
+          22
+        ],
+        "nominal_probability": 0.05000000074505806,
+        "point_center_xml": [
+          316.0,
+          430.0
+        ],
+        "image_center_xml": [
+          316.0,
+          432.0
+        ]
+      },
+      {
+        "id": 23,
+        "attribute": "Defesa física",
+        "addon_id": 3663,
+        "addon_name": "5_Def Fís_Túnica",
+        "addon_level": 1,
+        "quality_squares": 1,
+        "path": [
+          1,
+          3,
+          10,
+          23
+        ],
+        "nominal_probability": 0.05000000074505806,
+        "point_center_xml": [
+          344.0,
+          364.0
+        ],
+        "image_center_xml": [
+          344.0,
+          366.0
+        ]
+      },
+      {
+        "id": 24,
+        "attribute": "Defesa mágica",
+        "addon_id": 3656,
+        "addon_name": "5_Def Mág_Túnica",
+        "addon_level": 3,
+        "quality_squares": 3,
+        "path": [
+          1,
+          3,
+          10,
+          24
+        ],
+        "nominal_probability": 0.05000000074505806,
+        "point_center_xml": [
+          372.0,
+          298.0
+        ],
+        "image_center_xml": [
+          372.0,
+          300.0
+        ]
+      },
+      {
+        "id": 25,
+        "attribute": "PV",
+        "addon_id": 3660,
+        "addon_name": "5_HP_Robe",
+        "addon_level": 2,
+        "quality_squares": 2,
+        "path": [
+          1,
+          4,
+          11,
+          25
+        ],
+        "nominal_probability": 0.05000000074505806,
+        "point_center_xml": [
+          438.0,
+          269.0
+        ],
+        "image_center_xml": [
+          438.0,
+          271.0
+        ]
+      },
+      {
+        "id": 26,
+        "attribute": "Ataque mágico",
+        "addon_id": 3659,
+        "addon_name": "5_Atq Mág",
+        "addon_level": 2,
+        "quality_squares": 2,
+        "path": [
+          1,
+          4,
+          11,
+          26
+        ],
+        "nominal_probability": 0.05000000074505806,
+        "point_center_xml": [
+          504.0,
+          241.0
+        ],
+        "image_center_xml": [
+          504.0,
+          243.0
+        ]
+      },
+      {
+        "id": 27,
+        "attribute": "Defesa física",
+        "addon_id": 3663,
+        "addon_name": "5_Def Fís_Túnica",
+        "addon_level": 1,
+        "quality_squares": 1,
+        "path": [
+          1,
+          4,
+          12,
+          27
+        ],
+        "nominal_probability": 0.05000000074505806,
+        "point_center_xml": [
+          636.0,
+          241.0
+        ],
+        "image_center_xml": [
+          636.0,
+          243.0
+        ]
+      },
+      {
+        "id": 28,
+        "attribute": "Defesa mágica",
+        "addon_id": 3656,
+        "addon_name": "5_Def Mág_Túnica",
+        "addon_level": 3,
+        "quality_squares": 3,
+        "path": [
+          1,
+          4,
+          12,
+          28
+        ],
+        "nominal_probability": 0.05000000074505806,
+        "point_center_xml": [
+          702.0,
+          269.0
+        ],
+        "image_center_xml": [
+          702.0,
+          271.0
+        ]
+      },
+      {
+        "id": 29,
+        "attribute": "PV",
+        "addon_id": 3660,
+        "addon_name": "5_HP_Robe",
+        "addon_level": 1,
+        "quality_squares": 1,
+        "path": [
+          1,
+          5,
+          13,
+          29
+        ],
+        "nominal_probability": 0.05000000074505806,
+        "point_center_xml": [
+          768.0,
+          298.0
+        ],
+        "image_center_xml": [
+          768.0,
+          300.0
+        ]
+      },
+      {
+        "id": 30,
+        "attribute": "Ataque mágico",
+        "addon_id": 3659,
+        "addon_name": "5_Atq Mág",
+        "addon_level": 2,
+        "quality_squares": 2,
+        "path": [
+          1,
+          5,
+          13,
+          30
+        ],
+        "nominal_probability": 0.05000000074505806,
+        "point_center_xml": [
+          796.0,
+          364.0
+        ],
+        "image_center_xml": [
+          796.0,
+          366.0
+        ]
+      },
+      {
+        "id": 31,
+        "attribute": "Defesa física",
+        "addon_id": 3663,
+        "addon_name": "5_Def Fís_Túnica",
+        "addon_level": 1,
+        "quality_squares": 1,
+        "path": [
+          1,
+          5,
+          14,
+          31
+        ],
+        "nominal_probability": 0.05000000074505806,
+        "point_center_xml": [
+          824.0,
+          430.0
+        ],
+        "image_center_xml": [
+          824.0,
+          432.0
+        ]
+      },
+      {
+        "id": 32,
+        "attribute": "Defesa mágica",
+        "addon_id": 3656,
+        "addon_name": "5_Def Mág_Túnica",
+        "addon_level": 1,
+        "quality_squares": 1,
+        "path": [
+          1,
+          5,
+          14,
+          32
+        ],
+        "nominal_probability": 0.05000000074505806,
+        "point_center_xml": [
+          796.0,
+          495.0
+        ],
+        "image_center_xml": [
+          796.0,
+          497.0
+        ]
+      },
+      {
+        "id": 33,
+        "attribute": "PV",
+        "addon_id": 3660,
+        "addon_name": "5_HP_Robe",
+        "addon_level": 4,
+        "quality_squares": 4,
+        "path": [
+          1,
+          6,
+          15,
+          33
+        ],
+        "nominal_probability": 0.05000000074505806,
+        "point_center_xml": [
+          824.0,
+          561.0
+        ],
+        "image_center_xml": [
+          824.0,
+          563.0
+        ]
+      },
+      {
+        "id": 34,
+        "attribute": "Ataque mágico",
+        "addon_id": 3659,
+        "addon_name": "5_Atq Mág",
+        "addon_level": 1,
+        "quality_squares": 1,
+        "path": [
+          1,
+          6,
+          15,
+          34
+        ],
+        "nominal_probability": 0.05000000074505806,
+        "point_center_xml": [
+          796.0,
+          627.0
+        ],
+        "image_center_xml": [
+          796.0,
+          629.0
+        ]
+      },
+      {
+        "id": 35,
+        "attribute": "Defesa física",
+        "addon_id": 3663,
+        "addon_name": "5_Def Fís_Túnica",
+        "addon_level": 2,
+        "quality_squares": 2,
+        "path": [
+          1,
+          6,
+          16,
+          35
+        ],
+        "nominal_probability": 0.05000000074505806,
+        "point_center_xml": [
+          664.0,
+          627.0
+        ],
+        "image_center_xml": [
+          664.0,
+          629.0
+        ]
+      },
+      {
+        "id": 36,
+        "attribute": "Defesa mágica",
+        "addon_id": 3656,
+        "addon_name": "5_Def Mág_Túnica",
+        "addon_level": 1,
+        "quality_squares": 1,
+        "path": [
+          1,
+          6,
+          16,
+          36
+        ],
+        "nominal_probability": 0.05000000074505806,
+        "point_center_xml": [
+          598.0,
+          655.0
+        ],
+        "image_center_xml": [
+          598.0,
+          657.0
+        ]
+      }
+    ]
+  }
+]

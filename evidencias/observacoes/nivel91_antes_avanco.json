@@ -1,0 +1,22 @@
+{
+  "origem": "Captura fornecida pelo usuario na conversa; nao e leitura automatizada do jogo",
+  "nivel": 91,
+  "no_atual": 1,
+  "contador_exploracao": 2704,
+  "contador_separar_almas": 1092,
+  "saidas_raiz": [
+    {
+      "no": 2,
+      "probabilidade_exibida": 0.5
+    },
+    {
+      "no": 3,
+      "probabilidade_exibida": 0.5
+    }
+  ],
+  "alvo": null,
+  "atributo_ativado": null,
+  "estado": "Antes do avanco informado pelo usuario",
+  "layout": "medal_random1.xml",
+  "reset_observado": false
+}

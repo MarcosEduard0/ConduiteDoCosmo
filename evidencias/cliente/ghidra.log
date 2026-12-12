@@ -1,0 +1,83 @@
+2026-12-11 19:47:19 INFO  (LoggingInitialization) Using log config file: jar:file:/C:/Users/Marcos%20Eduardo/Desktop/ghidra-master/investigation/tools/ghidra_11.0.3_PUBLIC/Ghidra/Framework/Generic/lib/Generic.jar!/generic.log4j.xml  
+2026-12-11 19:47:19 INFO  (LoggingInitialization) Using log file: .\investigation\evidence\ghidra.log  
+2026-12-11 19:47:19 INFO  (Preferences) Loading user preferences: C:\Users\Marcos Eduardo\Desktop\ghidra-master\investigation\tools\home\.ghidra\.ghidra_11.0.3_PUBLIC\preferences  
+2026-12-11 19:47:19 INFO  (ClassSearcher) Searching for classes...  
+2026-12-11 19:47:20 INFO  (ClassSearcher) Class search complete (1688 ms)  
+2026-12-11 19:47:20 INFO  (SSLContextInitializer) Initializing SSL Context  
+2026-12-11 19:47:20 INFO  (SecureRandomFactory) Initializing Random Number Generator...  
+2026-12-11 19:47:21 INFO  (SecureRandomFactory) Random Number Generator initialization complete: SHA1PRNG  
+2026-12-11 19:47:21 INFO  (ApplicationTrustManagerFactory) Trust manager disabled, cacerts have not been set  
+2026-12-11 19:47:21 INFO  (FileCacheMaintenanceDaemon) Starting cache cleanup: C:\Users\Marcos Eduardo\Desktop\ghidra-master\investigation\tools\home\Ghidra\fscache2  
+2026-12-11 19:47:21 INFO  (FileCacheMaintenanceDaemon) Finished cache cleanup, estimated storage used: 0  
+2026-12-11 19:47:21 INFO  (HeadlessAnalyzer) HEADLESS Script Paths:
+    C:\Users\Marcos Eduardo\Desktop\ghidra-master\investigation\tools\ghidra_11.0.3_PUBLIC\Ghidra\Processors\DATA\ghidra_scripts
+    C:\Users\Marcos Eduardo\Desktop\ghidra-master\investigation\tools\ghidra_11.0.3_PUBLIC\Ghidra\Features\FileFormats\ghidra_scripts
+    C:\Users\Marcos Eduardo\Desktop\ghidra-master\investigation\tools\ghidra_11.0.3_PUBLIC\Ghidra\Features\MicrosoftCodeAnalyzer\ghidra_scripts
+    C:\Users\Marcos Eduardo\Desktop\ghidra-master\investigation\tools\ghidra_11.0.3_PUBLIC\Ghidra\Features\BSim\ghidra_scripts
+    C:\Users\Marcos Eduardo\Desktop\ghidra-master\investigation\tools\ghidra_11.0.3_PUBLIC\Ghidra\Debug\Debugger-agent-frida\ghidra_scripts
+    C:\Users\Marcos Eduardo\Desktop\ghidra-master\investigation\tools\ghidra_11.0.3_PUBLIC\Ghidra\Features\SystemEmulation\ghidra_scripts
+    C:\Users\Marcos Eduardo\Desktop\ghidra-master\investigation\tools\ghidra_11.0.3_PUBLIC\Ghidra\Processors\Atmel\ghidra_scripts
+    C:\Users\Marcos Eduardo\Desktop\ghidra-master\investigation\scripts
+    C:\Users\Marcos Eduardo\Desktop\ghidra-master\investigation\tools\ghidra_11.0.3_PUBLIC\Ghidra\Features\GnuDemangler\ghidra_scripts
+    C:\Users\Marcos Eduardo\Desktop\ghidra-master\investigation\tools\ghidra_11.0.3_PUBLIC\Ghidra\Debug\Debugger\ghidra_scripts
+    C:\Users\Marcos Eduardo\Desktop\ghidra-master\investigation\tools\ghidra_11.0.3_PUBLIC\Ghidra\Features\Decompiler\ghidra_scripts
+    C:\Users\Marcos Eduardo\Desktop\ghidra-master\investigation\tools\ghidra_11.0.3_PUBLIC\Ghidra\Processors\8051\ghidra_scripts
+    C:\Users\Marcos Eduardo\Desktop\ghidra-master\investigation\tools\ghidra_11.0.3_PUBLIC\Ghidra\Processors\PIC\ghidra_scripts
+    C:\Users\Marcos Eduardo\Desktop\ghidra-master\investigation\tools\ghidra_11.0.3_PUBLIC\Ghidra\Features\BytePatterns\ghidra_scripts
+    C:\Users\Marcos Eduardo\Desktop\ghidra-master\investigation\tools\ghidra_11.0.3_PUBLIC\Ghidra\Features\Base\ghidra_scripts
+    C:\Users\Marcos Eduardo\Desktop\ghidra-master\investigation\tools\ghidra_11.0.3_PUBLIC\Ghidra\Processors\JVM\ghidra_scripts
+    C:\Users\Marcos Eduardo\Desktop\ghidra-master\investigation\tools\ghidra_11.0.3_PUBLIC\Ghidra\Features\PDB\ghidra_scripts
+    C:\Users\Marcos Eduardo\Desktop\ghidra-master\investigation\tools\ghidra_11.0.3_PUBLIC\Ghidra\Debug\Debugger-agent-dbgmodel-traceloader\ghidra_scripts
+    C:\Users\Marcos Eduardo\Desktop\ghidra-master\investigation\tools\ghidra_11.0.3_PUBLIC\Ghidra\Debug\Debugger-rmi-trace\ghidra_scripts
+    C:\Users\Marcos Eduardo\Desktop\ghidra-master\investigation\tools\ghidra_11.0.3_PUBLIC\Ghidra\Features\Python\ghidra_scripts
+    C:\Users\Marcos Eduardo\Desktop\ghidra-master\investigation\tools\ghidra_11.0.3_PUBLIC\Ghidra\Features\VersionTracking\ghidra_scripts
+    C:\Users\Marcos Eduardo\Desktop\ghidra-master\investigation\tools\ghidra_11.0.3_PUBLIC\Ghidra\Features\FunctionID\ghidra_scripts  
+2026-12-11 19:47:21 INFO  (HeadlessAnalyzer) HEADLESS: execution starts  
+2026-12-11 19:47:21 INFO  (HeadlessAnalyzer) Creating project: C:\Users\Marcos Eduardo\Desktop\ghidra-master\.\investigation\Conduit  
+2026-12-11 19:47:21 DEBUG (DefaultProjectManager) No tools found; Installing default tools  
+2026-12-11 19:47:21 DEBUG (DefaultProjectManager) 	no recent project directories found  
+2026-12-11 19:47:21 INFO  (DefaultProject) Creating project: C:\Users\Marcos Eduardo\Desktop\ghidra-master\.\investigation\Conduit  
+2026-12-11 19:47:21 INFO  (HeadlessAnalyzer) REPORT: Processing input files:   
+2026-12-11 19:47:21 INFO  (HeadlessAnalyzer)      project: C:\Users\Marcos Eduardo\Desktop\ghidra-master\.\investigation\Conduit  
+2026-12-11 19:47:21 INFO  (HeadlessAnalyzer) IMPORTING: file:///C:/Users/Marcos Eduardo/Desktop/ghidra-master/elementclient_64.exe  
+2026-12-11 19:47:23 DEBUG (SleighLanguage) Sleigh compile: -DBaseDir=C:/Users/Marcos Eduardo/Desktop/ghidra-master/investigation/tools/ghidra_11.0.3_PUBLIC/ -i C:\Users\Marcos Eduardo\Desktop\ghidra-master\investigation\tools\ghidra_11.0.3_PUBLIC\Ghidra\Processors\x86\data\sleighArgs.txt C:\Users\Marcos Eduardo\Desktop\ghidra-master\investigation\tools\ghidra_11.0.3_PUBLIC\Ghidra\Processors\x86\data\languages\x86-64.slaspec C:\Users\Marcos Eduardo\Desktop\ghidra-master\investigation\tools\ghidra_11.0.3_PUBLIC\Ghidra\Processors\x86\data\languages\x86-64.sla   
+2026-12-11 19:47:25 WARN  (SleighCompile) 258 NOP constructors found  
+2026-12-11 19:47:25 WARN  (SleighCompile) Use -n switch to list each individually  
+2026-12-11 19:47:25 WARN  (SleighCompile) ia.sinc:679: Table 'pcRelSimm32' exports size 0  
+2026-12-11 19:47:25 WARN  (SleighCompile) 180 unnecessary extensions/truncations were converted to copies  
+2026-12-11 19:47:25 WARN  (SleighCompile) Use -u switch to list each individually  
+2026-12-11 19:47:25 WARN  (SleighCompile) 13 operations wrote to temporaries that were not read  
+2026-12-11 19:47:25 WARN  (SleighCompile) Use -t switch to list each individually  
+2026-12-11 19:47:25 WARN  (SleighCompile) ia.sinc:662: Unreferenced table: 'imm32_64'  
+2026-12-11 19:47:31 INFO  (AutoImporter) Using Loader: Portable Executable (PE)  
+2026-12-11 19:47:31 INFO  (AutoImporter) Using Language/Compiler: x86:LE:64:default:windows  
+2026-12-11 19:47:32 INFO  (TLSDirectory) TLS callbacks at 141400fe0  
+2026-12-11 19:48:16 DEBUG (WEVTResourceDataType) Error processing Provider Element.  
+2026-12-11 19:48:19 INFO  (TLSDirectory) TLS callbacks at 1801bd870  
+2026-12-11 19:48:21 DEBUG (WEVTResourceDataType) Error processing Provider Element.  
+2026-12-11 19:48:36 INFO  (TLSDirectory) TLS callbacks at 1800e48a8  
+2026-12-11 19:48:36 DEBUG (WEVTResourceDataType) Error processing Provider Element.  
+2026-12-11 19:48:39 INFO  (TLSDirectory) TLS callbacks at 1800af9d8  
+2026-12-11 19:48:43 INFO  (TLSDirectory) TLS callbacks at 18065f640  
+2026-12-11 19:48:49 INFO  (TLSDirectory) TLS callbacks at 180040e80  
+2026-12-11 19:48:55 INFO  (TLSDirectory) TLS callbacks at 18013bd38  
+2026-12-11 19:48:55 DEBUG (WEVTResourceDataType) Error processing Provider Element.  
+2026-12-11 19:48:57 DEBUG (WEVTResourceDataType) Error processing Provider Element.  
+2026-12-11 19:49:00 INFO  (TLSDirectory) TLS callbacks at 18022f298  
+2026-12-11 19:49:02 DEBUG (WEVTResourceDataType) Error processing Provider Element.  
+2026-12-11 19:49:03 DEBUG (WEVTResourceDataType) Error processing Provider Element.  
+2026-12-11 19:49:04 INFO  (HeadlessAnalyzer) IMPORTING: Loaded 0 additional files  
+2026-12-11 19:49:04 INFO  (HeadlessAnalyzer) ANALYZING all memory and code: file:///C:/Users/Marcos Eduardo/Desktop/ghidra-master/elementclient_64.exe  
+2026-12-11 19:49:04 DEBUG (SymbolServerService) SymbolServerService: querying Program's Import Location - C:\Users\Marcos Eduardo\Desktop\ghidra-master for ElementClient_64.pdb, bc743dbb-9e7b-494e-afd3-ab6ac56c8637, 101, 0, ???  
+2026-12-11 19:49:04 DEBUG (SymbolServerService) SymbolServerService: got 0 results from Program's Import Location - C:\Users\Marcos Eduardo\Desktop\ghidra-master  
+2026-12-11 19:49:04 DEBUG (SymbolServerService) SymbolServerService: found 0 matches  
+2026-12-11 19:49:04 INFO  (PdbUniversalAnalyzer) Skipping PDB processing: failed to locate PDB file in configured locations  
+2026-12-11 19:49:04 INFO  (PdbUniversalAnalyzer) Use a script to set the PDB file location. I.e.,
+    PdbAnalyzer.setPdbFileOption(currentProgram, new File("/path/to/pdb/file.pdb")); or
+    PdbUniversalAnalyzer.setPdbFileOption(currentProgram, new File("/path/to/pdb/file.pdb"));
+Or set the symbol server search configuration using:    PdbPlugin.saveSymbolServerServiceConfig(...);
+ This must be done using a pre-script (prior to analysis).  
+2026-12-11 19:49:06 INFO  (PackedDatabaseCache) Packed database cache: C:\Users\Marcos Eduardo\Desktop\ghidra-master\investigation\tools\home\Ghidra\packed-db-cache  
+2026-12-11 19:49:06 DEBUG (PackedDatabaseCache) Caching packed database: C:\Users\Marcos Eduardo\Desktop\ghidra-master\investigation\tools\ghidra_11.0.3_PUBLIC\Ghidra\Features\Base\data\typeinfo\win32\windows_vs12_64.gdt  
+2026-12-11 19:49:06 DEBUG (PackedDatabase) Unpacking database C:\Users\Marcos Eduardo\Desktop\ghidra-master\investigation\tools\ghidra_11.0.3_PUBLIC\Ghidra\Features\Base\data\typeinfo\win32\windows_vs12_64.gdt -> C:\Users\Marcos Eduardo\Desktop\ghidra-master\investigation\tools\home\Ghidra\packed-db-cache\pdbB70BC8B8\db.1.gbf  
+2026-12-11 19:49:06 DEBUG (PackedDatabaseCache) Cache update completed: C:\Users\Marcos Eduardo\Desktop\ghidra-master\investigation\tools\ghidra_11.0.3_PUBLIC\Ghidra\Features\Base\data\typeinfo\win32\windows_vs12_64.gdt  
