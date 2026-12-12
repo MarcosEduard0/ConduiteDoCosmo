@@ -2,6 +2,8 @@
 
 ## Uso atual
 
+- [Interface .NET 0.5](INTERFACE_05.md): visual e seleção máxima por nível.
+
 - [Ghidra no workspace](USAR_GHIDRA.md): caminhos, banco e exportação.
 - [Aplicação .NET](../dotnet/README.md): calibração, execução e parada.
 - [Organização do workspace](ORGANIZACAO.md): limpeza e preservação dos arquivos.

@@ -12,51 +12,81 @@ internal sealed class MainForm:Form
     readonly CalibrationSession calibrationSession=new();
     bool Calibrating=>calibrationSession.Pending!=null;
     const int CalibrationHotkey=0x4341;
-    readonly ComboBox processes=new(){DropDownStyle=ComboBoxStyle.DropDownList,Width=245};
-    readonly ComboBox targets=new(){DropDownStyle=ComboBoxStyle.DropDownList,Dock=DockStyle.Fill};
+    readonly ComboBox processes=new DarkCombo(){DropDownStyle=ComboBoxStyle.DropDownList,Width=245};
+    readonly ComboBox targets=new DarkCombo(){DropDownStyle=ComboBoxStyle.DropDownList,Dock=DockStyle.Fill};
     readonly Label stateLabel=new(){AutoSize=true,MaximumSize=new(1050,0)};
     readonly Label pathLabel=new(){AutoSize=true,MaximumSize=new(1000,0)};
     readonly Label status=new(){AutoSize=true,MaximumSize=new(1040,0),Font=new("Segoe UI",10,FontStyle.Bold)};
-    readonly TextBox history=new(){Multiline=true,ReadOnly=true,ScrollBars=ScrollBars.Vertical,Dock=DockStyle.Fill};
-    readonly Button start=new(){Text="INICIAR — consome itens",AutoSize=true};
-    readonly Button connect=new(){Text="Conectar / reconectar",AutoSize=true};
+    readonly RichTextBox history=new(){ReadOnly=true,BorderStyle=BorderStyle.None,WordWrap=false,DetectUrls=false,ScrollBars=RichTextBoxScrollBars.Both,Dock=DockStyle.Fill};
+    readonly Button start=new ModernButton(){Text="INICIAR — consome itens",AutoSize=true};
+    readonly Button connect=new ModernButton(){Text="Conectar / reconectar",AutoSize=true};
     readonly Dictionary<ActionKind,Calibration> calibration=[];
     readonly Dictionary<ActionKind,Label> calibrationLabels=[];
     readonly List<Control> locked=[];
     readonly List<Control> needsTree=[];
+    readonly Label connectionBadge=new(){AutoSize=true};
+    readonly Label footerState=new(){AutoSize=true};
+    readonly Label counters=new(){AutoSize=true};
+    readonly Label selectedTarget=new(){AutoSize=true};
+    readonly ActivityStrip activity=new(){Dock=DockStyle.Fill};
     readonly GraphPanel graph;
     readonly System.Windows.Forms.Timer timer=new(){Interval=200};
     public bool Running=>worker is {IsCompleted:false};
     public MainForm()
     {
-        Text="Conduíte do Cosmo — C# / .NET 0.4.1";ClientSize=new(1120,830);MinimumSize=new(1000,780);
-        Font=new("Segoe UI",10);StartPosition=FormStartPosition.CenterScreen;
+        Text="Conduíte do Cosmo — .NET 0.5";ClientSize=new(1440,950);MinimumSize=new(1180,850);
+        AutoScaleMode=AutoScaleMode.Dpi;Font=new("Segoe UI",10);StartPosition=FormStartPosition.CenterScreen;
+        BackColor=VisualTheme.Background;ForeColor=VisualTheme.Text;
         graph=new(catalog){Dock=DockStyle.Fill};graph.Picked+=PickTarget;
-        var main=new TableLayoutPanel(){Dock=DockStyle.Fill,Padding=new(14),ColumnCount=1,RowCount=9};
-        main.RowStyles.Add(new(SizeType.AutoSize));main.RowStyles.Add(new(SizeType.AutoSize));main.RowStyles.Add(new(SizeType.AutoSize));
-        main.RowStyles.Add(new(SizeType.Percent,100));main.RowStyles.Add(new(SizeType.AutoSize));main.RowStyles.Add(new(SizeType.AutoSize));main.RowStyles.Add(new(SizeType.AutoSize));main.RowStyles.Add(new(SizeType.Absolute,100));main.RowStyles.Add(new(SizeType.AutoSize));
-        Controls.Add(main);
-        main.Controls.Add(new Label(){Text="Conduíte do Cosmo",Font=new("Segoe UI",20,FontStyle.Bold),AutoSize=true},0,0);
-        var connection=new FlowLayoutPanel(){AutoSize=true,Dock=DockStyle.Fill};
-        var refresh=new Button(){Text="Atualizar processos",AutoSize=true};refresh.Click+=(_,_)=>RefreshProcesses();connect.Click+=(_,_)=>Connect();
-        connection.Controls.AddRange([processes,refresh,connect]);main.Controls.Add(connection,0,1);locked.AddRange([processes,refresh,connect]);
-        main.Controls.Add(stateLabel,0,2);
-        var body=new TableLayoutPanel(){Dock=DockStyle.Fill,ColumnCount=2,RowCount=1};body.ColumnStyles.Add(new(SizeType.Percent,100));body.ColumnStyles.Add(new(SizeType.Absolute,350));main.Controls.Add(body,0,3);
-        var map=new TableLayoutPanel(){Dock=DockStyle.Fill,ColumnCount=1,RowCount=2};map.RowStyles.Add(new(SizeType.Percent,100));map.RowStyles.Add(new(SizeType.AutoSize));map.Controls.Add(graph,0,0);map.Controls.Add(targets,0,1);body.Controls.Add(map,0,0);locked.Add(targets);
-        targets.SelectedIndexChanged+=(_,_)=>SelectTarget();
-        var right=new FlowLayoutPanel(){Dock=DockStyle.Fill,FlowDirection=FlowDirection.TopDown,WrapContents=false,AutoScroll=true,Padding=new(8)};body.Controls.Add(right,1,0);
-        right.Controls.Add(new Label(){Text="Clique em Calibrar os dois. No jogo, use Ctrl+A\nsobre Exploração; depois sobre Separar Almas.\nO atalho só lê a posição; não clica.",AutoSize=true});
-        foreach(var (action,label) in new[]{(ActionKind.Advance,"Exploração do Nódulo"),(ActionKind.Reset,"Separar Almas")})
+        var shell=new TableLayoutPanel(){Dock=DockStyle.Fill,Padding=new(18,10,18,8),ColumnCount=1,RowCount=3};
+        shell.RowStyles.Add(new(SizeType.Absolute,54));shell.RowStyles.Add(new(SizeType.Percent,100));shell.RowStyles.Add(new(SizeType.Absolute,34));Controls.Add(shell);
+        var heading=new Label(){Text="◈  Conduíte do Cosmo",Font=new("Segoe UI",21,FontStyle.Bold),AutoSize=true,ForeColor=VisualTheme.Text};
+        var header=new FlowLayoutPanel(){Dock=DockStyle.Fill,WrapContents=false};header.Controls.Add(heading);
+        header.Controls.Add(new Label(){Text=".NET 0.5",AutoSize=true,ForeColor=VisualTheme.Muted,Margin=new(14,15,0,0)});shell.Controls.Add(header,0,0);
+        var columns=new TableLayoutPanel(){Dock=DockStyle.Fill,ColumnCount=2,RowCount=1,Margin=new(0)};columns.ColumnStyles.Add(new(SizeType.Percent,63));columns.ColumnStyles.Add(new(SizeType.Percent,37));shell.Controls.Add(columns,0,1);
+        var left=new TableLayoutPanel(){Dock=DockStyle.Fill,ColumnCount=1,RowCount=2,Margin=new(0,0,14,0)};left.RowStyles.Add(new(SizeType.Percent,100));left.RowStyles.Add(new(SizeType.Absolute,178));columns.Controls.Add(left,0,0);
+        var graphCard=new Card("◈  Árvore do Conduíte"){Dock=DockStyle.Fill};left.Controls.Add(graphCard,0,0);
+        var map=new TableLayoutPanel(){Dock=DockStyle.Fill,ColumnCount=1,RowCount=3,Margin=new(0)};map.RowStyles.Add(new(SizeType.Percent,100));map.RowStyles.Add(new(SizeType.AutoSize));map.RowStyles.Add(new(SizeType.Absolute,32));graphCard.Controls.Add(map);
+        map.Controls.Add(graph,0,0);
+        var legend=new FlowLayoutPanel(){AutoSize=true,Dock=DockStyle.Fill,Margin=new(0,8,0,2)};
+        foreach(var (text,color) in new[]{("Disponível",Color.FromArgb(75,176,221)),("Atual",VisualTheme.Yellow),("Ativado",VisualTheme.Green),("Alvo",VisualTheme.Orange),("Caminho percorrido",VisualTheme.Yellow)})
+            legend.Controls.Add(new Label(){Text=(text=="Caminho percorrido"?"━ ":"● ")+text,ForeColor=color,AutoSize=true,Font=new("Segoe UI",9),Margin=new(0,0,14,0)});
+        map.Controls.Add(legend,0,1);pathLabel.Dock=DockStyle.Fill;pathLabel.AutoSize=false;pathLabel.ForeColor=VisualTheme.Muted;pathLabel.Font=new("Segoe UI",9);map.Controls.Add(pathLabel,0,2);
+        var logCard=new Card("≡  Log da execução"){Dock=DockStyle.Fill,Margin=new(0)};left.Controls.Add(logCard,0,1);
+        history.BackColor=VisualTheme.Panel;history.ForeColor=VisualTheme.Text;history.Font=new("Segoe UI",9);logCard.Controls.Add(history);
+        var right=new FlowLayoutPanel(){Dock=DockStyle.Fill,FlowDirection=FlowDirection.TopDown,WrapContents=false,AutoScroll=true,Margin=new(0)};columns.Controls.Add(right,1,0);
+        var cards=new List<Card>();
+        Card AddCard(string title,int height){var c=new Card(title){Height=height,Width=460};cards.Add(c);right.Controls.Add(c);return c;}
+        void ResizeCards(){foreach(var card in cards)card.Width=Math.Max(300,right.Width-SystemInformation.VerticalScrollBarWidth-32);}
+        right.Resize+=(_,_)=>ResizeCards();
+        var connection=AddCard("▣  Processo e conexão",136);
+        var connections=new TableLayoutPanel(){Dock=DockStyle.Fill,ColumnCount=2,RowCount=2,Margin=new(0)};connections.ColumnStyles.Add(new(SizeType.Percent,100));connections.ColumnStyles.Add(new(SizeType.Absolute,46));connections.RowStyles.Add(new(SizeType.Absolute,36));connections.RowStyles.Add(new(SizeType.Percent,100));connection.Controls.Add(connections);
+        processes.Dock=DockStyle.Fill;var refresh=new ModernButton(){Text="↻",Dock=DockStyle.Fill,Font=new("Segoe UI",16)};refresh.Click+=(_,_)=>RefreshProcesses();connect.Click+=(_,_)=>Connect();
+        connections.Controls.Add(processes,0,0);connections.Controls.Add(refresh,1,0);
+        var connectionRow=new TableLayoutPanel(){Dock=DockStyle.Fill,ColumnCount=2,RowCount=1,Margin=new(0)};connectionRow.ColumnStyles.Add(new(SizeType.Percent,45));connectionRow.ColumnStyles.Add(new(SizeType.Percent,55));connectionRow.RowStyles.Add(new(SizeType.Percent,100));
+        connectionBadge.AutoSize=false;connectionBadge.Dock=DockStyle.Fill;connectionBadge.TextAlign=ContentAlignment.MiddleLeft;connectionBadge.ForeColor=VisualTheme.Red;connectionBadge.Text="● Desconectado";connectionBadge.Font=new("Segoe UI",9);connectionRow.Controls.Add(connectionBadge,0,0);connect.AutoSize=false;connect.Dock=DockStyle.Fill;connect.Text="Conectar / reconectar";connect.Font=new("Segoe UI",9);connectionRow.Controls.Add(connect,1,0);connections.Controls.Add(connectionRow,0,1);connections.SetColumnSpan(connectionRow,2);locked.AddRange([processes,refresh,connect]);
+        var controls=AddCard("☷  Controles",260);
+        var controlGrid=new TableLayoutPanel(){Dock=DockStyle.Fill,ColumnCount=2,RowCount=5,Margin=new(0)};controlGrid.ColumnStyles.Add(new(SizeType.Percent,50));controlGrid.ColumnStyles.Add(new(SizeType.Percent,50));
+        foreach(int height in new[]{22,35,46,51,40})controlGrid.RowStyles.Add(new(SizeType.Absolute,height));controls.Controls.Add(controlGrid);
+        selectedTarget.Text="Nó alvo";selectedTarget.ForeColor=VisualTheme.Muted;controlGrid.Controls.Add(selectedTarget,0,0);controlGrid.SetColumnSpan(selectedTarget,2);
+        targets.Dock=DockStyle.Fill;controlGrid.Controls.Add(targets,0,1);controlGrid.SetColumnSpan(targets,2);locked.Add(targets);targets.SelectedIndexChanged+=(_,_)=>SelectTarget();
+        start.Text="▶  Iniciar";start.BackColor=Color.FromArgb(8,124,63);start.Dock=DockStyle.Fill;start.AutoSize=false;start.Click+=async (_,_)=>await StartRun();
+        var stop=new ModernButton(){Text="■  Parar · F9",Dock=DockStyle.Fill};stop.Click+=(_,_)=>Stop();controlGrid.Controls.Add(start,0,2);controlGrid.Controls.Add(stop,1,2);locked.Add(start);
+        int col=0;
+        foreach(var (action,label) in new[]{(ActionKind.Advance,"Exploração"),(ActionKind.Reset,"Separar Almas")})
         {
-            var b=new Button(){Text=action==ActionKind.Advance?"Calibrar os dois — Ctrl+A":"Recalibrar Separar Almas — Ctrl+A",Width=325,Height=32};b.Click+=(_,_)=>BeginCalibration(action==ActionKind.Advance);right.Controls.Add(b);locked.Add(b);needsTree.Add(b);
-            var l=new Label(){Text=label+": não calibrado",AutoSize=true};calibrationLabels[action]=l;right.Controls.Add(l);
+            var button=new ModernButton(){Text=action==ActionKind.Advance?"◎ Calibrar os dois\nCtrl+A":"↔ Recalibrar Separar\nCtrl+A",Dock=DockStyle.Fill,Font=new("Segoe UI",9)};
+            button.Click+=(_,_)=>BeginCalibration(action==ActionKind.Advance);controlGrid.Controls.Add(button,col,3);locked.Add(button);needsTree.Add(button);
+            var caption=new Label(){Text=label+": não calibrado",Dock=DockStyle.Fill,ForeColor=VisualTheme.Muted,Font=new("Segoe UI",8.5f),AutoEllipsis=true};calibrationLabels[action]=caption;controlGrid.Controls.Add(caption,col++,4);
         }
-        right.Controls.Add(new Label(){Text="Reset: clique → aguarda 0,8 s → tecla Y.\nF9 interrompe novos cliques e teclas.",AutoSize=true,Margin=new(3,10,3,10)});
-        right.Controls.Add(new Label(){Text="Ao iniciar, tenta até ativar o alvo ou acabar\nPanaceia ou Elixir. Sem limite de tempo,\ntentativas ou quantidade consumida.\n\nPARAR / F9 interrompe a qualquer momento.\nConversão de Alma continua manual.",AutoSize=true,Margin=new(3,10,3,10)});
-        main.Controls.Add(pathLabel,0,4);
-        var actions=new FlowLayoutPanel(){AutoSize=true,Dock=DockStyle.Fill};var stop=new Button(){Text="PARAR — F9",AutoSize=true};stop.Click+=(_,_)=>Stop();start.Click+=async (_,_)=>await StartRun();actions.Controls.AddRange([start,stop]);main.Controls.Add(actions,0,5);locked.Add(start);
-        main.Controls.Add(status,0,6);main.Controls.Add(history,0,7);
-        main.Controls.Add(new Label(){Text="Amarelo: nó atual · verde: atributo ativado · laranja: alvo. Conversão de Alma permanece manual.",AutoSize=true},0,8);
+        var execution=AddCard("↗  Execução",228);
+        var executionGrid=new TableLayoutPanel(){Dock=DockStyle.Fill,ColumnCount=1,RowCount=4,Margin=new(0)};executionGrid.RowStyles.Add(new(SizeType.Absolute,64));executionGrid.RowStyles.Add(new(SizeType.Absolute,24));executionGrid.RowStyles.Add(new(SizeType.Absolute,9));executionGrid.RowStyles.Add(new(SizeType.Percent,100));execution.Controls.Add(executionGrid);
+        stateLabel.Dock=DockStyle.Fill;stateLabel.AutoSize=false;stateLabel.Font=new("Segoe UI",9);stateLabel.ForeColor=VisualTheme.Muted;executionGrid.Controls.Add(stateLabel,0,0);
+        counters.Dock=DockStyle.Fill;counters.Font=new("Segoe UI",9);counters.Text="Avanços: 0   ·   Resets: 0";executionGrid.Controls.Add(counters,0,1);executionGrid.Controls.Add(activity,0,2);
+        status.Dock=DockStyle.Fill;status.AutoSize=false;status.Font=new("Segoe UI",9);status.ForeColor=VisualTheme.Text;executionGrid.Controls.Add(status,0,3);
+        var tips=AddCard("ⓘ  Dicas",148);var instructions=new Label(){Dock=DockStyle.Fill,Font=new("Segoe UI",9),ForeColor=VisualTheme.Muted,Text="• Ctrl+A captura Exploração e depois Separar.\n• Clique em uma folha ou use a lista para escolher.\n• Iniciar consome itens; F9 interrompe.\n• Conversão de Alma permanece manual."};tips.Controls.Add(instructions);
+        var footer=new Panel(){Dock=DockStyle.Fill,BackColor=VisualTheme.Background};footerState.Text="● Desconectado";footerState.ForeColor=VisualTheme.Red;footerState.Location=new(0,9);footer.Controls.Add(footerState);shell.Controls.Add(footer,0,2);
+        Shown+=(_,_)=>{ResizeCards();VisualTheme.DarkTitle(Handle);};
         needsTree.AddRange([targets,start]);ShowUnavailable("Conecte ao jogo e abra o Conduíte para visualizar uma árvore.");
         timer.Tick+=(_,_)=>Tick();timer.Start();RefreshProcesses();Status("Somente monitoramento. Conecte ao jogo; abrir não inicia tentativas.");
         FormClosing+=(_,e)=>
@@ -74,8 +104,11 @@ internal sealed class MainForm:Form
     void ShowUnavailable(string message)
     {
         state=null;graph.Current=null;graph.Target=0;graph.EmptyMessage=message;
+        connectionBadge.Text=reader==null?"● Desconectado":"● Aguardando árvore";
+        connectionBadge.ForeColor=reader==null?VisualTheme.Red:VisualTheme.Yellow;
+        if(!Running)VisualState(reader==null?"Desconectado":"Aguardando árvore",reader==null?VisualTheme.Red:VisualTheme.Yellow);
         if(Calibrating)CancelCalibration();
-        targets.Items.Clear();pathLabel.Text="";stateLabel.Text="Nenhuma árvore disponível.";
+        targets.Items.Clear();selectedTarget.Text="Nó alvo";pathLabel.Text="";stateLabel.Text="Nenhuma árvore disponível.";
         if(!Running&&!Calibrating)SetLocked(false);
         graph.Invalidate();
     }
@@ -89,7 +122,25 @@ internal sealed class MainForm:Form
         if(InvokeRequired){BeginInvoke(()=>Status(message));return;}
         status.Text=message;
     }
-    void Log(string message)=>history.AppendText(DateTime.Now.ToString("HH:mm:ss")+" "+message+Environment.NewLine);
+    void Log(string message,Color? color=null)
+    {
+        history.SelectionStart=history.TextLength;history.SelectionColor=VisualTheme.Cyan;
+        history.AppendText(DateTime.Now.ToString("HH:mm:ss")+"   ");history.SelectionColor=color??VisualTheme.Text;
+        history.AppendText(message+Environment.NewLine);history.SelectionStart=history.TextLength;history.ScrollToCaret();
+    }
+    void VisualState(string text,Color color,bool busy=false)
+    {
+        footerState.Text="● "+text;footerState.ForeColor=color;activity.Active=busy;
+    }
+    void UpdateProgress(RunProgress progress)
+    {
+        if(IsDisposed)return;if(InvokeRequired){BeginInvoke(()=>UpdateProgress(progress));return;}
+        counters.Text=$"Avanços: {progress.Advances}  ·  Resets: {progress.Resets}  ·  Tentativa: {progress.Attempts}";
+        if(progress.Outcome==null){VisualState("Executando",VisualTheme.Cyan,true);return;}
+        var color=progress.Outcome=="success"?VisualTheme.Green:progress.Outcome=="error"?VisualTheme.Red:VisualTheme.Yellow;
+        VisualState(progress.Outcome=="success"?"Alvo atingido":progress.Outcome=="manual_conversion"?"Folha atingida · conversão manual":progress.Outcome=="error"?"Erro":"Interrompido",color);
+        Log(progress.Message,color);
+    }
     public void RefreshProcesses()
     {
         processes.Items.Clear();
@@ -106,20 +157,22 @@ internal sealed class MainForm:Form
         {
             if(processes.SelectedItem is not ProcessItem p)throw new InvalidOperationException("Processo do jogo não localizado.");
             reader?.Dispose();reader=null;ShowUnavailable("Conectando ao jogo...");calibration.Clear();foreach(var l in calibrationLabels.Values)l.Text="Não calibrado";
-            reader=new(p.Pid,catalog);UpdateState(reader.Snapshot());Status($"Conectado por leitura. Base real: 0x{reader.Base:X}.");
+            connectionBadge.Text="● Conectando...";connectionBadge.ForeColor=VisualTheme.Yellow;reader=new(p.Pid,catalog);UpdateState(reader.Snapshot());Status($"Conectado por leitura. Base real: 0x{reader.Base:X}.");
         }
-        catch(Exception e){reader?.Dispose();reader=null;ShowUnavailable(e.Message);Status(e.Message);Log(e.Message);}
+        catch(Exception e){reader?.Dispose();reader=null;ShowUnavailable(e.Message);Status(e.Message);Log(e.Message,VisualTheme.Red);}
     }
     void UpdateState(State s)
     {
         if(IsDisposed)return;
         if(InvokeRequired){BeginInvoke(()=>UpdateState(s));return;}
         bool changed=state==null||state.TreeId!=s.TreeId||state.ItemId!=s.ItemId||state.Level!=s.Level;state=s;
-        stateLabel.Text=$"{catalog.Items[s.ItemId].Name} · nível {s.Level} · nó atual {s.Current} · atributo ativado {s.Active}\nPanaceias: {s.Advances} · Elixires: {s.Resets} · animação: {(s.Animating?"sim":"não")}";
+        connectionBadge.Text="● Conectado";connectionBadge.ForeColor=VisualTheme.Green;
+        stateLabel.Text=$"{catalog.Items[s.ItemId].Name} · nível {s.Level}\nNó atual: {s.Current} · ativado: {(s.Active==0?"nenhum":s.Active.ToString())}\nPanaceias: {s.Advances} · Elixires: {s.Resets}";
         if(changed)
         {
             targets.Items.Clear();foreach(int id in catalog.Trees[s.TreeId].Leaves)targets.Items.Add(new TargetItem(id,catalog.Label(s.TreeId,id)));
-            pathLabel.Text="Escolha o alvo no mapa ou na lista.";
+            targets.SelectedIndex=Array.FindIndex(catalog.Trees[s.TreeId].Leaves,id=>id==TargetSelection.Maximum(catalog.Trees[s.TreeId]));
+            if(!Running&&!Calibrating)VisualState("Pronto",VisualTheme.Green);
         }
         graph.Current=s;
         if(!Running&&!Calibrating)SetLocked(false);
@@ -128,7 +181,7 @@ internal sealed class MainForm:Form
     void SelectTarget()
     {
         if(state==null)return;
-        graph.Target=targets.SelectedItem is TargetItem t?t.Id:0;
+        graph.Target=targets.SelectedItem is TargetItem t?t.Id:0;selectedTarget.Text=graph.Target==0?"Nó alvo":"Nó alvo · "+graph.Target;
         pathLabel.Text=graph.Target==0?"Escolha uma folha alvo.":"Caminho necessário: "+string.Join(" → ",catalog.PathTo(state.TreeId,graph.Target));graph.Invalidate();
     }
     public void PickTarget(int id)
@@ -146,7 +199,7 @@ internal sealed class MainForm:Form
             // MOD_CONTROL | MOD_NOREPEAT: capture each press once, also with the game focused.
             if(!Native.RegisterHotKey(Handle,CalibrationHotkey,0x4002,0x41))
                 throw new InvalidOperationException("Ctrl+A indisponível (pode estar em uso pelo Astrolábio ou outro programa). Nenhuma calibração iniciada.");
-            hotkeyRegistered=true;calibrationSession.Begin(before,both);SetLocked(true);
+            hotkeyRegistered=true;calibrationSession.Begin(before,both);SetLocked(true);VisualState("Aguardando calibração",VisualTheme.Yellow);
             Status(both?"No jogo, posicione sobre Exploração do Nódulo e pressione Ctrl+A. F9 cancela.":"No jogo, posicione sobre Separar Almas e pressione Ctrl+A. F9 cancela.");
         }
         catch(Exception e){Status(e.Message);}
@@ -160,7 +213,7 @@ internal sealed class MainForm:Form
             calibration[result.Action]=result.Point;
             calibrationLabels[result.Action].Text=$"{(result.Action==ActionKind.Advance?"Exploração":"Separar")}: OK ({result.Point.X}, {result.Point.Y})";
             if(Calibrating)Status("Exploração salva. Posicione sobre Separar Almas e pressione Ctrl+A. F9 cancela.");
-            else{ReleaseCalibrationHotkey();SetLocked(false);Status("Calibração concluída. Escolha o alvo e pressione INICIAR.");}
+            else{ReleaseCalibrationHotkey();SetLocked(false);VisualState("Pronto",VisualTheme.Green);Status("Calibração concluída. Escolha o alvo e pressione INICIAR.");}
         }
         catch(Exception e){Status(e.Message+" Tente Ctrl+A novamente ou cancele com F9.");}
     }
@@ -195,17 +248,17 @@ internal sealed class MainForm:Form
             {
                 if(!calibration.TryGetValue(key,out var point)||point.Anchor!=initial.Anchor)throw new InvalidOperationException("Calibre os botões necessários para o item/nível atual.");Native.ScreenPoint(initial.Pid,point);
             }
-            cancellation?.Dispose();cancellation=new();SetLocked(true);
-            var runner=new Runner(reader,catalog,UpdateState,Status);var points=new Dictionary<ActionKind,Calibration>(calibration);
+            cancellation?.Dispose();cancellation=new();SetLocked(true);VisualState("Executando",VisualTheme.Cyan,true);Log("Execução iniciada. Alvo: "+target.Id);
+            var runner=new Runner(reader,catalog,UpdateState,Status,UpdateProgress);var points=new Dictionary<ActionKind,Calibration>(calibration);
             worker=Task.Run(()=>runner.Run(initial,target.Id,points,cancellation.Token));
             string folder=await (Task<string>)worker;Log("Execução encerrada. Log: "+folder);
         }
-        catch(Exception e){Status(e.Message);Log(e.Message);}
-        finally{SetLocked(false);}
+        catch(Exception e){Status(e.Message);VisualState("Erro",VisualTheme.Red);Log(e.Message,VisualTheme.Red);}
+        finally{activity.Active=false;SetLocked(false);}
     }
     void Stop()
     {
-        if(Calibrating){CancelCalibration();Status("Calibração cancelada. Nenhum clique enviado.");}
+        if(Calibrating){CancelCalibration();VisualState("Pronto",VisualTheme.Muted);Status("Calibração cancelada. Nenhum clique enviado.");}
         cancellation?.Cancel();if(Running)Status("Parada solicitada; nenhum novo clique ou tecla.");
     }
     void Tick()
@@ -231,70 +284,39 @@ internal sealed class MainForm:Form
     }
     public void UnavailableStateTest(string output)
     {
-        // Simulate the observation sequence; no process reader, clicks or keys.
         timer.Stop();Directory.CreateDirectory(output);
         var sample=new State(10,0x123000,64111,41,91,6387,7,31,new(){[62848]=10,[62851]=5},0,false,false,[10,20,1129,900]);
-        RefreshState(()=>sample);PickTarget(30);
-        if(targets.Items.Count!=16||graph.Target!=30)throw new InvalidOperationException("Valid tree was not presented.");
-        using(var image=new Bitmap(Width,Height)){DrawToBitmap(image,new Rectangle(0,0,Width,Height));image.Save(Path.Combine(output,"arvore_ativa.png"));}
-        calibrationSession.Begin(sample,true);SetLocked(true);
+        RefreshState(()=>sample);
+        if(targets.Items.Count!=16||graph.Target!=30)throw new InvalidOperationException("Maximum level91 target was not selected automatically.");
+        PickTarget(31);RefreshState(()=>sample);
+        if(graph.Target!=31||((TargetItem)targets.SelectedItem!).Id!=31)throw new InvalidOperationException("Manual selection was overwritten.");
+        PickTarget(30);
+        Status("Pronto. Calibre os controles e pressione Iniciar para executar.");
+        Log("Prévia da interface · nó máximo selecionado automaticamente.",VisualTheme.Cyan);
+        Log("Teste visual: nenhum comando enviado ao jogo.",VisualTheme.Muted);
+        foreach(var size in new[]{new Size(1180,850),new Size(1440,950),new Size(1600,1000)})
+        {
+            ClientSize=size;PerformLayout();Application.DoEvents();
+            if(connect.Bottom>connect.Parent!.ClientSize.Height||connectionBadge.Bottom>connectionBadge.Parent!.ClientSize.Height)
+                throw new InvalidOperationException("Connection controls are clipped.");
+            var points=graph.FitPositions();
+            if(points.Count!=catalog.Trees[sample.TreeId].Nodes.Length||points.Values.Any(p=>p.X<20||p.Y<20||p.X>graph.Width-20||p.Y>graph.Height-20))
+                throw new InvalidOperationException("A graph node is clipped at "+size);
+            using var image=new Bitmap(Width,Height);DrawToBitmap(image,new Rectangle(0,0,Width,Height));image.Save(Path.Combine(output,$"interface_{size.Width}x{size.Height}.png"));
+        }
+        ClientSize=new(1440,950);PerformLayout();
+        var next=sample with{Level=92,TreeId=6407,Current=1,Active=0};RefreshState(()=>next);
+        if(graph.Target!=21)throw new InvalidOperationException("Maximum target did not follow level change.");
+        RefreshState(()=>sample);calibrationSession.Begin(sample,true);SetLocked(true);
         RefreshState(()=>throw new InvalidOperationException("Abra o Conduíte e selecione uma árvore."));
         if(state!=null||graph.Current!=null||graph.Target!=0||targets.Items.Count!=0||pathLabel.Text!=""||start.Enabled||targets.Enabled||graph.CanPick||Calibrating)
             throw new InvalidOperationException("Stale tree or actions remained after observation failure.");
         using(var image=new Bitmap(Width,Height)){DrawToBitmap(image,new Rectangle(0,0,Width,Height));image.Save(Path.Combine(output,"arvore_fechada.png"));}
-        RefreshState(()=>sample);PickTarget(30);
-        if(graph.Current!=sample||targets.Items.Count!=16||graph.Target!=30)throw new InvalidOperationException("Tree did not recover after reopening.");
-        File.WriteAllText(Path.Combine(output,"resultado.json"),JsonSerializer.Serialize(new{passed=true,tree_cleared=true,message_in_map=true,stale_target_cleared=true,actions_disabled_without_tree=true,reopening_restores_tree=true,no_game_input=true},EventLog.Json));
+        RefreshState(()=>sample);
+        if(graph.Current!=sample||targets.Items.Count!=16||graph.Target!=30)throw new InvalidOperationException("Tree/default did not recover after reopening.");
+        Log("Teste de registro com texto longo: "+new string('x',300),VisualTheme.Cyan);
+        File.WriteAllText(Path.Combine(output,"resultado.json"),JsonSerializer.Serialize(new{passed=true,default_maximum_level91=30,default_maximum_level92=21,manual_selection_preserved=true,tree_cleared=true,message_in_map=true,actions_disabled_without_tree=true,reopening_restores_tree=true,window_sizes=new[]{"1180x850","1440x950","1600x1000"},nodes_not_clipped=true,background="fundo.png",no_game_input=true},EventLog.Json));
     }
     sealed record ProcessItem(int Pid,string Name){public override string ToString()=>$"{Pid} — {Name}";}
     sealed record TargetItem(int Id,string Label){public override string ToString()=>Label;}
-}
-
-internal sealed class GraphPanel(Catalog catalog):Panel
-{
-    [System.ComponentModel.DesignerSerializationVisibility(System.ComponentModel.DesignerSerializationVisibility.Hidden)]
-    public State? Current {get;set;}
-    [System.ComponentModel.DesignerSerializationVisibility(System.ComponentModel.DesignerSerializationVisibility.Hidden)]
-    public int Target {get;set;}
-    [System.ComponentModel.DesignerSerializationVisibility(System.ComponentModel.DesignerSerializationVisibility.Hidden)]
-    public bool CanPick {get;set;}=true;
-    [System.ComponentModel.DesignerSerializationVisibility(System.ComponentModel.DesignerSerializationVisibility.Hidden)]
-    public string EmptyMessage {get;set;}="Conecte ao jogo e abra o Conduíte para visualizar uma árvore.";
-    public event Action<int>? Picked;
-    Dictionary<int,PointF> positions=[];
-    protected override void OnPaint(PaintEventArgs e)
-    {
-        base.OnPaint(e);DoubleBuffered=true;BackColor=Color.FromArgb(16,35,49);positions.Clear();
-        if(Current is not {} s)
-        {
-            TextRenderer.DrawText(e.Graphics,EmptyMessage,Font,Rectangle.Inflate(ClientRectangle,-24,-24),Color.LightSteelBlue,
-                TextFormatFlags.HorizontalCenter|TextFormatFlags.VerticalCenter|TextFormatFlags.WordBreak);
-            return;
-        }
-        var g=e.Graphics;g.SmoothingMode=SmoothingMode.AntiAlias;var t=catalog.Trees[s.TreeId];var ids=t.Nodes.Select(n=>n.Id).ToHashSet();
-        var raw=catalog.Layouts.Values.FirstOrDefault(p=>ids.SetEquals(p.Keys));
-        if(raw==null)
-        {
-            raw=[];var groups=t.Nodes.GroupBy(n=>t.Paths[n.Id].Length).ToArray();int depth=groups.Max(row=>row.Key);
-            foreach(var row in groups){int j=0;foreach(var n in row)raw[n.Id]=new((++j)*600f/(row.Count()+1),row.Key*400f/(depth+1));}
-        }
-        float minX=raw.Values.Min(p=>p.X)-25,minY=raw.Values.Min(p=>p.Y)-25,spanX=raw.Values.Max(p=>p.X)-minX+25,spanY=raw.Values.Max(p=>p.Y)-minY+25;
-        float scale=Math.Min(Math.Max(100,Width)/spanX,Math.Max(100,Height)/spanY);
-        foreach(var (id,p) in raw)positions[id]=new((Width-spanX*scale)/2+(p.X-minX)*scale,(Height-spanY*scale)/2+(p.Y-minY)*scale);
-        int[] path=Target!=0?catalog.PathTo(s.TreeId,Target):[];
-        var edges=path.Zip(path.Skip(1)).ToHashSet();using var dark=new Pen(Color.FromArgb(82,115,135),2);using var light=new Pen(Color.Orange,3);
-        foreach(var (a,b) in t.Edges)g.DrawLine(edges.Contains((a,b))?light:dark,positions[a],positions[b]);
-        using var font=new Font("Segoe UI",8);using var outline=new Pen(Color.LightBlue);
-        foreach(var n in t.Nodes)
-        {
-            var p=positions[n.Id];using var fill=new SolidBrush(n.Id==s.Current?Color.Goldenrod:n.Id==s.Active?Color.SeaGreen:n.Id==Target?Color.Chocolate:Color.SteelBlue);
-            g.FillEllipse(fill,p.X-11,p.Y-11,22,22);g.DrawEllipse(outline,p.X-11,p.Y-11,22,22);
-            string text=n.Id.ToString();var size=g.MeasureString(text,font);g.DrawString(text,font,Brushes.White,p.X-size.Width/2,p.Y-size.Height/2);
-        }
-    }
-    protected override void OnMouseClick(MouseEventArgs e)
-    {
-        base.OnMouseClick(e);if(!CanPick||Current==null)return;
-        foreach(var (id,p) in positions)if(Math.Pow(p.X-e.X,2)+Math.Pow(p.Y-e.Y,2)<225&&catalog.Trees[Current.TreeId].Leaves.Contains(id)){Picked?.Invoke(id);break;}
-    }
 }

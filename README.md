@@ -1,5 +1,8 @@
 # Conduíte do Cosmo
 
+Interface 0.5: tema azul-marinho, imagem fundo.png embutida no grafo, painéis de conexão/controles/execução/dicas, legenda e log com horários. Ao abrir ou mudar de nível, a folha de maior valor é pré-selecionada; escolhas manuais são mantidas enquanto o nível não muda. A linha dourada mostra o caminho até o nó atual. Não foram acrescentados pausa nem reset manual.
+
+
 Ao sair da árvore ou perder a leitura, o mapa e o alvo anterior são limpos e a orientação aparece no centro do mapa. As ações ficam desabilitadas até uma árvore voltar a estar disponível. Ao reabrir, escolha novamente a folha alvo.
 
 
@@ -9,7 +12,7 @@ Workspace da aplicação Windows e da investigação do cliente Perfect World. A
 
 Execute [dotnet/iniciar.bat](dotnet/iniciar.bat). Código-fonte: [ConduiteDoCosmo.sln](dotnet/src/ConduiteDoCosmo.sln). Leia [as instruções da aplicação](dotnet/README.md) para conectar, calibrar e iniciar.
 
-A versão C#/.NET 0.4.1 lê o estado pela memória e usa os controles normais do jogo. Ctrl+A calibra Exploração e Separar Almas; F9 interrompe. Depois de INICIAR, tenta até ativar o alvo ou esgotar Panaceia/Elixir, sem teto total de tempo ou tentativas. Conversão de Alma permanece manual quando há substituição de atributo. Abrir o programa não inicia tentativas.
+A versão C#/.NET 0.5.0 lê o estado pela memória e usa os controles normais do jogo. Ctrl+A calibra Exploração e Separar Almas; F9 interrompe. Depois de INICIAR, tenta até ativar o alvo ou esgotar Panaceia/Elixir, sem teto total de tempo ou tentativas. Conversão de Alma permanece manual quando há substituição de atributo. Abrir o programa não inicia tentativas.
 
 Build, simulações, leitura real e registro/liberação do hotkey foram validados na entrega. A captura física e os comandos C# precisam de evidência operacional própria; testes Python anteriores não comprovam esses comandos da nova implementação.
 

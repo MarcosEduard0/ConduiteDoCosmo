@@ -1,0 +1,14 @@
+{
+  "verified_against": "0.4.1-dotnet manifest",
+  "files": {
+    "Domain.cs": "edc865c8ddd5c7cc4791cb214fb1bb96557ef441863958a77b1af94e57b1095f",
+    "Reader.cs": "1fa6f1bd8ea1027abba1df7c9e9e8f55953ffe6318d067d2cb79c5e0a4fa69c5",
+    "Native.cs": "a128e87b914884846a51c8933267c57322873a8f344803f07c9866aa466df83f",
+    "CalibrationSession.cs": "dad20a94adcecf4c35ba79a3e021123b1290e770158236e6092900effa119cc7",
+    "assets/client_profile.json": "84cff73d98e888823e824c5e4b54b379c091c68139096c1bc8e9bfa9a73fe69d",
+    "assets/conduite_extraido.json": "2278361b29983b2d74cbe2c3082a7fd5ad0dafdcfad07ddbd0ad18260f3197a5",
+    "assets/interface_extraida.json": "5f91b56039ecb1b43ee6b8f44825361da0301ff7f364e00312dcc9d1f1097912"
+  },
+  "background_sha256": "31d44b9a787e9ff947150c9960c812637024dbc4478ef06a33f43a6083f340a4",
+  "game_input_sent": false
+}

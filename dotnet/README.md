@@ -1,4 +1,7 @@
-# Conduíte do Cosmo — C# / .NET 0.4.1
+# Conduíte do Cosmo — C# / .NET 0.5.0
+
+Interface 0.5: tema azul-marinho, imagem fundo.png embutida no grafo, painéis de conexão/controles/execução/dicas, legenda e log com horários. Ao abrir ou mudar de nível, a folha de maior valor é pré-selecionada; escolhas manuais são mantidas enquanto o nível não muda. A linha dourada mostra o caminho até o nó atual. Não foram acrescentados pausa nem reset manual.
+
 
 Ao sair da árvore ou perder a leitura, o mapa e o alvo anterior são limpos e a orientação aparece no centro do mapa. As ações ficam desabilitadas até uma árvore voltar a estar disponível. Ao reabrir, escolha novamente a folha alvo.
 
@@ -46,7 +49,7 @@ Domain.cs contém catálogo/estado/planejador; Reader.cs valida e lê o cliente;
 
 ## Validação em 11/12/2026
 
-Compilação sem erros/avisos. **1284 verificações passaram**, incluindo 27 casos de caminhos comparados ao Python, leitura simulada, transições/débitos, timeout sem reenvio, sucesso no último recurso, esgotamento de cada recurso, calibração sequencial, cancelamento e rejeição de nível/janela alterados. Duas simulações ultrapassaram 100 tentativas e 600 segundos, encerrando somente por recursos.
+Compilação sem erros/avisos. **1562 verificações passaram**, incluindo 27 casos de caminhos comparados ao Python, leitura simulada, transições/débitos, timeout sem reenvio, sucesso no último recurso, esgotamento de cada recurso, calibração sequencial, cancelamento e rejeição de nível/janela alterados. Duas simulações ultrapassaram 100 tentativas e 600 segundos, encerrando somente por recursos.
 
 Teste real da interface: leitura do nível 91 e registro/liberação de Ctrl+A na própria janela do aplicativo, sem gerar teclas ou cliques no jogo. A captura física por Ctrl+A sobre os dois botões e as ações da versão C# ainda precisam de teste operacional. As evidências estão em `validacao/`; as da versão anterior foram arquivadas em `validacao/0.3/`.
 

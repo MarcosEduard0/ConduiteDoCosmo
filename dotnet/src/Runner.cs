@@ -16,7 +16,7 @@ internal sealed class EventLog:IDisposable
     public void Write(string type,object? details=null)=>writer.WriteLine(JsonSerializer.Serialize(new{at=DateTimeOffset.Now,type,details},Json));
     public void Dispose()=>writer.Dispose();
 }
-internal sealed class Runner(Reader reader,Catalog catalog,Action<State> observed,Action<string> status)
+internal sealed class Runner(Reader reader,Catalog catalog,Action<State> observed,Action<string> status,Action<RunProgress>? progress=null)
 {
     public async Task<string> Run(State initial,int target,Dictionary<ActionKind,Calibration> calibration,CancellationToken token)
     {
@@ -36,6 +36,7 @@ internal sealed class Runner(Reader reader,Catalog catalog,Action<State> observe
                 if(!Native.Foreground(initial.Pid))throw new InvalidOperationException("Jogo perdeu o foco; execução interrompida.");
                 s=reader.Snapshot();observed(s);var before=planner.Pending;
                 var action=planner.Evaluate(s,clock.Elapsed.TotalSeconds);
+                progress?.Invoke(new(planner.Attempts,planner.Advances,planner.Resets,planner.Outcome,planner.Reason));
                 if(before!=null&&planner.Pending==null)log.Write("state_confirmed",new{action=before.Action.ToString().ToLowerInvariant(),after=s});
                 if(action==ActionKind.Stop)
                 {
@@ -59,13 +60,17 @@ internal sealed class Runner(Reader reader,Catalog catalog,Action<State> observe
         }
         catch(OperationCanceledException)
         {
+            progress?.Invoke(new(planner?.Attempts??1,planner?.Advances??0,planner?.Resets??0,"manual_stop","Parada manual solicitada."));
             log.Write("manual_stop",new{pending=planner?.Pending});status("Parada manual. Confira eventual ação ou pergunta pendente no jogo.");
         }
         catch(Exception e)
         {
+            progress?.Invoke(new(planner?.Attempts??1,planner?.Advances??0,planner?.Resets??0,"error",e.Message));
             log.Write("error",new{error=e.Message,pending=planner?.Pending});status("Execução interrompida: "+e.Message);
         }
         finally{log.Write("finished",new{reason=planner?.Reason,outcome=planner?.Outcome,stop_requested=token.IsCancellationRequested,pending=planner?.Pending});}
         return log.Folder;
     }
 }
+
+internal sealed record RunProgress(int Attempts,int Advances,int Resets,string? Outcome,string Message);

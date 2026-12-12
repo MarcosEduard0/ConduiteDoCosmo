@@ -1,0 +1,1 @@
+PASS: 1562 checks; includes 27 Python path parity cases and long runs past 100 attempts. No real process access or game input.

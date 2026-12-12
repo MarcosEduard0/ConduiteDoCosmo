@@ -50,6 +50,13 @@ internal static class SelfTests
         Check(p.Evaluate(S(30,30,a:0),7)==ActionKind.Stop&&p.Outcome=="success","last Panaceia reaches target");
         Check(Marshal.SizeOf<Native.Input>()==40&&Marshal.SizeOf<Native.KeyboardInput>()==24,"Win32 x64 ABI");
         var y=Native.YEvents();Check(y.Length==2&&y.All(e=>e.Type==1&&e.Value.Keyboard.Key==0x59)&&y[0].Value.Keyboard.Flags==0&&y[1].Value.Keyboard.Flags==2,"Y down/up only");
+        Check(TargetSelection.Maximum(c.TreeFor(64111,91))==30,"default maximum level91");
+        Check(TargetSelection.Maximum(c.TreeFor(64111,92))==21,"default maximum level92");
+        foreach(var tree in c.Trees.Values.Where(t=>t.Errors.Length==0&&t.Leaves.Length>0))
+        {
+            int id=TargetSelection.Maximum(tree);var leaf=tree.Nodes.Single(n=>n.Id==id);
+            Check(tree.Leaves.Contains(id)&&tree.Nodes.Where(n=>tree.Leaves.Contains(n.Id)).All(n=>n.Value<=leaf.Value),"default is actual maximum leaf "+tree.Id);
+        }
         ReaderTests(c);CalibrationTests();LongRun(c,180,200);LongRun(c,1000,120);
         var cases=Assets.Load("planner_parity.json").EnumerateArray().ToArray();
         foreach(var row in cases)

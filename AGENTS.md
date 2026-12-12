@@ -38,7 +38,7 @@ O segundo comando exige nome de saída ainda não utilizado. Os alvos de exemplo
 - Observe a etapa pedida. Investigação ou teste de leitura não autoriza clicar, confirmar gasto ou iniciar tentativas no jogo.
 - Para a abordagem desta aplicação: processo aberto por consulta/leitura; ações pelos controles normais da interface. Sem escrita de memória, injeção, fabricação de pacotes ou contorno de proteção.
 - Preserve logs e arquivos anteriores. Testes simulados, leitura real, calibração física e ações com consumo são validações distintas.
-- Na aplicação Conduíte 0.4, o usuário escolheu execução até alvo ou esgotamento de Panaceia/Elixir, sem teto total; Ctrl+A calibra e F9 interrompe. Não reintroduza limites nem altere essas escolhas silenciosamente. Isso não define o fluxo de outras funcionalidades.
+- Na aplicação Conduíte, o usuário escolheu execução até alvo ou esgotamento de Panaceia/Elixir, sem teto total; Ctrl+A calibra e F9 interrompe. Não reintroduza limites nem altere essas escolhas silenciosamente. Isso não define o fluxo de outras funcionalidades.
 
 Consulte `docs/USAR_GHIDRA.md` para a configuração e `docs/`/`dotnet/README.md` para o estado atual da aplicação. Se faltar acesso ao Ghidra externo, informe a dependência e o bloqueio; não declare análise feita sem executá-lo.
 
