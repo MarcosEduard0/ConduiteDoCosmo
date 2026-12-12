@@ -1,5 +1,23 @@
+# Visual Studio
+.vs/
+*.suo
+*.user
+*.userosscache
+*.sln.docstates
+
+# .NET build output
 bin/
 obj/
-.vs/
+
+# Test and publish output
+TestResults/
+artifacts/
+
+# Application logs and local diagnostics
 logs/
-*.user
+*.log
+
+# Local generated previews and smoke-test output
+preview.png
+leitura_live.json
+interface_*x*.png
