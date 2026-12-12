@@ -1,0 +1,33 @@
+{
+  "at_utc": "2026-12-12T02:10:00.555806+00:00",
+  "workspace": "C:\\Users\\Marcos Eduardo\\Desktop\\ConduiteDoCosmo",
+  "moved_documents": {
+    "docs\\PROTOTIPO_01.md": "docs\\historico\\PROTOTIPO_01.md",
+    "docs\\MIGRACAO_DOTNET.md": "docs\\historico\\MIGRACAO_DOTNET.md",
+    "docs\\ATUALIZACAO_DOTNET_04.md": "docs\\historico\\ATUALIZACAO_DOTNET_04.md"
+  },
+  "removed_generated_files": [
+    "prototipo\\__pycache__\\app.cpython-311.pyc",
+    "prototipo\\conduit\\__pycache__\\desktop.cpython-311.pyc",
+    "prototipo\\conduit\\__pycache__\\memory.cpython-311.pyc",
+    "prototipo\\conduit\\__pycache__\\model.cpython-311.pyc",
+    "prototipo\\conduit\\__pycache__\\win32.cpython-311.pyc",
+    "prototipo\\conduit\\__pycache__\\__init__.cpython-311.pyc",
+    "evidencias\\cliente\\validacao_workspace_ghidra/ (empty)"
+  ],
+  "bytes_freed": 99103,
+  "updated_files": [
+    ".gitignore",
+    "AGENTS.md",
+    "ConduiteDoCosmo.code-workspace",
+    "README.md",
+    "docs\\ORGANIZACAO.md",
+    "docs\\README.md",
+    "docs\\historico\\ATUALIZACAO_DOTNET_04.md",
+    "docs\\historico\\MIGRACAO_DOTNET.md",
+    "docs\\historico\\PROTOTIPO_01.md"
+  ],
+  "protected_files_verified": 65,
+  "application_code_changed": false,
+  "game_input_sent": false
+}

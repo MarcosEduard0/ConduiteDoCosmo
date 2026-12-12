@@ -1,0 +1,22 @@
+# Documentação
+
+## Uso atual
+
+- [Ghidra no workspace](USAR_GHIDRA.md): caminhos, banco e exportação.
+- [Aplicação .NET](../dotnet/README.md): calibração, execução e parada.
+- [Organização do workspace](ORGANIZACAO.md): limpeza e preservação dos arquivos.
+
+## Evidências e investigação
+
+- [Cliente e funções identificadas](RELATORIO_CLIENTE.md).
+- [Fonte do servidor](ANALISE_SERVIDOR.md).
+- [Dados e interface](ANALISE_DADOS_E_INTERFACE.md).
+- [Validação manual](VALIDACAO_MANUAL.md).
+
+## Histórico
+
+- [Protótipo Python removido](historico/PROTOTIPO_01.md) e [suas instruções históricas](historico/PYTHON_README.md).
+- [Migração para .NET](historico/MIGRACAO_DOTNET.md).
+- [Atualização .NET 0.4](historico/ATUALIZACAO_DOTNET_04.md).
+
+Os relatos históricos descrevem as versões e os testes daquela etapa. Para executar a aplicação atual, consulte o guia .NET acima.

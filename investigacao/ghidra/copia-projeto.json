@@ -1,0 +1,45 @@
+{
+  "source_project": "C:\\Users\\Marcos Eduardo\\Desktop\\ghidra-master\\investigation\\ConduitStatic.gpr",
+  "destination_project": "C:\\Users\\Marcos Eduardo\\Desktop\\ConduiteDoCosmo\\investigacao\\ghidra\\ConduitStatic.gpr",
+  "binary_sha256": "1d94b83f312f6c32386e0006d183534d3a687bdc80734d1513c15fef639cd795",
+  "database_files": {
+    "project.prp": {
+      "size": 172,
+      "sha256": "eca10233161abce01d7b4dd68b5eea4be286eb63f5cd00660f5543e6c143b18c"
+    },
+    "idata\\~index.bak": {
+      "size": 122,
+      "sha256": "ff27d5e5ad279c071a4335bcc87ec6f90a6ac6ff0eeca1001555e3759cc1f61f"
+    },
+    "idata\\~index.dat": {
+      "size": 122,
+      "sha256": "ff27d5e5ad279c071a4335bcc87ec6f90a6ac6ff0eeca1001555e3759cc1f61f"
+    },
+    "idata\\00\\00000000.prp": {
+      "size": 508,
+      "sha256": "d487118d1e391dc4be881a11cba7b9e330668eb97241e2e3418e9acbf6b5189e"
+    },
+    "idata\\00\\~00000000.db\\db.13.gbf": {
+      "size": 361332736,
+      "sha256": "48a7e38375275d4f4ffa88b97ffb02d5290c2238e7e38b11e123b5f476697713"
+    },
+    "idata\\00\\~00000000.db\\db.14.gbf": {
+      "size": 361332736,
+      "sha256": "79d6e97bb12bfa97713ac80c8dae5c2ed0382e61ad38c94188ca35fce72b933f"
+    },
+    "user\\~index.dat": {
+      "size": 63,
+      "sha256": "afed071b228a87fbbb18d8bf39667792d6912c1d1ad2ea2f4f41dac320db8b2f"
+    },
+    "versioned\\~index.bak": {
+      "size": 63,
+      "sha256": "afed071b228a87fbbb18d8bf39667792d6912c1d1ad2ea2f4f41dac320db8b2f"
+    },
+    "versioned\\~index.dat": {
+      "size": 63,
+      "sha256": "afed071b228a87fbbb18d8bf39667792d6912c1d1ad2ea2f4f41dac320db8b2f"
+    }
+  },
+  "source_preserved": true,
+  "project_marker_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+}

@@ -1,0 +1,7 @@
+  ConduiteDoCosmo -> C:\Users\Marcos Eduardo\Desktop\ghidra-master\investigation\dotnet\bin\Release\net10.0-windows\ConduiteDoCosmo.dll
+
+Compilação com êxito.
+    0 Aviso(s)
+    0 Erro(s)
+
+Tempo Decorrido 00:00:01.06

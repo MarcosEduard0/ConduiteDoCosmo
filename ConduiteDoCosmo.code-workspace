@@ -1,0 +1,30 @@
+{
+  "folders": [
+    {
+      "name": "Conduíte do Cosmo",
+      "path": "."
+    }
+  ],
+  "settings": {
+    "files.exclude": {
+      "**/__pycache__": true,
+      "**/bin": true,
+      "**/obj": true,
+      "**/.vs": true,
+      "**/*.rep": true,
+      "investigacao/ghidra/cache": true
+    },
+    "search.exclude": {
+      "**/*.rep/**": true,
+      "investigacao/ghidra/cache/**": true,
+      "**/bin/**": true,
+      "**/obj/**": true
+    },
+    "files.watcherExclude": {
+      "**/*.rep/**": true,
+      "**/cache/**": true,
+      "**/bin/**": true,
+      "**/obj/**": true
+    }
+  }
+}

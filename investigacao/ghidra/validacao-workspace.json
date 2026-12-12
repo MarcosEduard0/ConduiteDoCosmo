@@ -1,0 +1,14 @@
+{
+  "workspace": "C:\\Users\\Marcos Eduardo\\Desktop\\ConduiteDoCosmo",
+  "binary_sha256": "1d94b83f312f6c32386e0006d183534d3a687bdc80734d1513c15fef639cd795",
+  "ghidra_project_copy_verified": true,
+  "database_files_verified": 9,
+  "headless_export_test": "passed",
+  "exported_functions": 2,
+  "export_directory": "C:\\Users\\Marcos Eduardo\\Desktop\\ConduiteDoCosmo\\evidencias\\cliente\\validacao_workspace_ghidra_02",
+  "project_read_only": true,
+  "full_reanalysis": false,
+  "game_executed": false,
+  "game_input_sent": false,
+  "gui_open_test": "not performed"
+}

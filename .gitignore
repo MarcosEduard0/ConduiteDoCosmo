@@ -1,0 +1,17 @@
+
+
+# Local binary and Ghidra database; keep configuration and reports versioned.
+/entradas/binarios/*.exe
+/investigacao/ghidra/*.gpr
+/investigacao/ghidra/*.rep/
+/investigacao/ghidra/*.lock*
+/investigacao/ghidra/cache/
+
+# Generated caches, builds and runtime logs (existing logs remain on disk).
+__pycache__/
+*.pyc
+*.pyo
+/dotnet/src/**/bin/
+/dotnet/src/**/obj/
+/dotnet/src/.vs/
+/dotnet/aplicativo/logs/

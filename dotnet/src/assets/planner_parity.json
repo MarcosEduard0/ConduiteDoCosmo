@@ -1,0 +1,164 @@
+[
+  {
+    "current": 1,
+    "active": 0,
+    "action": "advance",
+    "outcome": null
+  },
+  {
+    "current": 1,
+    "active": 30,
+    "action": "stop",
+    "outcome": "success"
+  },
+  {
+    "current": 1,
+    "active": 31,
+    "action": "advance",
+    "outcome": null
+  },
+  {
+    "current": 2,
+    "active": 0,
+    "action": "reset",
+    "outcome": null
+  },
+  {
+    "current": 2,
+    "active": 30,
+    "action": "stop",
+    "outcome": "success"
+  },
+  {
+    "current": 2,
+    "active": 31,
+    "action": "reset",
+    "outcome": null
+  },
+  {
+    "current": 3,
+    "active": 0,
+    "action": "advance",
+    "outcome": null
+  },
+  {
+    "current": 3,
+    "active": 30,
+    "action": "stop",
+    "outcome": "success"
+  },
+  {
+    "current": 3,
+    "active": 31,
+    "action": "advance",
+    "outcome": null
+  },
+  {
+    "current": 6,
+    "active": 0,
+    "action": "reset",
+    "outcome": null
+  },
+  {
+    "current": 6,
+    "active": 30,
+    "action": "stop",
+    "outcome": "success"
+  },
+  {
+    "current": 6,
+    "active": 31,
+    "action": "reset",
+    "outcome": null
+  },
+  {
+    "current": 7,
+    "active": 0,
+    "action": "advance",
+    "outcome": null
+  },
+  {
+    "current": 7,
+    "active": 30,
+    "action": "stop",
+    "outcome": "success"
+  },
+  {
+    "current": 7,
+    "active": 31,
+    "action": "advance",
+    "outcome": null
+  },
+  {
+    "current": 14,
+    "active": 0,
+    "action": "reset",
+    "outcome": null
+  },
+  {
+    "current": 14,
+    "active": 30,
+    "action": "stop",
+    "outcome": "success"
+  },
+  {
+    "current": 14,
+    "active": 31,
+    "action": "reset",
+    "outcome": null
+  },
+  {
+    "current": 15,
+    "active": 0,
+    "action": "advance",
+    "outcome": null
+  },
+  {
+    "current": 15,
+    "active": 30,
+    "action": "stop",
+    "outcome": "success"
+  },
+  {
+    "current": 15,
+    "active": 31,
+    "action": "advance",
+    "outcome": null
+  },
+  {
+    "current": 30,
+    "active": 0,
+    "action": "stop",
+    "outcome": "manual_conversion"
+  },
+  {
+    "current": 30,
+    "active": 30,
+    "action": "stop",
+    "outcome": "success"
+  },
+  {
+    "current": 30,
+    "active": 31,
+    "action": "stop",
+    "outcome": "manual_conversion"
+  },
+  {
+    "current": 31,
+    "active": 0,
+    "action": "reset",
+    "outcome": null
+  },
+  {
+    "current": 31,
+    "active": 30,
+    "action": "stop",
+    "outcome": "success"
+  },
+  {
+    "current": 31,
+    "active": 31,
+    "action": "reset",
+    "outcome": null
+  }
+]

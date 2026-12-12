@@ -1,0 +1,3 @@
+# Known functions from the previously analyzed client; not universal addresses.
+0x140b2f370
+0x140b2f440

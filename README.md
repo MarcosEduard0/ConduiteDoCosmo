@@ -1,35 +1,44 @@
 # Conduíte do Cosmo
 
-## Usar o protótipo
-
-Execute [prototipo/iniciar.bat](prototipo/iniciar.bat). Abrir o programa inicia somente monitoramento; nenhum clique ou gasto ocorre ao abrir.
-
-Leia [as instruções do protótipo](prototipo/README.md) antes de calibrar os botões. O primeiro teste usa 1 tentativa, 1 avanço e 0 resets. F9 interrompe novos cliques.
-
-O nó e os recursos são lidos por acesso de consulta ao processo. Não há escrita na memória, chamada remota, injeção ou envio de pacotes. Dois avanços automáticos foram confirmados pelos logs do usuário; o reset com Y ainda precisa de validação no jogo. Conversão de Alma permanece manual quando há substituição de atributo.
+Ao sair da árvore ou perder a leitura, o mapa e o alvo anterior são limpos e a orientação aparece no centro do mapa. As ações ficam desabilitadas até uma árvore voltar a estar disponível. Ao reabrir, escolha novamente a folha alvo.
 
 
-Pasta independente para investigação e futura avaliação de uma aplicação pela interface do jogo.
+Workspace da aplicação Windows e da investigação do cliente Perfect World. Abra [ConduiteDoCosmo.code-workspace](ConduiteDoCosmo.code-workspace) no VS Code; as instruções para a IA ficam em [AGENTS.md](AGENTS.md).
 
-**Etapa atual: protótipo 0.2 com leitura de memória e cliques normais. Dois avanços automáticos do usuário foram confirmados nos logs. O reset agora usa Y e aguarda validação operacional.**
+## Aplicação atual
 
-Comece por [VALIDACAO_MANUAL.md](docs/VALIDACAO_MANUAL.md), que registra o sucesso no nível 92, o desvio no nível 91, a confirmação do reset e o consumo observado.
+Execute [dotnet/iniciar.bat](dotnet/iniciar.bat). Código-fonte: [ConduiteDoCosmo.sln](dotnet/src/ConduiteDoCosmo.sln). Leia [as instruções da aplicação](dotnet/README.md) para conectar, calibrar e iniciar.
 
-A leitura dos arquivos está documentada em [ANALISE_DADOS_E_INTERFACE.md](docs/ANALISE_DADOS_E_INTERFACE.md). O `.data` e 32 XML já foram recebidos e analisados no recorte do Conduíte. Foram comparados 371 registros com a descompressão C++ do fonte, com resultado idêntico byte a byte.
+A versão C#/.NET 0.4.1 lê o estado pela memória e usa os controles normais do jogo. Ctrl+A calibra Exploração e Separar Almas; F9 interrompe. Depois de INICIAR, tenta até ativar o alvo ou esgotar Panaceia/Elixir, sem teto total de tempo ou tentativas. Conversão de Alma permanece manual quando há substituição de atributo. Abrir o programa não inicia tentativas.
 
-## Organização
+Build, simulações, leitura real e registro/liberação do hotkey foram validados na entrega. A captura física e os comandos C# precisam de evidência operacional própria; testes Python anteriores não comprovam esses comandos da nova implementação.
 
-- `entradas/dados/`: elements.data original.
-- `entradas/interface/`: XML originais.
-- `docs/`: relatórios do cliente, do servidor, dos dados e da validação manual.
-- `evidencias/cliente/`: exportações do Ghidra.
-- `evidencias/servidor/`: fontes de referência copiados para consulta.
-- `evidencias/dados_extraidos/`: registros, JSON, CSV, mapas e manifesto de integridade.
-- `evidencias/observacoes/`: fatos interpretados nas capturas fornecidas pelo usuário.
-- `ferramentas/`: extrator somente de leitura, testes e verificador MPPC.
+## Investigação com Ghidra
 
-O Ghidra e seu projeto permanecem em `C:\Users\Marcos Eduardo\Desktop\ghidra-master\investigation`. Os arquivos originais do cliente e do servidor permanecem nos locais fornecidos.
+O binário preservado está em `entradas/binarios/`. A cópia do projeto analisado fica em `investigacao/ghidra/`; ela contém o executável inteiro, podendo apoiar outras funcionalidades da mesma versão. A instalação do Ghidra/JDK permanece externa e é configurada em [ferramentas/ghidra.psd1](ferramentas/ghidra.psd1).
 
-Mapas do nível 92 e tabela de alvos: [alvos_nivel92.csv](evidencias/dados_extraidos/alvos_nivel92.csv). O nível 91 utiliza outro grafo; a identificação correta segue a configuração do nível.
+```powershell
+powershell -NoProfile -ExecutionPolicy Bypass -File ferramentas/investigar-ghidra.ps1 -Modo Verificar
+```
 
-As texturas referenciadas e `medal_display.txt` ainda não constam das entradas analisadas. Isso não impediu a extração das árvores, mas a leitura visual automática continua pendente de implementação e testes.
+Veja [o guia do Ghidra](docs/USAR_GHIDRA.md) para exportar evidências ou abrir a GUI. Use a skill `$automacao-windows-ghidra` para novas investigações; cada funcionalidade e versão precisa das próprias evidências.
+
+## Onde encontrar
+
+| Pasta | Conteúdo |
+|---|---|
+| `dotnet/` | Aplicação atual, fonte, distribuição e validações |
+| `entradas/` | Binário, elements.data e XML preservados |
+| `investigacao/ghidra/` | Projeto Ghidra, configuração da cópia e validação |
+| `evidencias/cliente/` | Assembly, descompilação e referências |
+| `evidencias/servidor/` | Fonte fornecida para comparação |
+| `evidencias/dados_extraidos/` | Dados extraídos e registro de integridade |
+| `evidencias/observacoes/` | Observações das capturas e testes manuais |
+| `ferramentas/` | Extrator, verificador MPPC e integração Ghidra |
+| `docs/` | Guias e relatórios; comece pelo [índice](docs/README.md) |
+| `docs/historico/` | Protótipo e relatos de evolução da implementação |
+| `evidencias/historico/python/` | Logs e validações da versão Python removida |
+
+Logs da aplicação atual ficam em `dotnet/aplicativo/logs/`; os anteriores em `evidencias/historico/python/logs/`. Eles foram preservados. Use somente um automatizador no jogo por vez.
+
+O banco `.rep`, caches e saídas de compilação ficam ocultos nas buscas usuais do workspace, mas continuam no disco. Não separe `.gpr` de `.rep` e não remova locks para forçar abertura do Ghidra.

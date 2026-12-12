@@ -1,0 +1,40 @@
+{
+  "at_utc": "2026-12-12T02:15:13.449897+00:00",
+  "removed_application_files": {
+    "prototipo\\app.py": "09574acbcf6bb72767540bfefee87c8e4307e12cd672574bac60a078c9f64664",
+    "prototipo\\client_profile.json": "84cff73d98e888823e824c5e4b54b379c091c68139096c1bc8e9bfa9a73fe69d",
+    "prototipo\\iniciar.bat": "3841386148edcf4d9edd0221c720e1212d89f50b46106dfaa2845be97e25ab91",
+    "prototipo\\manifesto.json": "dbd8ea07e3bcef952cc411955ce31289231bb74d97e642efeaf85b357037da88",
+    "prototipo\\README.md": "88f412987f912050f9686ab19b0f5724f2e4fa1c14157e4aec80fd22cf91d931",
+    "prototipo\\requirements.txt": "1e852286fc21ca030d29f70edc2927a5bc4f5fe7a02da556fbfe37840383c0ee",
+    "prototipo\\smoke_test.py": "f4a91de8be9601ef4133f5f862e0490d650c642215b5b128f2bdb6894d904c66",
+    "prototipo\\conduit\\desktop.py": "d7d1e204cbc1862b7f044bc5b1fce6db3f64e99c129bdb49b7284c3f010bc99b",
+    "prototipo\\conduit\\memory.py": "7c2b6931302dbdbcfd586449f9e48cbf6bdfd3682c298e079570907f560fdd20",
+    "prototipo\\conduit\\model.py": "e339845c560854401b5e05b8cb0b31cebb8a52d447c2029856e363db144db2df",
+    "prototipo\\conduit\\win32.py": "d8dc9b053961a25d28282c4694cd5377df607cc90bb970a263da5c690f4cc778",
+    "prototipo\\conduit\\__init__.py": "d7578e85caf00b313bb32fb7a875f8590f58f37013c5950390472c0a236ed8da",
+    "prototipo\\tests\\test_execution.py": "1b6ef0a30ba604b8ad7f3812c0614978e18a70013b0bce3ad571d1eb0d10379c",
+    "prototipo\\tests\\test_keyboard.py": "4838f84b97d9fcef24bdbea6098e7e830640b28ecb46bdd635fa762eab735b6e",
+    "prototipo\\tests\\test_memory.py": "f0b7f43203c446b1b77f6713e5a21ced432e82ec6b85bc415dc0dfcee389db97",
+    "prototipo\\tests\\test_planner.py": "2744992407dcc85836b057087395824e37e827f3a436420926b209da3348cf48",
+    "prototipo\\tests\\test_start.py": "8fb94b8f9f10e3c270e7ddfd46e586dbeec2edfb985e2ad6d3ef3d22a6a211fd"
+  },
+  "preserved_historical_files": {
+    "prototipo\\logs\\20261211_212934_480663\\eventos.jsonl": "evidencias\\historico\\python\\logs\\20261211_212934_480663\\eventos.jsonl",
+    "prototipo\\logs\\20261211_212956_755981\\eventos.jsonl": "evidencias\\historico\\python\\logs\\20261211_212956_755981\\eventos.jsonl",
+    "prototipo\\logs\\20261211_213956_859069\\eventos.jsonl": "evidencias\\historico\\python\\logs\\20261211_213956_859069\\eventos.jsonl",
+    "prototipo\\logs\\20261211_214218_152634\\eventos.jsonl": "evidencias\\historico\\python\\logs\\20261211_214218_152634\\eventos.jsonl",
+    "prototipo\\logs\\20261211_214404_829120\\eventos.jsonl": "evidencias\\historico\\python\\logs\\20261211_214404_829120\\eventos.jsonl",
+    "prototipo\\logs\\20261211_214426_021988\\eventos.jsonl": "evidencias\\historico\\python\\logs\\20261211_214426_021988\\eventos.jsonl",
+    "prototipo\\logs\\20261211_214551_020686\\eventos.jsonl": "evidencias\\historico\\python\\logs\\20261211_214551_020686\\eventos.jsonl",
+    "prototipo\\validacao\\confirmacao_sintetica.png": "evidencias\\historico\\python\\validacao\\confirmacao_sintetica.png",
+    "prototipo\\validacao\\diagnostico_publicado.json": "evidencias\\historico\\python\\validacao\\diagnostico_publicado.json",
+    "prototipo\\validacao\\leitura_live.json": "evidencias\\historico\\python\\validacao\\leitura_live.json",
+    "prototipo\\validacao\\ocr_sintetico.json": "evidencias\\historico\\python\\validacao\\ocr_sintetico.json",
+    "prototipo\\validacao\\preview.png": "evidencias\\historico\\python\\validacao\\preview.png",
+    "prototipo\\validacao\\testes.log": "evidencias\\historico\\python\\validacao\\testes.log"
+  },
+  "net_artifacts_verified_unchanged": 32,
+  "investigation_tools_preserved": true,
+  "game_input_sent": false
+}
