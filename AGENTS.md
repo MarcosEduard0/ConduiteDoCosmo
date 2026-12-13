@@ -1,6 +1,21 @@
-# Instruções do projeto
+# Conduíte do Cosmo
 
-Este workspace contém a aplicação e as evidências de investigação do cliente Perfect World. Para investigar qualquer funcionalidade do executável, use a skill global `$automacao-windows-ghidra`. O Conduíte é um caso já estudado; não assuma que outras funcionalidades usam os mesmos objetos, offsets ou regras.
+Leia explicitamente o [AGENTS.md central](<../Programas PW/AGENTS.md>) antes de alterar este repositório, mesmo aberto sozinho no VS Code. Resolva o link a partir deste arquivo, não do diretório corrente. Se não existir, use `PW_WORKSPACE_ROOT/AGENTS.md` quando a variável estiver definida, ou procure `Programas PW/AGENTS.md` entre ancestrais e seus irmãos. Informe se o catálogo estiver indisponível e continue nas partes independentes.
+
+Este workspace contém a aplicação e as evidências de investigação do cliente Perfect World. A aplicação mantida usa C#/.NET 10, WinForms, Windows x64 e não depende de pacotes NuGet externos. O Conduíte é um caso já estudado; outras funcionalidades exigem suas próprias evidências, conforme o central e a skill `automacao-windows-ghidra`.
+
+## Arquitetura e compilação
+
+Em `dotnet/src/`, `Domain.cs` contém catálogo/estado/planejador; `Reader.cs` valida/lê o cliente; `Native.cs` encapsula APIs Windows; `CalibrationSession.cs` controla Ctrl+A; `MainForm.cs` implementa a UI; `Runner.cs` controla execução/log/cancelamento. Preserve essa divisão e as convenções C# existentes.
+
+Na raiz, com SDK .NET 10:
+
+```powershell
+dotnet build dotnet/src/ConduiteDoCosmo.sln -c Release
+dotnet dotnet/src/bin/Release/net10.0-windows/ConduiteDoCosmo.dll --self-test
+```
+
+Distribuição requer .NET Desktop Runtime 10 x64. Publicação e validações operacionais estão em `dotnet/README.md`; preserve `dotnet/aplicativo/logs/` ao atualizar.
 
 ## Ghidra e caminhos
 
@@ -12,7 +27,7 @@ A configuração local está em `ferramentas/ghidra.psd1`. Leia esse arquivo par
 - Exportações: `evidencias/cliente/<nome-da-investigacao>/`.
 - Relatórios: `docs/`.
 - Aplicação C#: `dotnet/src/ConduiteDoCosmo.sln`; distribuição em `dotnet/aplicativo/`.
-- Skill: `C:\Users\Marcos Eduardo\.codex\skills\automacao-windows-ghidra\SKILL.md`.
+- A localização global da skill e as regras compartilhadas de investigação estão no central; `SkillHome` da configuração informa o caminho usado pelo script.
 
 O nome histórico ConduitStatic não limita o banco ao Conduíte: ele contém a análise do executável completo. Reutilize-o para investigar outras funções da mesma versão. A pasta `.rep` faz parte do projeto e não deve ser separada do `.gpr`.
 
@@ -30,15 +45,8 @@ O segundo comando exige nome de saída ainda não utilizado. Os alvos de exemplo
 
 ## Regras de trabalho
 
-- Identifique arquitetura, hash e versão antes de reutilizar evidências ou offsets. Preserve binário, dados e projeto original; não faça patches no executável.
-- Use Ghidra efetivamente quando solicitado. Registre funções, VA/RVA, estruturas e referências exportadas; separe comprovado estático, observado, hipótese e não determinado.
-- Não execute dois analisadores sobre o mesmo projeto. Não apague arquivos de lock para forçar abertura. Feche o projeto na GUI antes de exportar via headless.
-- Nas exportações headless, não crie funções em endereços arbitrários. Alterações de análise/tipos devem ser justificadas e feitas no projeto de trabalho.
-- Não assuma que o cliente escolhe probabilidades/resultados. Rastreie requisição, resposta e aplicação do estado; fonte de outra versão não prova comportamento em produção.
-- Observe a etapa pedida. Investigação ou teste de leitura não autoriza clicar, confirmar gasto ou iniciar tentativas no jogo.
-- Para a abordagem desta aplicação: processo aberto por consulta/leitura; ações pelos controles normais da interface. Sem escrita de memória, injeção, fabricação de pacotes ou contorno de proteção.
-- Preserve logs e arquivos anteriores. Testes simulados, leitura real, calibração física e ações com consumo são validações distintas.
 - Na aplicação Conduíte, o usuário escolheu execução até alvo ou esgotamento de Panaceia/Elixir, sem teto total; Ctrl+A calibra e F9 interrompe. Não reintroduza limites nem altere essas escolhas silenciosamente. Isso não define o fluxo de outras funcionalidades.
+- Uma ação pendente por vez; clique/tecla entregue não comprova resultado. Preserve confirmação por estado/recursos, timeout por ação e encerramento sem reenvio quando o resultado for incerto.
 
 Consulte `docs/USAR_GHIDRA.md` para a configuração e `docs/`/`dotnet/README.md` para o estado atual da aplicação. Se faltar acesso ao Ghidra externo, informe a dependência e o bloqueio; não declare análise feita sem executá-lo.
 
