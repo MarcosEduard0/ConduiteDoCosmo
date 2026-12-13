@@ -1,0 +1,7 @@
+# Callees/references from segundo_plano_entrada_20261213.
+0x14095ef90
+0x140afb120
+# Capture handler found through SetCapture IAT references.
+0x140afadc0
+# RegisterClassEx caller from calls.tsv (resolve existing containing function).
+0x14031d54f

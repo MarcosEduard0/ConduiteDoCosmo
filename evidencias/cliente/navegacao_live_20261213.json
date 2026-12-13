@@ -1,0 +1,311 @@
+{
+  "pid": 49428,
+  "base": "0x140000000",
+  "phase": 1,
+  "page": 8,
+  "slot": 49,
+  "item": "0x134af12e0",
+  "enabled_levels": 100,
+  "dialogs": {
+    "0x8": {
+      "address": "0xb473a4c0",
+      "vtable": "0x14153cde0",
+      "visible": 1,
+      "rect": [
+        321,
+        43,
+        1129,
+        900
+      ],
+      "controls": []
+    },
+    "0x10": {
+      "address": "0xb473a870",
+      "vtable": "0x141434a98",
+      "visible": 0,
+      "rect": [
+        321,
+        43,
+        1129,
+        900
+      ],
+      "controls": []
+    },
+    "0x18": {
+      "address": "0x128af4270",
+      "vtable": "0x14142e4e8",
+      "visible": 1,
+      "rect": [
+        321,
+        43,
+        1129,
+        900
+      ],
+      "controls": []
+    },
+    "0x20": {
+      "address": "0xeefd2f30",
+      "vtable": "0x141434c38",
+      "visible": 1,
+      "rect": [
+        321,
+        43,
+        1129,
+        900
+      ],
+      "controls": [
+        {
+          "name": "Btn_Up",
+          "address": "0x134a862a0",
+          "vtable": "0x141656320",
+          "parent": "0xeefd2f30",
+          "relative_rect": [
+            924,
+            759,
+            69,
+            76
+          ],
+          "name_check": "Btn_Up",
+          "show_function": "0x141190c60",
+          "get_show_function": "0x141156e20"
+        },
+        {
+          "name": "Btn_Down",
+          "address": "0x134a86060",
+          "vtable": "0x141656320",
+          "parent": "0xeefd2f30",
+          "relative_rect": [
+            962,
+            717,
+            69,
+            76
+          ],
+          "name_check": "Btn_Down",
+          "show_function": "0x141190c60",
+          "get_show_function": "0x141156e20"
+        }
+      ]
+    },
+    "0x28": {
+      "address": "0xdd5f8770",
+      "vtable": "0x14153cf40",
+      "visible": 1,
+      "rect": [
+        321,
+        43,
+        1129,
+        900
+      ],
+      "controls": [
+        {
+          "name": "Btn_71",
+          "address": "0x1aa211e0",
+          "vtable": "0x141656320",
+          "parent": "0xdd5f8770",
+          "relative_rect": [
+            391,
+            163,
+            56,
+            56
+          ],
+          "name_check": "Btn_71",
+          "show_function": "0x141190c60",
+          "get_show_function": "0x141156e20"
+        },
+        {
+          "name": "Btn_72",
+          "address": "0x1aa20b20",
+          "vtable": "0x141656320",
+          "parent": "0xdd5f8770",
+          "relative_rect": [
+            456,
+            246,
+            56,
+            56
+          ],
+          "name_check": "Btn_72",
+          "show_function": "0x141190c60",
+          "get_show_function": "0x141156e20"
+        },
+        {
+          "name": "Btn_73",
+          "address": "0x1aa208e0",
+          "vtable": "0x141656320",
+          "parent": "0xdd5f8770",
+          "relative_rect": [
+            430,
+            353,
+            56,
+            56
+          ],
+          "name_check": "Btn_73",
+          "show_function": "0x141190c60",
+          "get_show_function": "0x141156e20"
+        },
+        {
+          "name": "Btn_74",
+          "address": "0x1aa206a0",
+          "vtable": "0x141656320",
+          "parent": "0xdd5f8770",
+          "relative_rect": [
+            377,
+            452,
+            56,
+            56
+          ],
+          "name_check": "Btn_74",
+          "show_function": "0x141190c60",
+          "get_show_function": "0x141156e20"
+        },
+        {
+          "name": "Btn_75",
+          "address": "0x1aa24360",
+          "vtable": "0x141656320",
+          "parent": "0xdd5f8770",
+          "relative_rect": [
+            406,
+            559,
+            56,
+            56
+          ],
+          "name_check": "Btn_75",
+          "show_function": "0x141190c60",
+          "get_show_function": "0x141156e20"
+        },
+        {
+          "name": "Btn_76",
+          "address": "0x1aa20460",
+          "vtable": "0x141656320",
+          "parent": "0xdd5f8770",
+          "relative_rect": [
+            459,
+            655,
+            56,
+            56
+          ],
+          "name_check": "Btn_76",
+          "show_function": "0x141190c60",
+          "get_show_function": "0x141156e20"
+        },
+        {
+          "name": "Btn_77",
+          "address": "0x1aa20d60",
+          "vtable": "0x141656320",
+          "parent": "0xdd5f8770",
+          "relative_rect": [
+            615,
+            648,
+            56,
+            56
+          ],
+          "name_check": "Btn_77",
+          "show_function": "0x141190c60",
+          "get_show_function": "0x141156e20"
+        },
+        {
+          "name": "Btn_78",
+          "address": "0x1aa1ffe0",
+          "vtable": "0x141656320",
+          "parent": "0xdd5f8770",
+          "relative_rect": [
+            670,
+            556,
+            56,
+            56
+          ],
+          "name_check": "Btn_78",
+          "show_function": "0x141190c60",
+          "get_show_function": "0x141156e20"
+        },
+        {
+          "name": "Btn_79",
+          "address": "0x1aa1fda0",
+          "vtable": "0x141656320",
+          "parent": "0xdd5f8770",
+          "relative_rect": [
+            710,
+            474,
+            56,
+            56
+          ],
+          "name_check": "Btn_79",
+          "show_function": "0x141190c60",
+          "get_show_function": "0x141156e20"
+        },
+        {
+          "name": "Btn_80",
+          "address": "0x1aa20fa0",
+          "vtable": "0x141656320",
+          "parent": "0xdd5f8770",
+          "relative_rect": [
+            630,
+            364,
+            60,
+            60
+          ],
+          "name_check": "Btn_80",
+          "show_function": "0x141190c60",
+          "get_show_function": "0x141156e20"
+        }
+      ]
+    },
+    "0x30": {
+      "address": "0xda4c4640",
+      "vtable": "0x141434dc0",
+      "visible": 0,
+      "rect": [
+        321,
+        43,
+        1129,
+        900
+      ],
+      "controls": [
+        {
+          "name": "Btn_Return",
+          "address": "0x1a9d13e0",
+          "vtable": "0x141656320",
+          "parent": "0xda4c4640",
+          "relative_rect": [
+            982,
+            647,
+            69,
+            76
+          ],
+          "name_check": "Btn_Return",
+          "show_function": "0x141190c60",
+          "get_show_function": "0x141156e20"
+        },
+        {
+          "name": "Btn_Random",
+          "address": "0x1a9d3120",
+          "vtable": "0x141656320",
+          "parent": "0xda4c4640",
+          "relative_rect": [
+            866,
+            727,
+            139,
+            153
+          ],
+          "name_check": "Btn_Random",
+          "show_function": "0x141190c60",
+          "get_show_function": "0x141156e20"
+        },
+        {
+          "name": "Btn_Clear",
+          "address": "0x1a9d1860",
+          "vtable": "0x141656320",
+          "parent": "0xda4c4640",
+          "relative_rect": [
+            955,
+            694,
+            96,
+            105
+          ],
+          "name_check": "Btn_Clear",
+          "show_function": "0x141190c60",
+          "get_show_function": "0x141156e20"
+        }
+      ]
+    }
+  }
+}

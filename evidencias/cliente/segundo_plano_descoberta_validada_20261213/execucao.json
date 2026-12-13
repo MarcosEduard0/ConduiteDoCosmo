@@ -1,0 +1,26 @@
+﻿{
+    "native_exit_code":  0,
+    "binary_sha256":  "1d94b83f312f6c32386e0006d183534d3a687bdc80734d1513c15fef639cd795",
+    "read_only":  true,
+    "no_analysis":  true,
+    "ghidra":  "C:\\Users\\Marcos Eduardo\\Desktop\\ghidra-master\\investigation\\tools\\ghidra_11.0.3_PUBLIC",
+    "java":  "C:\\Program Files\\Java\\jdk-17",
+    "arguments":  [
+                      "C:\\Users\\Marcos Eduardo\\Desktop\\ConduiteDoCosmo\\investigacao\\ghidra",
+                      "ConduitStatic",
+                      "-process",
+                      "elementclient_64.exe",
+                      "-readOnly",
+                      "-noanalysis",
+                      "-max-cpu",
+                      "2",
+                      "-scriptPath",
+                      "C:\\Users\\Marcos Eduardo\\Desktop\\ConduiteDoCosmo\\investigacao\\ghidra\\scripts",
+                      "-postScript",
+                      "DiscoverBackgroundInput.java",
+                      "C:\\Users\\Marcos Eduardo\\Desktop\\ConduiteDoCosmo\\evidencias\\cliente\\segundo_plano_descoberta_validada_20261213\\simbolos",
+                      "-postScript",
+                      "FindBackgroundKeyCandidates.java",
+                      "C:\\Users\\Marcos Eduardo\\Desktop\\ConduiteDoCosmo\\evidencias\\cliente\\segundo_plano_descoberta_validada_20261213\\y_candidates.tsv"
+                  ]
+}

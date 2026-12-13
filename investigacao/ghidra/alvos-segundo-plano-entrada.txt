@@ -1,0 +1,8 @@
+# Found through import xrefs in segundo_plano_descoberta_20261213/discovery.tsv.
+0x14031f660
+0x14031d5a0
+0x14095a630
+0x140afae40
+# Existing Conduite state getters, independently identified in prior evidence.
+0x140b2f370
+0x140b2f440

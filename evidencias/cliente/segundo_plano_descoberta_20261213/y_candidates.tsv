@@ -1,0 +1,3 @@
+instruction	function_entry	assembly
+140990ff9	-	CMP byte ptr [RBX + 0x59],AL
+140a90d63	140a90d40	CMP EDX,0x59

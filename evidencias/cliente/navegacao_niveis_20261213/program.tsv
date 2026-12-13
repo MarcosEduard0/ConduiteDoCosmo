@@ -1,0 +1,6 @@
+field	value
+exported_utc	2026-12-13T13:31:12.265269400Z
+program	elementclient_64.exe
+imported_executable_sha256	1d94b83f312f6c32386e0006d183534d3a687bdc80734d1513c15fef639cd795
+image_base	140000000
+language	x86:LE:64:default

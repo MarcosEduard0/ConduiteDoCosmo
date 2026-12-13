@@ -1,0 +1,2 @@
+# Called by the reset confirmation wrapper in segundo_plano_confirmacao_20261213.
+0x141169810

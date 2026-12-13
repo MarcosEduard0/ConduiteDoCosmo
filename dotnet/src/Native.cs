@@ -11,6 +11,9 @@ internal static class Native
     [DllImport("kernel32.dll",SetLastError=true)] [return:MarshalAs(UnmanagedType.Bool)]
     internal static extern bool ReadProcessMemory(SafeProcessHandle process,nuint address,[Out]byte[] buffer,nuint size,out nuint read);
     [DllImport("user32.dll")] internal static extern nint GetForegroundWindow();
+    [DllImport("user32.dll")] [return:MarshalAs(UnmanagedType.Bool)] internal static extern bool SetForegroundWindow(nint hwnd);
+    [DllImport("user32.dll")] [return:MarshalAs(UnmanagedType.Bool)] internal static extern bool BringWindowToTop(nint hwnd);
+    [DllImport("user32.dll")] [return:MarshalAs(UnmanagedType.Bool)] internal static extern bool ShowWindow(nint hwnd,int command);
     [DllImport("user32.dll")] internal static extern uint GetWindowThreadProcessId(nint hwnd,out uint pid);
     [DllImport("user32.dll")] [return:MarshalAs(UnmanagedType.Bool)] internal static extern bool GetClientRect(nint hwnd,out Rect rect);
     [DllImport("user32.dll")] [return:MarshalAs(UnmanagedType.Bool)] internal static extern bool ClientToScreen(nint hwnd,ref Pt point);
@@ -36,6 +39,13 @@ internal static class Native
     [StructLayout(LayoutKind.Sequential)] internal struct Input {public uint Type;public InputUnion Value;}
     public static int WindowPid(nint hwnd){GetWindowThreadProcessId(hwnd,out uint pid);return (int)pid;}
     public static bool Foreground(int pid)=>WindowPid(GetForegroundWindow())==pid;
+    public static bool Focus(int pid)
+    {
+        using var process=Process.GetProcessById(pid);process.Refresh();nint w=process.MainWindowHandle;
+        if(w==0)return false;
+        if(IsIconic(w))ShowWindow(w,9);
+        return BringWindowToTop(w)&&SetForegroundWindow(w);
+    }
     public static (nint Window,int X,int Y,int Width,int Height) Window(int pid)
     {
         using var process=Process.GetProcessById(pid);process.Refresh();nint w=process.MainWindowHandle;
@@ -47,8 +57,8 @@ internal static class Native
     public static Calibration Capture(State state)
     {
         var w=Window(state.Pid);
-        if(!Foreground(state.Pid)||!GetCursorPos(out var p)||WindowPid(WindowFromPoint(p))!=state.Pid)
-            throw new InvalidOperationException("Foque o jogo e deixe o cursor sobre o botão.");
+        if(!GetCursorPos(out var p)||WindowPid(WindowFromPoint(p))!=state.Pid)
+            throw new InvalidOperationException("Deixe o cursor sobre o botão visível no jogo.");
         if(p.X<w.X||p.Y<w.Y||p.X>=w.X+w.Width||p.Y>=w.Y+w.Height)throw new InvalidOperationException("Cursor fora do jogo.");
         return new(p.X-w.X,p.Y-w.Y,w.Width,w.Height,state.Anchor);
     }

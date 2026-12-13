@@ -10,6 +10,10 @@ internal sealed class CalibrationSession
     {
         initial=state;both=captureBoth;Pending=captureBoth?ActionKind.Advance:ActionKind.Reset;
     }
+    public void Begin(State state,ActionKind action)
+    {
+        initial=state;both=false;Pending=action;
+    }
     public (ActionKind Action,Calibration Point) Capture(State latest,Func<State,Calibration> capture)
     {
         if(Pending is not {} action||initial==null)throw new InvalidOperationException("Nenhuma calibração pendente.");

@@ -1,0 +1,71 @@
+﻿{
+    "recorded_at":  "2026-12-13T11:31:35.8059260-03:00",
+    "scope":  "static_investigation_only",
+    "application_code_modified":  false,
+    "game_commands_sent":  false,
+    "files":  [
+                  {
+                      "path":  "C:\\Users\\Marcos Eduardo\\Desktop\\ConduiteDoCosmo\\dotnet\\src\\Native.cs",
+                      "bytes":  7945,
+                      "sha256":  "15c3ce3d522f38ccb0d26524468867c5ad9c7183407a92906c99fcc8ed60d0b1"
+                  },
+                  {
+                      "path":  "C:\\Users\\Marcos Eduardo\\Desktop\\ConduiteDoCosmo\\dotnet\\src\\Runner.cs",
+                      "bytes":  5118,
+                      "sha256":  "a57232dbffbf96a882c42288fb6bd72a2d69cf1ee2d16963128a3a9030740405"
+                  },
+                  {
+                      "path":  "C:\\Users\\Marcos Eduardo\\Desktop\\ConduiteDoCosmo\\dotnet\\src\\MainForm.cs",
+                      "bytes":  28723,
+                      "sha256":  "3221e90f631397f73233d721c841daa3b72334738a53fb266689fb14d0dc01c4"
+                  },
+                  {
+                      "path":  "C:\\Users\\Marcos Eduardo\\Desktop\\ConduiteDoCosmo\\dotnet\\src\\Reader.cs",
+                      "bytes":  6377,
+                      "sha256":  "e52d36a7e4bfd39a67cf7e35000d7eba49f07f56394e883ccf7f671ac242a359"
+                  },
+                  {
+                      "path":  "C:\\Users\\Marcos Eduardo\\Desktop\\ConduiteDoCosmo\\dotnet\\src\\Domain.cs",
+                      "bytes":  9463,
+                      "sha256":  "edc865c8ddd5c7cc4791cb214fb1bb96557ef441863958a77b1af94e57b1095f"
+                  },
+                  {
+                      "path":  "C:\\Users\\Marcos Eduardo\\Desktop\\ConduiteDoCosmo\\dotnet\\src\\CalibrationSession.cs",
+                      "bytes":  1275,
+                      "sha256":  "a34e9dba435c68ae235b7afe3f1bad6b3cb93b29ef6e0fb55fd48faf26a43c0e"
+                  },
+                  {
+                      "path":  "C:\\Users\\Marcos Eduardo\\Desktop\\ConduiteDoCosmo\\dotnet\\aplicativo\\ConduiteDoCosmo.exe",
+                      "bytes":  162304,
+                      "sha256":  "0860f57c5cba146bd06a82216476ba41eecf54fa260beed1e92ff7642d7c5161"
+                  },
+                  {
+                      "path":  "C:\\Users\\Marcos Eduardo\\Desktop\\Programas PW\\Perfect World RoleteAnel\\RoletarAnel\\Roletar.cs",
+                      "bytes":  29831,
+                      "sha256":  "c0c383a8495dbf313a8342d54504d5ddcf1e016fab1687a10172a430d3cf280c"
+                  },
+                  {
+                      "path":  "C:\\Users\\Marcos Eduardo\\Desktop\\Programas PW\\Perfect World RoleteAnel\\RoletarAnel\\MainForm.cs",
+                      "bytes":  26076,
+                      "sha256":  "00f7d30cc77a6c48693278d396acd3f34d00e9c765aab6cd19a3c22c4c62126b"
+                  },
+                  {
+                      "path":  "C:\\Users\\Marcos Eduardo\\Desktop\\Programas PW\\Perfect World RoleteAnel\\RoletarAnel\\ProcessHelper.cs",
+                      "bytes":  3937,
+                      "sha256":  "7a18f4c27dde49336b368bfd161636ce8727a2a2166d36058ff9114add9415c5"
+                  }
+              ],
+    "reference_mechanism":  {
+                                "api":  "SendMessage",
+                                "source":  "Roletar.cs",
+                                "down_line":  779,
+                                "up_line":  781,
+                                "coordinate_conversion_lines":  [
+                                                                    158,
+                                                                    159,
+                                                                    160
+                                                                ],
+                                "keyboard_input_found":  false
+                            },
+    "client_version":  "1,0,0,8906"
+}

@@ -6,6 +6,7 @@
 /investigacao/ghidra/*.rep/
 /investigacao/ghidra/*.lock*
 /investigacao/ghidra/cache/
+/.vs
 
 # Generated caches, builds and runtime logs (existing logs remain on disk).
 __pycache__/

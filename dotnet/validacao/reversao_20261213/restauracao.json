@@ -1,0 +1,20 @@
+{
+  "version": "0.5.0",
+  "focus_restored_from_initial_copy": true,
+  "core_files_match_pre_navigation": {
+    "Reader.cs": true,
+    "Runner.cs": true,
+    "Program.cs": true,
+    "SelfTests.cs": true,
+    "assets/client_profile.json": true
+  },
+  "navigation_source_files_removed": true,
+  "application_logs_preserved": 3,
+  "no_game_input": true,
+  "restored_source_sha256": {
+    "MainForm.cs": "3221e90f631397f73233d721c841daa3b72334738a53fb266689fb14d0dc01c4",
+    "Native.cs": "15c3ce3d522f38ccb0d26524468867c5ad9c7183407a92906c99fcc8ed60d0b1",
+    "VisualTheme.cs": "c13c2ac9fc2aee1cad630f1c98609e482abb6e8e586ba3501264c83b7d438bde",
+    "ConduiteDoCosmo.csproj": "c2850d9661da777b0438b12fbb0a93f365f2f7775a0fe653f6fec5bdf24ca770"
+  }
+}

@@ -1,0 +1,7 @@
+# Button command strings referenced by the mode-4 confirmation box.
+# String targets intentionally have no containing function; export their xrefs only.
+0x14143c430
+0x14143c438
+# Call sites of the Y/N key filter found in confirmacao/calls.tsv.
+0x140a91cc8
+0x1406d323e

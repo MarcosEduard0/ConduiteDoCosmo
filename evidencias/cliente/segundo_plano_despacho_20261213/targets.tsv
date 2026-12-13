@@ -1,0 +1,5 @@
+requested	resolution	function_entry	rva	name
+14095ef90	EXACT	14095ef90	0x95ef90	FUN_14095ef90
+140afb120	EXACT	140afb120	0xafb120	FUN_140afb120
+140afadc0	EXACT	140afadc0	0xafadc0	FUN_140afadc0
+14031d54f	CONTAINING	14031d380	0x31d380	FUN_14031d380

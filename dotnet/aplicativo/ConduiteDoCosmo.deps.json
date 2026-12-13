@@ -6,7 +6,7 @@
   "compilationOptions": {},
   "targets": {
     ".NETCoreApp,Version=v10.0": {
-      "ConduiteDoCosmo/0.5.0": {
+      "ConduiteDoCosmo/0.5.1": {
         "runtime": {
           "ConduiteDoCosmo.dll": {}
         }
@@ -14,7 +14,7 @@
     }
   },
   "libraries": {
-    "ConduiteDoCosmo/0.5.0": {
+    "ConduiteDoCosmo/0.5.1": {
       "type": "project",
       "serviceable": false,
       "sha512": ""

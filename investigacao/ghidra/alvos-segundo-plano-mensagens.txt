@@ -1,0 +1,8 @@
+# Followed from message loop, capture and key-state xrefs; resolve existing functions only.
+0x140870de0
+0x14030adaf
+0x140a500f5
+0x140afb1c9
+# Existing Conduite reset dialog and affirmative callback from RELATORIO_CLIENTE.md.
+0x1403c17b0
+0x1403c2790
