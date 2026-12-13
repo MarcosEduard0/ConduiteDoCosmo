@@ -1,6 +1,6 @@
 # Conduíte do Cosmo
 
-Leia explicitamente o [AGENTS.md central](<../Programas PW/AGENTS.md>) antes de alterar este repositório, mesmo aberto sozinho no VS Code. Resolva o link a partir deste arquivo, não do diretório corrente. Se não existir, use `PW_WORKSPACE_ROOT/AGENTS.md` quando a variável estiver definida, ou procure `Programas PW/AGENTS.md` entre ancestrais e seus irmãos. Informe se o catálogo estiver indisponível e continue nas partes independentes.
+Leia explicitamente o [AGENTS.md central](<../../AGENTS.md>) antes de alterar este repositório, mesmo aberto sozinho no VS Code. Resolva o link a partir deste arquivo, não do diretório corrente. Se não existir, use `PW_WORKSPACE_ROOT/AGENTS.md` quando a variável estiver definida, ou procure `Programas PW/AGENTS.md` entre ancestrais e seus irmãos. Informe se o catálogo estiver indisponível e continue nas partes independentes.
 
 Este workspace contém a aplicação e as evidências de investigação do cliente Perfect World. A aplicação mantida usa C#/.NET 10, WinForms, Windows x64 e não depende de pacotes NuGet externos. O Conduíte é um caso já estudado; outras funcionalidades exigem suas próprias evidências, conforme o central e a skill `automacao-windows-ghidra`.
 

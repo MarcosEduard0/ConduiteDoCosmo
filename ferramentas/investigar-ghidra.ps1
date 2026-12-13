@@ -1,4 +1,4 @@
-param(
+﻿param(
     [ValidateSet('Verificar', 'Exportar', 'Abrir')]
     [string]$Modo = 'Verificar',
     [string]$Alvos = '',
@@ -8,6 +8,7 @@ $ErrorActionPreference = 'Stop'
 $projectRoot = Split-Path $PSScriptRoot -Parent
 $config = Import-PowerShellDataFile -LiteralPath (Join-Path $PSScriptRoot 'ghidra.psd1')
 function Project-Path([string]$Path) {
+    $Path = [Environment]::ExpandEnvironmentVariables($Path)
     if ([IO.Path]::IsPathRooted($Path)) { return [IO.Path]::GetFullPath($Path) }
     return [IO.Path]::GetFullPath((Join-Path $projectRoot $Path))
 }
@@ -15,9 +16,12 @@ $projectDirectory = Project-Path $config.ProjectDirectory
 $projectFile = Join-Path $projectDirectory ($config.ProjectName + '.gpr')
 $projectData = Join-Path $projectDirectory ($config.ProjectName + '.rep')
 $binary = Project-Path $config.Binary
-$headless = Join-Path $config.GhidraHome 'support\analyzeHeadless.bat'
-$java = Join-Path $config.JavaHome 'bin\java.exe'
-$scriptDirectory = Join-Path $config.SkillHome 'scripts'
+$ghidraHome = Project-Path $config.GhidraHome
+$javaHome = Project-Path $config.JavaHome
+$skillHome = Project-Path $config.SkillHome
+$headless = Join-Path $ghidraHome 'support\analyzeHeadless.bat'
+$java = Join-Path $javaHome 'bin\java.exe'
+$scriptDirectory = Join-Path $skillHome 'scripts'
 foreach ($required in @($projectFile, $projectData, $binary, $headless, $java,
                         (Join-Path $scriptDirectory 'ExportAutomationEvidence.java'))) {
     if (-not (Test-Path -LiteralPath $required)) { throw "Caminho ausente: $required" }
@@ -26,9 +30,9 @@ $binaryHash = (Get-FileHash -LiteralPath $binary -Algorithm SHA256).Hash.ToLower
 if ($binaryHash -ne $config.BinarySha256) { throw 'O binario difere da versao analisada. Revalide o perfil e o projeto.' }
 if ($Modo -eq 'Verificar') {
     [pscustomobject]@{
-        Workspace = $projectRoot; Ghidra = $config.GhidraHome; Java = $config.JavaHome
+        Workspace = $projectRoot; Ghidra = $ghidraHome; Java = $javaHome
         Projeto = $projectFile; Programa = $config.ProgramName; Binario = $binary
-        SHA256 = $binaryHash; Skill = $config.SkillHome
+        SHA256 = $binaryHash; Skill = $skillHome
     } | Format-List
     return
 }
@@ -54,12 +58,12 @@ foreach ($name in @('JAVA_HOME', 'LOCALAPPDATA', 'APPDATA', '_JAVA_OPTIONS')) {
     $savedEnvironment[$name] = [Environment]::GetEnvironmentVariable($name, 'Process')
 }
 try {
-    $env:JAVA_HOME = $config.JavaHome
+    $env:JAVA_HOME = $javaHome
     $env:LOCALAPPDATA = $cache
     $env:APPDATA = $cache
     $env:_JAVA_OPTIONS = '-Duser.home="' + $cache + '"'
     if ($Modo -eq 'Abrir') {
-        Start-Process -FilePath (Join-Path $config.GhidraHome 'ghidraRun.bat') -ArgumentList ('"' + $projectFile + '"') -WindowStyle Hidden
+        Start-Process -FilePath (Join-Path $ghidraHome 'ghidraRun.bat') -ArgumentList ('"' + $projectFile + '"') -WindowStyle Hidden
         return
     }
     $ghidraArguments = @($projectDirectory, $config.ProjectName, '-process', $config.ProgramName,

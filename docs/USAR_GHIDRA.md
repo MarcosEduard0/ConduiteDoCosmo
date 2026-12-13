@@ -1,6 +1,6 @@
 # Ghidra neste workspace
 
-Abra `C:\Users\Marcos Eduardo\Desktop\ConduiteDoCosmo` como workspace da IA. As instruções de descoberta ficam no `AGENTS.md` da raiz; a skill investigativa global é `automacao-windows-ghidra`.
+Abra `C:\Users\Marcos Eduardo\Desktop\Programas PW\Projetos\ConduiteDoCosmo` como workspace da IA. As instruções de descoberta ficam no `AGENTS.md` da raiz; a skill investigativa global é `automacao-windows-ghidra`.
 
 O Ghidra permanece instalado fora do workspace. Sua distribuição funcional, não o código-fonte inteiro, é chamada pelo caminho em `ferramentas/ghidra.psd1`. Java, skill, binário e projeto também são configuráveis nesse arquivo. Se a instalação externa for movida, atualize os caminhos. O sandbox do novo workspace pode exigir autorização para executar a ferramenta externa; isso não significa que a investigação foi realizada antes de obter acesso.
 

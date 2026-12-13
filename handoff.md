@@ -10,15 +10,15 @@ Manter a aplicação Conduíte do Cosmo simples e investigar a possibilidade de 
 
 Referências informadas, com existência das duas pastas confirmada:
 
-- `C:\Users\Marcos Eduardo\Desktop\Programas PW\Perfect World RoleteAnel`
-- `C:\Users\Marcos Eduardo\Desktop\Programas PW\Perfect World Astrolabio`
+- `C:\Users\Marcos Eduardo\Desktop\Programas PW\Projetos\Perfect World RoleteAnel`
+- `C:\Users\Marcos Eduardo\Desktop\Programas PW\Projetos\Perfect World Astrolabio`
 
 O usuário pediu este arquivo **antes de iniciar** essa análise para poder recomeçar em outro chat.
 
 ## 2. Em que pé está
 
-- Workspace principal: `C:\Users\Marcos Eduardo\Desktop\ConduiteDoCosmo`.
-- Workspace usado neste chat: `C:\Users\Marcos Eduardo\Desktop\ghidra-master`.
+- Workspace principal: `C:\Users\Marcos Eduardo\Desktop\Programas PW\Projetos\ConduiteDoCosmo`.
+- Workspace usado neste chat: `C:\Users\Marcos Eduardo\Desktop\Programas PW\Ferramentas\Ghidra`.
 - Aplicação atual: C# / .NET 10, WinForms, x64, versão declarada **0.5.0**. O protótipo Python foi removido anteriormente; ferramentas Python de investigação são independentes.
 - A aplicação opera **somente a árvore aberta**. A navegação automática entre níveis foi retirada dos fontes e da distribuição. Seus resultados de investigação permanecem documentados.
 - Alvo máximo pré-selecionado por nível; seleção manual disponível. Sucesso depende do atributo efetivamente ativado, não apenas da posição atual.
@@ -73,9 +73,9 @@ Caminhos abaixo são relativos ao workspace principal, salvo indicação.
 - `investigacao/ghidra/ConduitStatic.gpr` e `.rep`: projeto analisado; manter juntos.
 - `ferramentas/ghidra.psd1`, `ferramentas/investigar-ghidra.ps1`: configuração e wrapper Ghidra.
 - Skill: `C:\Users\Marcos Eduardo\.codex\skills\automacao-windows-ghidra\SKILL.md`.
-- Fonte de referência: `C:\Users\Marcos Eduardo\Desktop\ghidra-master\Codigo Fonte\codigo_fonte\source`. Confirmar compatibilidade antes de inferir comportamento do cliente/servidor atual.
+- Fonte de referência: `C:\Users\Marcos Eduardo\Desktop\Programas PW\Codigos PW\codigo_fonte\source`. Confirmar compatibilidade antes de inferir comportamento do cliente/servidor atual.
 
-Artefatos de trabalho da implementação retirada e cópias de reversão ficam no outro workspace, sob `C:\Users\Marcos Eduardo\Desktop\ghidra-master\investigation\navigation-v06` e `investigation\reversao_manha_20261213`. **Não copiar esses arquivos de volta para src nem executar os scripts de publicação antigos.** Eles incluem código experimental e versões superadas.
+Artefatos de trabalho da implementação retirada e cópias de reversão ficam no outro workspace, sob `C:\Users\Marcos Eduardo\Desktop\Programas PW\Ferramentas\Ghidra\investigation\navigation-v06` e `investigation\reversao_manha_20261213`. **Não copiar esses arquivos de volta para src nem executar os scripts de publicação antigos.** Eles incluem código experimental e versões superadas.
 
 ## 4. O que mudou
 

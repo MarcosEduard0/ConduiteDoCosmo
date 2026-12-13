@@ -1,7 +1,7 @@
 @{
-    GhidraHome = 'C:\Users\Marcos Eduardo\Desktop\ghidra-master\investigation\tools\ghidra_11.0.3_PUBLIC'
+    GhidraHome = '../../Ferramentas/Ghidra/investigation/tools/ghidra_11.0.3_PUBLIC'
     JavaHome = 'C:\Program Files\Java\jdk-17'
-    SkillHome = 'C:\Users\Marcos Eduardo\.codex\skills\automacao-windows-ghidra'
+    SkillHome = '%USERPROFILE%/.codex/skills/automacao-windows-ghidra'
     ProjectDirectory = 'investigacao\ghidra'
     ProjectName = 'ConduitStatic'
     ProgramName = 'elementclient_64.exe'

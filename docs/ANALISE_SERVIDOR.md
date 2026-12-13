@@ -2,7 +2,7 @@
 
 > Atualiza??o: os arquivos de dados e interface j? foram analisados. Consulte [ANALISE_DADOS_E_INTERFACE.md](ANALISE_DADOS_E_INTERFACE.md) para os resultados atuais e corre??es do recorte anterior.
 
-Inspeção estática realizada em 11/12/2026. Origem: `C:\Users\Marcos Eduardo\Desktop\ghidra-master\Codigo Fonte\codigo_fonte`.
+Inspeção estática realizada em 11/12/2026. Origem: `C:\Users\Marcos Eduardo\Desktop\Programas PW\Codigos PW\codigo_fonte`.
 
 ## Parecer de viabilidade
 

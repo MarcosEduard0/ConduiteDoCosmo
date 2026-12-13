@@ -29,7 +29,7 @@ Os endereços abaixo são VA/RVA desse binário. São referências para investig
 
 ## Como o RoleteAnel faz
 
-Referência externa: `C:\Users\Marcos Eduardo\Desktop\Programas PW\Perfect World RoleteAnel\RoletarAnel`. Não foram encontrados `AGENTS.md` nessa árvore ou nos diretórios ancestrais consultados.
+Referência externa: `C:\Users\Marcos Eduardo\Desktop\Programas PW\Projetos\Perfect World RoleteAnel\RoletarAnel`. Não foram encontrados `AGENTS.md` nessa árvore ou nos diretórios ancestrais consultados.
 
 | Evidência | Local |
 | --- | --- |
