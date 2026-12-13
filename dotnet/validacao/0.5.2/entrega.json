@@ -1,0 +1,22 @@
+﻿{
+    "version":  "0.5.2",
+    "recorded_at":  "2026-12-13T11:55:52.8945175-03:00",
+    "release_build":  "passed_zero_errors_zero_warnings",
+    "debug_build":  "passed_zero_errors_zero_warnings",
+    "domain_reader_calibration_checks":  1560,
+    "production_input_checks":  30,
+    "input_outcome":  "passed",
+    "game_commands_sent_in_this_delivery":  0,
+    "real_background_advance":  "previously_confirmed_one_panacea",
+    "real_background_reset":  "not_tested",
+    "release_dll_sha256":  "6a63a0558da15fde1d6c7458fa512ff6c7f72d67643111f211e9a7d0f02c6ff1",
+    "published_dll_sha256":  "6a63a0558da15fde1d6c7458fa512ff6c7f72d67643111f211e9a7d0f02c6ff1",
+    "published_exe_sha256":  "f22d86bd3ed89441afdb82461f1a4f68422918afd3e3d176f382f08df34a2d89",
+    "preserved_sources":  {
+                              "Reader.cs":  "e52d36a7e4bfd39a67cf7e35000d7eba49f07f56394e883ccf7f671ac242a359",
+                              "Domain.cs":  "edc865c8ddd5c7cc4791cb214fb1bb96557ef441863958a77b1af94e57b1095f",
+                              "GraphPanel.cs":  "72eca382410a5c6177002ffd9e015fe5d2e9f432bde25506a0786cc0c8976dcf",
+                              "VisualTheme.cs":  "c13c2ac9fc2aee1cad630f1c98609e482abb6e8e586ba3501264c83b7d438bde",
+                              "CalibrationSession.cs":  "a34e9dba435c68ae235b7afe3f1bad6b3cb93b29ef6e0fb55fd48faf26a43c0e"
+                          }
+}

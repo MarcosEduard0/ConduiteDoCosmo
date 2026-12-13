@@ -1,0 +1,4 @@
+System.InvalidOperationException: Janela do jogo indisponível, oculta ou minimizada.
+   at Conduite.Native.Window(Int32 pid) in C:\Users\Marcos Eduardo\Desktop\ConduiteDoCosmo\dotnet\src\Native.cs:line 40
+   at Conduite.Native.BindWindow(Int32 pid) in C:\Users\Marcos Eduardo\Desktop\ConduiteDoCosmo\dotnet\src\Native.cs:line 58
+   at Conduite.BackgroundInputTests.<>c__DisplayClass2_0.<<Run>b__2>d.MoveNext() in C:\Users\Marcos Eduardo\Desktop\ConduiteDoCosmo\dotnet\src\BackgroundInputTests.cs:line 45

@@ -6,6 +6,7 @@
 
 - [Ghidra no workspace](USAR_GHIDRA.md): caminhos, banco e exportação.
 - [Aplicação .NET](../dotnet/README.md): calibração, execução e parada.
+- [Atualização .NET 0.5.2](ATUALIZACAO_SEGUNDO_PLANO_052.md): entrada em segundo plano integrada e limites da validação.
 - [Organização do workspace](ORGANIZACAO.md): limpeza e preservação dos arquivos.
 
 ## Evidências e investigação
@@ -15,6 +16,7 @@
 - [Dados e interface](ANALISE_DADOS_E_INTERFACE.md).
 - [Validação manual](VALIDACAO_MANUAL.md).
 - [Investigação de entrada em segundo plano](SEGUNDO_PLANO.md): mecanismo do RoleteAnel, comparação com o Conduíte e proposta mínima ainda sem implementação.
+- [Teste real de clique em segundo plano](TESTE_SEGUNDO_PLANO.md): avanço confirmado com o editor cobrindo o jogo; uma Panaceia consumida, sem Y ou reset.
 
 ## Histórico
 

@@ -1,0 +1,34 @@
+﻿{
+    "recorded_at":  "2026-12-13T11:46:16.2291056-03:00",
+    "assertions":  {
+                       "confirmed_background_advance":  true,
+                       "message_count":  2,
+                       "panaceias_spent":  1,
+                       "elixires_spent":  0,
+                       "from_node":  2,
+                       "to_node":  4,
+                       "active_preserved":  true,
+                       "foreground_preserved":  true,
+                       "cursor_endpoints_equal":  true,
+                       "app_sources_and_executable_preserved":  true,
+                       "game_disk_sha256":  "64aa608360362ec6db58d03fb35c4ef78ced4d61b4c11c5a046d17ba55373558"
+                   },
+    "files":  [
+                  {
+                      "path":  "investigacao/testes/EntradaSegundoPlano/Program.cs",
+                      "sha256":  "e118e1daea0cbff66ddeb8dd9227a64a769a49acec27686a157e8183ae9ded6e"
+                  },
+                  {
+                      "path":  "investigacao/testes/EntradaSegundoPlano/EntradaSegundoPlano.csproj",
+                      "sha256":  "674f6576e8fd0484a84a200175e06853494a38294efd1368db174faf1ae312ed"
+                  },
+                  {
+                      "path":  "investigacao/testes/EntradaSegundoPlano/bin/Release/net10.0-windows/EntradaSegundoPlano.dll",
+                      "sha256":  "097d4e6e01a167c434de729128ae90b72ddad84b34ab20520141f5e72efdb1d6"
+                  },
+                  {
+                      "path":  "dotnet/aplicativo/ConduiteDoCosmo.dll",
+                      "sha256":  "2ae6a9d7cada54ebb1fd410df6d6388aabbed3d67fd63bd7e125361f0a4e9565"
+                  }
+              ]
+}

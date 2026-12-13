@@ -1,4 +1,4 @@
-# Conduíte do Cosmo — C# / .NET 0.5.0
+# Conduíte do Cosmo — C# / .NET 0.5.2
 
 Interface 0.5: tema azul-marinho, imagem fundo.png embutida no grafo, painéis de conexão/controles/execução/dicas, legenda e log com horários. Ao abrir ou mudar de nível, a folha de maior valor é pré-selecionada; escolhas manuais são mantidas enquanto o nível não muda. A linha dourada mostra o caminho até o nó atual. Não foram acrescentados pausa nem reset manual.
 
@@ -12,28 +12,27 @@ Aplicativo Windows C# / .NET 10, WinForms, x64. Requer .NET Desktop Runtime 10 x
 
 Abra `../iniciar.bat` ou `../aplicativo/ConduiteDoCosmo.exe`. Feche a versão anterior antes de abrir a atualização. Abrir não inicia tentativas; clique em Conectar / reconectar e selecione a folha alvo.
 
-1. Clique em **Calibrar os dois — Ctrl+A**.
-2. No jogo, posicione o cursor sobre **Exploração do Nódulo** e pressione **Ctrl+A**.
-3. Posicione o cursor sobre **Separar Almas** e pressione **Ctrl+A** novamente.
-4. A calibração termina e libera o atalho. Volte ao aplicativo, confira o alvo e clique em **INICIAR**; foque o jogo em até três segundos.
+1. Clique em **Gravar Exploração — Ctrl+A**; posicione o cursor sobre **Exploração do Nódulo** no jogo e pressione **Ctrl+A**.
+2. Clique em **Gravar Separar — Ctrl+A**; posicione o cursor sobre **Separar Almas** e pressione **Ctrl+A**.
+3. Volte ao aplicativo, confira o alvo e clique em **INICIAR**. Após três segundos, executa com o jogo em segundo plano; você pode manter outra janela por cima.
 
-O atalho só lê a posição do cursor; não clica e não abre perguntas. Precisa do jogo em foco, com cursor sobre sua área. F9 ou PARAR cancela a calibração/execução. Para ajustar somente o segundo ponto, use Recalibrar Separar Almas — Ctrl+A. O atalho global fica registrado apenas durante a calibração, com repetição desabilitada; se estiver ocupado por outro aplicativo, o programa informa o conflito. Ele é liberado ao concluir, cancelar ou fechar.
+O atalho só lê a posição do cursor; não clica e não abre perguntas. O botão do jogo deve estar visível sob o cursor; não é necessário focar o jogo. Cada botão grava somente sua coordenada. F9 ou PARAR cancela a calibração/execução. O atalho global fica registrado apenas durante a calibração, com repetição desabilitada; se estiver ocupado por outro aplicativo, o programa informa o conflito. Ele é liberado ao concluir, cancelar ou fechar.
 
 **Não existem limites de tempo total, tentativas ou consumo.** Depois de INICIAR, o programa tenta até ativar o alvo ou acabar **Panaceia ou Elixir**, o que ocorrer primeiro. O consumo pode incluir todos os recursos disponíveis. Quando qualquer um deles chega a zero, encerra sem enviar outro comando. O sucesso no alvo tem prioridade se coincidir com o gasto do último recurso.
 
-Também interrompe por parada manual, perda de foco, mudança de item/nível/janela ou erro. Não execute outro automatizador sobre o jogo ao mesmo tempo. Se chegar ao alvo mas precisar substituir um atributo anterior, pausa para **Conversão de Alma manual**.
+Também interrompe por parada manual, janela indisponível/oculta/minimizada, mudança de item/nível/janela ou erro. Trocar o foco para outro aplicativo não interrompe. Mantenha o jogo aberto, sem minimizar, e não execute outro automatizador sobre ele. Se chegar ao alvo mas precisar substituir um atributo anterior, pausa para **Conversão de Alma manual**.
 
 ## Execução e memória
 
 O nó atual e os recursos são lidos por memória; o grafo vem das configurações extraídas. A base do módulo é descoberta dinamicamente e o perfil valida as seções PE e trechos de código. O handle solicita somente `PROCESS_QUERY_INFORMATION | PROCESS_VM_READ` e usa SafeProcessHandle.
 
-As ações são cliques/teclas normais por SendInput, com conferências de foco, janela e estado. Não há escrita de memória, injeção, chamada remota ou envio de pacotes.
+As ações são mensagens normais de mouse/teclado dirigidas ao HWND do jogo por SendMessageTimeoutW. Não tomam foco nem movem o cursor. Conferem PID, thread, janela e tamanho; cada mensagem tem prazo de um segundo e uma falha encerra sem reenvio. Não há escrita de memória, injeção, chamada remota ou envio de pacotes.
 
-Reset: clique em Separar Almas → aguarda 0,8 segundo → confere foco/estado → envia Y pressionado e solto uma vez → exige leitura da raiz, débito de um Elixir e atributo ativado preservado. Sem OCR; o texto/presença da pergunta não são reconhecidos.
+Reset: clique direcionado em Separar Almas → aguarda 0,8 segundo → confere janela/estado → envia Y pressionado e solto uma vez à mesma janela → exige leitura da raiz, débito de um Elixir e atributo ativado preservado. Sem OCR; o texto/presença da pergunta não são reconhecidos. O clique de avanço foi confirmado no jogo em segundo plano; o Y e o reset completos foram validados na janela de ensaio e ainda precisam de teste operacional em segundo plano no jogo.
 
 O timeout de **15 segundos por ação** permanece para detectar resultado incerto, sem reenvio. Não é um tempo máximo de execução. Mantém espera de estabilidade/animação, contagem e reconciliação do consumo. Itens especiais e árvores com alertas continuam bloqueados. Calibrações são refeitas ao reabrir ou mudar item/nível/posição/tamanho da janela.
 
-Logs ficam em `aplicativo/logs/`; o evento inicial informa `mode=until_target_or_resources`. `outcome=resources` indica encerramento por falta de recurso. Tentativas, avanços e resets continuam sendo contados para exibição e auditoria.
+Logs ficam em `aplicativo/logs/`; o evento inicial informa `mode=until_target_or_resources`, `input_mode=window_messages`, versão e janela destinatária. Eventos `window_message` registram retorno de cada mensagem separadamente da confirmação por estado. `outcome=resources` indica encerramento por falta de recurso. Tentativas, avanços e resets continuam sendo contados para exibição e auditoria.
 
 ## Código-fonte
 

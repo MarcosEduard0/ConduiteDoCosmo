@@ -1,4 +1,3 @@
-using System.Runtime.InteropServices;
 using System.Text.Json;
 
 namespace Conduite;
@@ -48,8 +47,6 @@ internal static class SelfTests
         p=new(c,S(15,31,a:1),30,policy,0);p.Sent(ActionKind.Advance,S(15,31,a:1),3);
         Check(p.Evaluate(S(30,30,a:0),4)==ActionKind.Wait,"last Panaceia waits result settle");
         Check(p.Evaluate(S(30,30,a:0),7)==ActionKind.Stop&&p.Outcome=="success","last Panaceia reaches target");
-        Check(Marshal.SizeOf<Native.Input>()==40&&Marshal.SizeOf<Native.KeyboardInput>()==24,"Win32 x64 ABI");
-        var y=Native.YEvents();Check(y.Length==2&&y.All(e=>e.Type==1&&e.Value.Keyboard.Key==0x59)&&y[0].Value.Keyboard.Flags==0&&y[1].Value.Keyboard.Flags==2,"Y down/up only");
         Check(TargetSelection.Maximum(c.TreeFor(64111,91))==30,"default maximum level91");
         Check(TargetSelection.Maximum(c.TreeFor(64111,92))==21,"default maximum level92");
         foreach(var tree in c.Trees.Values.Where(t=>t.Errors.Length==0&&t.Leaves.Length>0))

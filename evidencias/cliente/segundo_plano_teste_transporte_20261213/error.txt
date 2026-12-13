@@ -1,0 +1,2 @@
+Primeiro teste na janela própria: falha ao serializar System.UIntPtr no JSON do resultado.
+Nenhum comando ao jogo. Os campos nativos foram convertidos para UInt64; repetição em segundo_plano_teste_transporte_v2_20261213.

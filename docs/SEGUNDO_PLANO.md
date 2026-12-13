@@ -2,6 +2,10 @@
 
 Data: 13/12/2026, horário de Brasília. Etapa: investigação estática e comparação de fontes, conforme `handoff.md`. Nenhuma alteração no código da aplicação, publicação ou comando ao jogo nesta etapa.
 
+Atualização posterior: [um clique real em segundo plano foi confirmado](TESTE_SEGUNDO_PLANO.md), com avanço de nó e uma Panaceia consumida. A aplicação permaneceu sem alterações; o resultado e suas limitações estão registrados separadamente.
+
+Entrega posterior: [a versão 0.5.2 integrou a entrada em segundo plano](ATUALIZACAO_SEGUNDO_PLANO_052.md). O restante deste documento preserva a etapa inicial de investigação.
+
 ## Resultado
 
 O **Perfect World RoleteAnel usa `SendMessage`**, enviando `WM_LBUTTONDOWN` e `WM_LBUTTONUP` diretamente ao `MainWindowHandle` do processo selecionado. Ele converte as coordenadas para a área cliente e não precisa mover o cursor nem exigir que o jogo esteja em primeiro plano para fazer essas chamadas.

@@ -11,47 +11,33 @@ internal static class Native
     [DllImport("kernel32.dll",SetLastError=true)] [return:MarshalAs(UnmanagedType.Bool)]
     internal static extern bool ReadProcessMemory(SafeProcessHandle process,nuint address,[Out]byte[] buffer,nuint size,out nuint read);
     [DllImport("user32.dll")] internal static extern nint GetForegroundWindow();
-    [DllImport("user32.dll")] [return:MarshalAs(UnmanagedType.Bool)] internal static extern bool SetForegroundWindow(nint hwnd);
-    [DllImport("user32.dll")] [return:MarshalAs(UnmanagedType.Bool)] internal static extern bool BringWindowToTop(nint hwnd);
-    [DllImport("user32.dll")] [return:MarshalAs(UnmanagedType.Bool)] internal static extern bool ShowWindow(nint hwnd,int command);
     [DllImport("user32.dll")] internal static extern uint GetWindowThreadProcessId(nint hwnd,out uint pid);
     [DllImport("user32.dll")] [return:MarshalAs(UnmanagedType.Bool)] internal static extern bool GetClientRect(nint hwnd,out Rect rect);
     [DllImport("user32.dll")] [return:MarshalAs(UnmanagedType.Bool)] internal static extern bool ClientToScreen(nint hwnd,ref Pt point);
     [DllImport("user32.dll")] [return:MarshalAs(UnmanagedType.Bool)] internal static extern bool IsIconic(nint hwnd);
+    [DllImport("user32.dll")] [return:MarshalAs(UnmanagedType.Bool)] internal static extern bool IsWindow(nint hwnd);
+    [DllImport("user32.dll")] [return:MarshalAs(UnmanagedType.Bool)] internal static extern bool IsWindowVisible(nint hwnd);
     [DllImport("user32.dll")] [return:MarshalAs(UnmanagedType.Bool)] internal static extern bool GetCursorPos(out Pt point);
     [DllImport("user32.dll")] internal static extern nint WindowFromPoint(Pt point);
-    [DllImport("user32.dll")] [return:MarshalAs(UnmanagedType.Bool)] internal static extern bool SetCursorPos(int x,int y);
     [DllImport("user32.dll")] internal static extern short GetAsyncKeyState(int key);
     [DllImport("user32.dll",SetLastError=true)] [return:MarshalAs(UnmanagedType.Bool)]
     internal static extern bool RegisterHotKey(nint hwnd,int id,uint modifiers,uint key);
     [DllImport("user32.dll",SetLastError=true)] [return:MarshalAs(UnmanagedType.Bool)]
     internal static extern bool UnregisterHotKey(nint hwnd,int id);
-    [DllImport("user32.dll",SetLastError=true)] internal static extern uint SendInput(uint count,Input[] input,int size);
+    [DllImport("user32.dll",EntryPoint="SendMessageTimeoutW",SetLastError=true)]
+    static extern nint SendMessageTimeout(nint hwnd,uint message,nuint wParam,nint lParam,uint flags,uint timeout,out nuint result);
+    [DllImport("user32.dll")] static extern nint GetKeyboardLayout(uint threadId);
+    [DllImport("user32.dll",EntryPoint="MapVirtualKeyExW")] static extern uint MapVirtualKeyEx(uint code,uint mapType,nint layout);
     [StructLayout(LayoutKind.Sequential)] internal struct Pt {public int X,Y;public Pt(int x,int y){X=x;Y=y;}}
     [StructLayout(LayoutKind.Sequential)] internal struct Rect {public int Left,Top,Right,Bottom;}
-    [StructLayout(LayoutKind.Sequential)] internal struct MouseInput {public int Dx,Dy;public uint Data,Flags,Time;public nuint Extra;}
-    [StructLayout(LayoutKind.Sequential)] internal struct KeyboardInput {public ushort Key,Scan;public uint Flags,Time;public nuint Extra;}
-    [StructLayout(LayoutKind.Explicit)] internal struct InputUnion
-    {
-        [FieldOffset(0)]public MouseInput Mouse;
-        [FieldOffset(0)]public KeyboardInput Keyboard;
-    }
-    [StructLayout(LayoutKind.Sequential)] internal struct Input {public uint Type;public InputUnion Value;}
     public static int WindowPid(nint hwnd){GetWindowThreadProcessId(hwnd,out uint pid);return (int)pid;}
     public static bool Foreground(int pid)=>WindowPid(GetForegroundWindow())==pid;
-    public static bool Focus(int pid)
-    {
-        using var process=Process.GetProcessById(pid);process.Refresh();nint w=process.MainWindowHandle;
-        if(w==0)return false;
-        if(IsIconic(w))ShowWindow(w,9);
-        return BringWindowToTop(w)&&SetForegroundWindow(w);
-    }
     public static (nint Window,int X,int Y,int Width,int Height) Window(int pid)
     {
         using var process=Process.GetProcessById(pid);process.Refresh();nint w=process.MainWindowHandle;
         var origin=new Pt();
-        if(w==0||IsIconic(w)||!GetClientRect(w,out var r)||!ClientToScreen(w,ref origin)||r.Right<400||r.Bottom<300)
-            throw new InvalidOperationException("Janela do jogo indisponível ou minimizada.");
+        if(w==0||!IsWindow(w)||WindowPid(w)!=pid||!IsWindowVisible(w)||IsIconic(w)||!GetClientRect(w,out var r)||!ClientToScreen(w,ref origin)||r.Right<400||r.Bottom<300)
+            throw new InvalidOperationException("Janela do jogo indisponível, oculta ou minimizada.");
         return(w,origin.X,origin.Y,r.Right,r.Bottom);
     }
     public static Calibration Capture(State state)
@@ -60,46 +46,85 @@ internal static class Native
         if(!GetCursorPos(out var p)||WindowPid(WindowFromPoint(p))!=state.Pid)
             throw new InvalidOperationException("Deixe o cursor sobre o botão visível no jogo.");
         if(p.X<w.X||p.Y<w.Y||p.X>=w.X+w.Width||p.Y>=w.Y+w.Height)throw new InvalidOperationException("Cursor fora do jogo.");
-        return new(p.X-w.X,p.Y-w.Y,w.Width,w.Height,state.Anchor);
+        return new(p.X-w.X,p.Y-w.Y,w.Width,w.Height,state.Anchor,(long)w.Window);
     }
     public static Pt ScreenPoint(int pid,Calibration c)
     {
-        var w=Window(pid);if(w.Width!=c.Width||w.Height!=c.Height)throw new InvalidOperationException("Tamanho da janela mudou; recalibre.");
-        if(c.X<0||c.Y<0||c.X>=w.Width||c.Y>=w.Height)throw new InvalidOperationException("Calibração inválida.");
+        var w=Window(pid);ValidateCalibration(BindWindow(pid),c);
         return new(w.X+c.X,w.Y+c.Y);
     }
-    static void Check(int pid,CancellationToken token)
+    public static WindowTarget BindWindow(int pid)
     {
+        var w=Window(pid);uint thread=GetWindowThreadProcessId(w.Window,out uint owner);
+        if(thread==0||owner!=(uint)pid)throw new InvalidOperationException("Identidade da janela indisponível.");
+        return new(pid,(long)w.Window,thread,w.Width,w.Height);
+    }
+    static bool SameOwner(WindowTarget target)
+    {
+        uint thread=GetWindowThreadProcessId((nint)target.Handle,out uint pid);
+        return IsWindow((nint)target.Handle)&&thread==target.ThreadId&&pid==(uint)target.Pid;
+    }
+    public static void ValidateWindow(WindowTarget target)
+    {
+        var w=Window(target.Pid);
+        if((long)w.Window!=target.Handle||!SameOwner(target))throw new InvalidOperationException("Janela do jogo mudou; reconecte e recalibre.");
+        if(w.Width!=target.Width||w.Height!=target.Height)throw new InvalidOperationException("Tamanho da janela mudou; recalibre.");
+    }
+    public static void ValidateCalibration(WindowTarget target,Calibration c)
+    {
+        if(c.WindowHandle!=0&&c.WindowHandle!=target.Handle)throw new InvalidOperationException("Calibração pertence a outra janela; recalibre.");
+        if(c.Width!=target.Width||c.Height!=target.Height)throw new InvalidOperationException("Tamanho da janela mudou; recalibre.");
+        if(c.X<0||c.Y<0||c.X>=target.Width||c.Y>=target.Height||c.X>short.MaxValue||c.Y>short.MaxValue)
+            throw new InvalidOperationException("Calibração inválida.");
+    }
+    static WindowInputEvent Send(WindowTarget target,uint message,uint wParam,uint lParam)
+    {
+        Marshal.SetLastPInvokeError(0);long start=Environment.TickCount64;
+        nint accepted=SendMessageTimeout((nint)target.Handle,message,wParam,(nint)(long)lParam,0x23,1000,out nuint result);
+        int error=Marshal.GetLastPInvokeError();
+        return new(target.Handle,$"0x{message:X}",wParam,lParam,accepted!=0,(ulong)result,error,Environment.TickCount64-start);
+    }
+    static void RequireAccepted(WindowInputEvent result)
+    {
+        if(!result.Accepted)throw new InvalidOperationException($"Mensagem {result.Message} recusada ou sem resposta (Windows {result.Error}); efeito incerto, nenhum reenvio.");
+    }
+    static void SendPair(WindowTarget target,uint downMessage,uint upMessage,uint downParam,uint upParam,uint downFlags,uint upFlags,CancellationToken token,Action<WindowInputEvent>? observed)
+    {
+        token.ThrowIfCancellationRequested();ValidateWindow(target);token.ThrowIfCancellationRequested();
+        var down=Send(target,downMessage,downParam,downFlags);
+        try
+        {
+            observed?.Invoke(down);RequireAccepted(down);Thread.Sleep(5);
+        }
+        finally
+        {
+            // Release a known accepted press even if cancellation/logging fails between the pair.
+            // Never send cleanup to a replacement HWND or retry a timed-out operation.
+            if(down.Accepted)
+            {
+                if(!SameOwner(target))throw new InvalidOperationException("Janela mudou durante a entrada; liberação não enviada a outro destinatário.");
+                var up=Send(target,upMessage,upParam,upFlags);observed?.Invoke(up);RequireAccepted(up);
+            }
+        }
         token.ThrowIfCancellationRequested();
-        if(!Foreground(pid))throw new InvalidOperationException("Jogo perdeu o foco; execução interrompida.");
     }
-    public static void Click(int pid,Calibration calibration,CancellationToken token)
+    public static void Click(WindowTarget target,Calibration calibration,CancellationToken token,Action<WindowInputEvent>? observed=null)
     {
-        Check(pid,token);var p=ScreenPoint(pid,calibration);
-        if(WindowPid(WindowFromPoint(p))!=pid)throw new InvalidOperationException("Outra janela cobre o botão.");
-        if(!SetCursorPos(p.X,p.Y))throw new Win32Exception(Marshal.GetLastWin32Error());
-        Check(pid,token);
-        Input[] events=[new(){Type=0,Value=new(){Mouse=new(){Flags=2}}},new(){Type=0,Value=new(){Mouse=new(){Flags=4}}}];
-        uint sent=SendInput(2,events,Marshal.SizeOf<Input>());
-        if(sent!=2)
-        {
-            if(sent==1)SendInput(1,[events[1]],Marshal.SizeOf<Input>());
-            throw new InvalidOperationException("O Windows não aceitou o clique completo; nenhum reenvio.");
-        }
+        ValidateCalibration(target,calibration);uint point=((uint)calibration.Y<<16)|(uint)calibration.X;
+        SendPair(target,0x201,0x202,1,0,point,point,token,observed);
     }
-    public static Input[] YEvents()=>[new(){Type=1,Value=new(){Keyboard=new(){Key=0x59}}},new(){Type=1,Value=new(){Keyboard=new(){Key=0x59,Flags=2}}}];
-    public static void PressY(int pid,CancellationToken token)
+    public static void PressY(WindowTarget target,CancellationToken token,Action<WindowInputEvent>? observed=null)
     {
-        Check(pid,token);var events=YEvents();Check(pid,token);
-        uint sent=SendInput(2,events,Marshal.SizeOf<Input>());
-        if(sent!=2)
-        {
-            if(sent==1)SendInput(1,[events[1]],Marshal.SizeOf<Input>());
-            throw new InvalidOperationException("O Windows não aceitou Y completo; nenhum reenvio.");
-        }
+        token.ThrowIfCancellationRequested();ValidateWindow(target);
+        uint scan=MapVirtualKeyEx(0x59,0,GetKeyboardLayout(target.ThreadId));
+        if(scan==0||scan>0xff)throw new InvalidOperationException("Scan code de Y indisponível; nenhuma confirmação enviada.");
+        uint flags=1|(scan<<16);
+        SendPair(target,0x100,0x101,0x59,0x59,flags,flags|0xc0000000,token,observed);
     }
 }
-internal sealed record Calibration(int X,int Y,int Width,int Height,string Anchor);
+internal sealed record WindowTarget(int Pid,long Handle,uint ThreadId,int Width,int Height);
+internal sealed record WindowInputEvent(long Window,string Message,uint WParam,uint LParam,bool Accepted,ulong Result,int Error,long ElapsedMs);
+internal sealed record Calibration(int X,int Y,int Width,int Height,string Anchor,long WindowHandle=0);
 
 internal interface IRemoteMemory:IDisposable
 {

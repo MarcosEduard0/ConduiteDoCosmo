@@ -16,25 +16,25 @@ internal sealed class EventLog:IDisposable
     public void Write(string type,object? details=null)=>writer.WriteLine(JsonSerializer.Serialize(new{at=DateTimeOffset.Now,type,details},Json));
     public void Dispose()=>writer.Dispose();
 }
-internal sealed class Runner(Reader reader,Catalog catalog,Action<State> observed,Action<string> status,Action<RunProgress>? progress=null)
+internal sealed class Runner(Func<State> snapshot,Catalog catalog,Action<State> observed,Action<string> status,Action<RunProgress>? progress=null)
 {
-    public async Task<string> Run(State initial,int target,Dictionary<ActionKind,Calibration> calibration,CancellationToken token)
+    public async Task<string> Run(State initial,int target,Dictionary<ActionKind,Calibration> calibration,WindowTarget window,CancellationToken token)
     {
         using var log=new EventLog(Path.Combine(AppContext.BaseDirectory,"logs"));
         Planner? planner=null;var clock=Stopwatch.StartNew();
         try
         {
-            log.Write("start",new{initial,target,mode="until_target_or_resources",policy=new RunPolicy(),calibrations=calibration.ToDictionary(x=>x.Key.ToString(),x=>x.Value),version=typeof(Runner).Assembly.GetName().Version?.ToString()});
-            status("Início em 3 segundos. Foque o jogo. F9 interrompe.");
+            log.Write("start",new{initial,target,mode="until_target_or_resources",input_mode="window_messages",window,policy=new RunPolicy(),calibrations=calibration.ToDictionary(x=>x.Key.ToString(),x=>x.Value),version=typeof(Runner).Assembly.GetName().Version?.ToString()});
+            status("Início em 3 segundos. Pode usar outra janela; mantenha o jogo aberto. F9 interrompe.");
             await Task.Delay(3000,token);
-            if(!Native.Foreground(initial.Pid))throw new InvalidOperationException("O jogo não está em foco.");
-            State s=reader.Snapshot();if(!s.SameKey(initial))throw new InvalidOperationException("Estado mudou durante a contagem inicial; confira e inicie novamente.");
+            Native.ValidateWindow(window);
+            State s=snapshot();if(!s.SameKey(initial))throw new InvalidOperationException("Estado mudou durante a contagem inicial; confira e inicie novamente.");
             clock.Restart();planner=new(catalog,s,target,new RunPolicy(),clock.Elapsed.TotalSeconds);
             while(true)
             {
                 token.ThrowIfCancellationRequested();
-                if(!Native.Foreground(initial.Pid))throw new InvalidOperationException("Jogo perdeu o foco; execução interrompida.");
-                s=reader.Snapshot();observed(s);var before=planner.Pending;
+                Native.ValidateWindow(window);
+                s=snapshot();observed(s);var before=planner.Pending;
                 var action=planner.Evaluate(s,clock.Elapsed.TotalSeconds);
                 progress?.Invoke(new(planner.Attempts,planner.Advances,planner.Resets,planner.Outcome,planner.Reason));
                 if(before!=null&&planner.Pending==null)log.Write("state_confirmed",new{action=before.Action.ToString().ToLowerInvariant(),after=s});
@@ -45,15 +45,15 @@ internal sealed class Runner(Reader reader,Catalog catalog,Action<State> observe
                 }
                 status($"Tentativa {planner.Attempts} · nó {s.Current} · alvo {target} · avanços {planner.Advances} · resets {planner.Resets} · Panaceias {s.Advances} · Elixires {s.Resets}");
                 if(action==ActionKind.Wait){await Task.Delay(200,token);continue;}
-                State latest=reader.Snapshot();if(!latest.SameKey(s))throw new InvalidOperationException("Estado mudou antes da ação; execução interrompida.");
+                State latest=snapshot();if(!latest.SameKey(s))throw new InvalidOperationException("Estado mudou antes da ação; execução interrompida.");
                 planner.Sent(action,s,clock.Elapsed.TotalSeconds);log.Write("send",new{action=action.ToString().ToLowerInvariant(),before=s});
-                Native.Click(initial.Pid,calibration[action],token);
+                Native.Click(window,calibration[action],token,e=>log.Write("window_message",new{action=action.ToString().ToLowerInvariant(),message=e}));
                 if(action==ActionKind.Reset)
                 {
                     await Task.Delay(800,token);
-                    latest=reader.Snapshot();
+                    latest=snapshot();
                     if(!latest.SameKey(s))throw new InvalidOperationException("Estado mudou antes do Y; confirmação interrompida.");
-                    Native.PressY(initial.Pid,token);log.Write("confirmation_key_sent",new{key="Y",popup_recognized=false});
+                    Native.PressY(window,token,e=>log.Write("window_message",new{action="confirmation_y",message=e}));log.Write("confirmation_key_sent",new{key="Y",input_mode="window_messages",popup_recognized=false});
                 }
                 await Task.Delay(200,token);
             }

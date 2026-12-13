@@ -11,6 +11,7 @@ internal static class Program
         try
         {
             if(args.Contains("--self-test"))return SelfTests.Run();
+            if(args.Length==2&&args[0]=="--input-test")return BackgroundInputTests.Run(args[1]);
             if(args.Contains("--diagnose"))
             {
                 var catalog=new Catalog();

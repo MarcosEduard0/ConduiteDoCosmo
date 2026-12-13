@@ -1,0 +1,26 @@
+{
+  "outcome": "passed",
+  "result": {
+    "down_ok": true,
+    "down_result": 0,
+    "up_ok": true,
+    "up_result": 0,
+    "timeout_detected": true
+  },
+  "received": [
+    {
+      "message": 513,
+      "wp": 1,
+      "x": 123,
+      "y": 45
+    },
+    {
+      "message": 514,
+      "wp": 0,
+      "x": 123,
+      "y": 45
+    }
+  ],
+  "foreground_unchanged": true,
+  "game_commands": 0
+}

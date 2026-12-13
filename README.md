@@ -12,9 +12,9 @@ Workspace da aplicação Windows e da investigação do cliente Perfect World. A
 
 Execute [dotnet/iniciar.bat](dotnet/iniciar.bat). Código-fonte: [ConduiteDoCosmo.sln](dotnet/src/ConduiteDoCosmo.sln). Leia [as instruções da aplicação](dotnet/README.md) para conectar, calibrar e iniciar.
 
-A versão C#/.NET 0.5.0 lê o estado pela memória e usa os controles normais do jogo. Ctrl+A calibra Exploração e Separar Almas; F9 interrompe. Depois de INICIAR, tenta até ativar o alvo ou esgotar Panaceia/Elixir, sem teto total de tempo ou tentativas. Conversão de Alma permanece manual quando há substituição de atributo. Abrir o programa não inicia tentativas.
+A versão C#/.NET 0.5.2 lê o estado pela memória e envia cliques/teclas à janela do jogo, permitindo usar outro aplicativo em primeiro plano. Mantenha o jogo aberto, sem minimizar. Ctrl+A calibra Exploração e Separar Almas; F9 interrompe. Depois de INICIAR, tenta até ativar o alvo ou esgotar Panaceia/Elixir, sem teto total de tempo ou tentativas. Conversão de Alma permanece manual quando há substituição de atributo. Abrir o programa não inicia tentativas.
 
-Build, simulações, leitura real e registro/liberação do hotkey foram validados na entrega. A captura física e os comandos C# precisam de evidência operacional própria; testes Python anteriores não comprovam esses comandos da nova implementação.
+O clique de avanço em segundo plano foi confirmado no jogo com outra janela cobrindo-o. A versão 0.5.2 integra esse transporte e o envio direcionado de Y; o fluxo de reset foi testado numa janela de ensaio, e sua confirmação operacional em segundo plano no jogo permanece pendente. Veja o [teste real](docs/TESTE_SEGUNDO_PLANO.md) e a [entrega 0.5.2](docs/ATUALIZACAO_SEGUNDO_PLANO_052.md).
 
 ## Investigação com Ghidra
 
