@@ -24,7 +24,7 @@ internal sealed class Runner(Func<State> snapshot,Catalog catalog,Action<State> 
         Planner? planner=null;var clock=Stopwatch.StartNew();
         try
         {
-            log.Write("start",new{initial,target,mode="until_target_or_resources",input_mode="window_messages",window,policy=new RunPolicy(),calibrations=calibration.ToDictionary(x=>x.Key.ToString(),x=>x.Value),version=typeof(Runner).Assembly.GetName().Version?.ToString()});
+            log.Write("start",new{initial,target,mode="until_target_or_resources",input_mode="window_messages",keyboard_mode="posted_messages",window,policy=new RunPolicy(),calibrations=calibration.ToDictionary(x=>x.Key.ToString(),x=>x.Value),version=typeof(Runner).Assembly.GetName().Version?.ToString()});
             status("Início em 3 segundos. Pode usar outra janela; mantenha o jogo aberto. F9 interrompe.");
             await Task.Delay(3000,token);
             Native.ValidateWindow(window);
@@ -53,7 +53,7 @@ internal sealed class Runner(Func<State> snapshot,Catalog catalog,Action<State> 
                     await Task.Delay(800,token);
                     latest=snapshot();
                     if(!latest.SameKey(s))throw new InvalidOperationException("Estado mudou antes do Y; confirmação interrompida.");
-                    Native.PressY(window,token,e=>log.Write("window_message",new{action="confirmation_y",message=e}));log.Write("confirmation_key_sent",new{key="Y",input_mode="window_messages",popup_recognized=false});
+                    Native.PressY(window,token,e=>log.Write("window_message",new{action="confirmation_y",message=e}));log.Write("confirmation_key_sent",new{key="Y",input_mode="posted_messages",delivery="queued_not_confirmed",popup_recognized=false});
                 }
                 await Task.Delay(200,token);
             }

@@ -1,5 +1,7 @@
 # Conduíte .NET 0.5.2 — entrada em segundo plano
 
+Esta entrega foi substituída pela [0.5.3, com correção do Y](CORRECAO_Y_053.md). As validações e pendências abaixo descrevem a etapa 0.5.2.
+
 Entregue em 13/12/2026, horário de Brasília. Executável atualizado em `dotnet/aplicativo/ConduiteDoCosmo.exe`; builds Release e Debug atualizados.
 
 ## Problema corrigido

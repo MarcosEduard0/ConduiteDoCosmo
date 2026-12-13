@@ -1,4 +1,4 @@
-# Conduíte do Cosmo — C# / .NET 0.5.2
+# Conduíte do Cosmo — C# / .NET 0.5.3
 
 Interface 0.5: tema azul-marinho, imagem fundo.png embutida no grafo, painéis de conexão/controles/execução/dicas, legenda e log com horários. Ao abrir ou mudar de nível, a folha de maior valor é pré-selecionada; escolhas manuais são mantidas enquanto o nível não muda. A linha dourada mostra o caminho até o nó atual. Não foram acrescentados pausa nem reset manual.
 
@@ -26,13 +26,13 @@ Também interrompe por parada manual, janela indisponível/oculta/minimizada, mu
 
 O nó atual e os recursos são lidos por memória; o grafo vem das configurações extraídas. A base do módulo é descoberta dinamicamente e o perfil valida as seções PE e trechos de código. O handle solicita somente `PROCESS_QUERY_INFORMATION | PROCESS_VM_READ` e usa SafeProcessHandle.
 
-As ações são mensagens normais de mouse/teclado dirigidas ao HWND do jogo por SendMessageTimeoutW. Não tomam foco nem movem o cursor. Conferem PID, thread, janela e tamanho; cada mensagem tem prazo de um segundo e uma falha encerra sem reenvio. Não há escrita de memória, injeção, chamada remota ou envio de pacotes.
+As ações são mensagens normais dirigidas ao HWND do jogo: cliques por SendMessageTimeoutW e Y pela fila de teclado via PostMessageW. Não tomam foco nem movem o cursor. Conferem PID, thread, janela e tamanho; cada mensagem de clique tem prazo de um segundo. Aceitação do Y na fila não comprova execução: o efeito é confirmado por estado e recursos. Falha encerra sem reenvio. Não há escrita de memória, injeção, chamada remota ou envio de pacotes.
 
-Reset: clique direcionado em Separar Almas → aguarda 0,8 segundo → confere janela/estado → envia Y pressionado e solto uma vez à mesma janela → exige leitura da raiz, débito de um Elixir e atributo ativado preservado. Sem OCR; o texto/presença da pergunta não são reconhecidos. O clique de avanço foi confirmado no jogo em segundo plano; o Y e o reset completos foram validados na janela de ensaio e ainda precisam de teste operacional em segundo plano no jogo.
+Reset: clique direcionado em Separar Almas → aguarda 0,8 segundo → confere janela/estado → coloca Y pressionado e solto uma vez na fila da mesma janela → exige leitura da raiz, débito de um Elixir e atributo ativado preservado. Sem OCR; o texto/presença da pergunta não são reconhecidos. O avanço e a confirmação por Y foram confirmados no jogo em segundo plano. No teste do Y, a pergunta já estava aberta: nó 10 → 1, um Elixir debitado e nenhuma Panaceia gasta. O fluxo integrado foi validado também no ensaio.
 
 O timeout de **15 segundos por ação** permanece para detectar resultado incerto, sem reenvio. Não é um tempo máximo de execução. Mantém espera de estabilidade/animação, contagem e reconciliação do consumo. Itens especiais e árvores com alertas continuam bloqueados. Calibrações são refeitas ao reabrir ou mudar item/nível/posição/tamanho da janela.
 
-Logs ficam em `aplicativo/logs/`; o evento inicial informa `mode=until_target_or_resources`, `input_mode=window_messages`, versão e janela destinatária. Eventos `window_message` registram retorno de cada mensagem separadamente da confirmação por estado. `outcome=resources` indica encerramento por falta de recurso. Tentativas, avanços e resets continuam sendo contados para exibição e auditoria.
+Logs ficam em `aplicativo/logs/`; o evento inicial informa `mode=until_target_or_resources`, `input_mode=window_messages`, `keyboard_mode=posted_messages`, versão e janela destinatária. Eventos `window_message` distinguem o transporte: no Y, `post_message`, aceitação na fila e resultado de processamento nulo. A confirmação por estado é registrada separadamente. `outcome=resources` indica encerramento por falta de recurso. Tentativas, avanços e resets continuam sendo contados para exibição e auditoria.
 
 ## Código-fonte
 

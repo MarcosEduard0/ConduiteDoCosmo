@@ -35,7 +35,7 @@ internal sealed class MainForm : Form
     public bool Running => worker is { IsCompleted: false };
     public MainForm()
     {
-        Text = "Conduíte do Cosmo — .NET 0.5.2"; ClientSize = new(1440, 950); MinimumSize = new(1180, 850);
+        Text = "Conduíte do Cosmo — .NET 0.5.3"; ClientSize = new(1440, 950); MinimumSize = new(1180, 850);
         AutoScaleMode = AutoScaleMode.Dpi; Font = new("Segoe UI", 10); StartPosition = FormStartPosition.CenterScreen;
         BackColor = VisualTheme.Background; ForeColor = VisualTheme.Text;
         graph = new(catalog) { Dock = DockStyle.Fill }; graph.Picked += PickTarget;
@@ -43,7 +43,7 @@ internal sealed class MainForm : Form
         shell.RowStyles.Add(new(SizeType.Absolute, 54)); shell.RowStyles.Add(new(SizeType.Percent, 100)); shell.RowStyles.Add(new(SizeType.Absolute, 34)); Controls.Add(shell);
         var heading = new Label() { Text = "◈  Conduíte do Cosmo", Font = new("Segoe UI", 21, FontStyle.Bold), AutoSize = true, ForeColor = VisualTheme.Text };
         var header = new FlowLayoutPanel() { Dock = DockStyle.Fill, WrapContents = false }; header.Controls.Add(heading);
-        header.Controls.Add(new Label() { Text = ".NET 0.5.2", AutoSize = true, ForeColor = VisualTheme.Muted, Margin = new(14, 15, 0, 0) }); shell.Controls.Add(header, 0, 0);
+        header.Controls.Add(new Label() { Text = ".NET 0.5.3", AutoSize = true, ForeColor = VisualTheme.Muted, Margin = new(14, 15, 0, 0) }); shell.Controls.Add(header, 0, 0);
         var columns = new TableLayoutPanel() { Dock = DockStyle.Fill, ColumnCount = 2, RowCount = 1, Margin = new(0) }; columns.ColumnStyles.Add(new(SizeType.Percent, 63)); columns.ColumnStyles.Add(new(SizeType.Percent, 37)); shell.Controls.Add(columns, 0, 1);
         var left = new TableLayoutPanel() { Dock = DockStyle.Fill, ColumnCount = 1, RowCount = 2, Margin = new(0, 0, 14, 0) }; left.RowStyles.Add(new(SizeType.Percent, 100)); left.RowStyles.Add(new(SizeType.Absolute, 178)); columns.Controls.Add(left, 0, 0);
         var graphCard = new Card("◈  Árvore do Conduíte") { Dock = DockStyle.Fill }; left.Controls.Add(graphCard, 0, 0);

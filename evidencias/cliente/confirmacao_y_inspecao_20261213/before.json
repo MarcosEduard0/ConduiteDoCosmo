@@ -1,0 +1,51 @@
+{
+  "window": {
+    "handle": 18091948,
+    "pid": 49428,
+    "x": 0,
+    "y": 0,
+    "width": 0,
+    "height": 0,
+    "visible": true,
+    "minimized": false
+  },
+  "state": {
+    "pid": 49428,
+    "item_address": 5178856160,
+    "item_id": 64111,
+    "slot": 49,
+    "level": 73,
+    "tree_id": 6411,
+    "current": 10,
+    "active": 0,
+    "counts": {
+      "62848": 1869,
+      "62851": 539,
+      "65701": 0,
+      "65703": 0,
+      "73460": 0,
+      "73461": 0,
+      "79071": 0,
+      "79072": 0
+    },
+    "candidate": 0,
+    "animating": false,
+    "special": false,
+    "position": [
+      321,
+      43,
+      1129,
+      900
+    ],
+    "advances": 1869,
+    "resets": 539,
+    "anchor": "64111:73:321,43,1129,900"
+  },
+  "foreground": 4463378,
+  "foreground_pid": 1096,
+  "cursor": {
+    "x": -318,
+    "y": 25
+  },
+  "assembly_sha256": "57cb91258d0c5629ed96407878ee978ee7f4211fe1e2e6a2086dbe0358896394"
+}

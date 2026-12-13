@@ -1,0 +1,15 @@
+﻿{
+    "outcome":  "confirmed_background_y_reset",
+    "posted_messages":  2,
+    "only_keyboard":  true,
+    "queue_transport":  true,
+    "from_node":  10,
+    "to_node":  1,
+    "panaceias_spent":  0,
+    "elixires_spent":  1,
+    "attribute_preserved":  true,
+    "foreground_preserved":  true,
+    "cursor_endpoints_equal":  true,
+    "reset_click_sent":  false,
+    "user_confirmed_dialog_closed":  true
+}

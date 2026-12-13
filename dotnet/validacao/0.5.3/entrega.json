@@ -1,0 +1,34 @@
+﻿{
+    "version":  "0.5.3",
+    "recorded_at":  "2026-12-13T12:17:22.4893229-03:00",
+    "build_release":  "passed_zero_errors_zero_warnings",
+    "build_debug":  "passed_zero_errors_zero_warnings",
+    "domain_reader_calibration_checks":  1560,
+    "input_checks":  35,
+    "input_outcome":  "passed",
+    "real_y_test":  {
+                        "outcome":  "confirmed_background_y_reset",
+                        "posted_messages":  2,
+                        "only_keyboard":  true,
+                        "queue_transport":  true,
+                        "from_node":  10,
+                        "to_node":  1,
+                        "panaceias_spent":  0,
+                        "elixires_spent":  1,
+                        "attribute_preserved":  true,
+                        "foreground_preserved":  true,
+                        "cursor_endpoints_equal":  true,
+                        "reset_click_sent":  false,
+                        "user_confirmed_dialog_closed":  true
+                    },
+    "real_y_dll_sha256":  "57cb91258d0c5629ed96407878ee978ee7f4211fe1e2e6a2086dbe0358896394",
+    "published_dll_sha256":  "57cb91258d0c5629ed96407878ee978ee7f4211fe1e2e6a2086dbe0358896394",
+    "published_exe_sha256":  "0967a91fff23f9032544c2851edcdc5161de23ba19e2a6daf0a6dd1aeda5e150",
+    "preserved_sources":  {
+                              "Reader.cs":  "e52d36a7e4bfd39a67cf7e35000d7eba49f07f56394e883ccf7f671ac242a359",
+                              "Domain.cs":  "edc865c8ddd5c7cc4791cb214fb1bb96557ef441863958a77b1af94e57b1095f",
+                              "GraphPanel.cs":  "72eca382410a5c6177002ffd9e015fe5d2e9f432bde25506a0786cc0c8976dcf",
+                              "VisualTheme.cs":  "c13c2ac9fc2aee1cad630f1c98609e482abb6e8e586ba3501264c83b7d438bde",
+                              "CalibrationSession.cs":  "a34e9dba435c68ae235b7afe3f1bad6b3cb93b29ef6e0fb55fd48faf26a43c0e"
+                          }
+}

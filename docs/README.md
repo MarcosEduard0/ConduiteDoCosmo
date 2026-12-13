@@ -7,6 +7,7 @@
 - [Ghidra no workspace](USAR_GHIDRA.md): caminhos, banco e exportação.
 - [Aplicação .NET](../dotnet/README.md): calibração, execução e parada.
 - [Atualização .NET 0.5.2](ATUALIZACAO_SEGUNDO_PLANO_052.md): entrada em segundo plano integrada e limites da validação.
+- [Correção .NET 0.5.3](CORRECAO_Y_053.md): Y pela fila de teclado, confirmado no jogo com um Elixir debitado.
 - [Organização do workspace](ORGANIZACAO.md): limpeza e preservação dos arquivos.
 
 ## Evidências e investigação

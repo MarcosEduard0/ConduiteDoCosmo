@@ -1,0 +1,6 @@
+# Other RegisterClassExW caller found by import discovery.
+0x140f135d0
+# Function used by message-loop preprocessing.
+0x140f0e7d0
+# Registered procedure candidate; do not create a function if unresolved.
+0x140daaa40

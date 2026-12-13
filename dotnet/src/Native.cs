@@ -26,6 +26,8 @@ internal static class Native
     internal static extern bool UnregisterHotKey(nint hwnd,int id);
     [DllImport("user32.dll",EntryPoint="SendMessageTimeoutW",SetLastError=true)]
     static extern nint SendMessageTimeout(nint hwnd,uint message,nuint wParam,nint lParam,uint flags,uint timeout,out nuint result);
+    [DllImport("user32.dll",EntryPoint="PostMessageW",SetLastError=true)] [return:MarshalAs(UnmanagedType.Bool)]
+    static extern bool PostMessage(nint hwnd,uint message,nuint wParam,nint lParam);
     [DllImport("user32.dll")] static extern nint GetKeyboardLayout(uint threadId);
     [DllImport("user32.dll",EntryPoint="MapVirtualKeyExW")] static extern uint MapVirtualKeyEx(uint code,uint mapType,nint layout);
     [StructLayout(LayoutKind.Sequential)] internal struct Pt {public int X,Y;public Pt(int x,int y){X=x;Y=y;}}
@@ -77,9 +79,16 @@ internal static class Native
         if(c.X<0||c.Y<0||c.X>=target.Width||c.Y>=target.Height||c.X>short.MaxValue||c.Y>short.MaxValue)
             throw new InvalidOperationException("Calibração inválida.");
     }
-    static WindowInputEvent Send(WindowTarget target,uint message,uint wParam,uint lParam)
+    static WindowInputEvent Send(WindowTarget target,uint message,uint wParam,uint lParam,bool queued)
     {
         Marshal.SetLastPInvokeError(0);long start=Environment.TickCount64;
+        if(queued)
+        {
+            bool posted=PostMessage((nint)target.Handle,message,wParam,(nint)(long)lParam);
+            int postError=Marshal.GetLastPInvokeError();
+            // Enqueued is not processed: there is no window-procedure LRESULT for PostMessage.
+            return new(target.Handle,$"0x{message:X}",wParam,lParam,posted,null,postError,Environment.TickCount64-start,"post_message");
+        }
         nint accepted=SendMessageTimeout((nint)target.Handle,message,wParam,(nint)(long)lParam,0x23,1000,out nuint result);
         int error=Marshal.GetLastPInvokeError();
         return new(target.Handle,$"0x{message:X}",wParam,lParam,accepted!=0,(ulong)result,error,Environment.TickCount64-start);
@@ -88,10 +97,10 @@ internal static class Native
     {
         if(!result.Accepted)throw new InvalidOperationException($"Mensagem {result.Message} recusada ou sem resposta (Windows {result.Error}); efeito incerto, nenhum reenvio.");
     }
-    static void SendPair(WindowTarget target,uint downMessage,uint upMessage,uint downParam,uint upParam,uint downFlags,uint upFlags,CancellationToken token,Action<WindowInputEvent>? observed)
+    static void SendPair(WindowTarget target,uint downMessage,uint upMessage,uint downParam,uint upParam,uint downFlags,uint upFlags,CancellationToken token,Action<WindowInputEvent>? observed,bool queued=false)
     {
         token.ThrowIfCancellationRequested();ValidateWindow(target);token.ThrowIfCancellationRequested();
-        var down=Send(target,downMessage,downParam,downFlags);
+        var down=Send(target,downMessage,downParam,downFlags,queued);
         try
         {
             observed?.Invoke(down);RequireAccepted(down);Thread.Sleep(5);
@@ -103,7 +112,7 @@ internal static class Native
             if(down.Accepted)
             {
                 if(!SameOwner(target))throw new InvalidOperationException("Janela mudou durante a entrada; liberação não enviada a outro destinatário.");
-                var up=Send(target,upMessage,upParam,upFlags);observed?.Invoke(up);RequireAccepted(up);
+                var up=Send(target,upMessage,upParam,upFlags,queued);observed?.Invoke(up);RequireAccepted(up);
             }
         }
         token.ThrowIfCancellationRequested();
@@ -119,11 +128,13 @@ internal static class Native
         uint scan=MapVirtualKeyEx(0x59,0,GetKeyboardLayout(target.ThreadId));
         if(scan==0||scan>0xff)throw new InvalidOperationException("Scan code de Y indisponível; nenhuma confirmação enviada.");
         uint flags=1|(scan<<16);
-        SendPair(target,0x100,0x101,0x59,0x59,flags,flags|0xc0000000,token,observed);
+        // Keyboard must traverse the recipient's message pump/TranslateMessage.
+        // Never add a second WM_CHAR or fall back to another confirmation transport.
+        SendPair(target,0x100,0x101,0x59,0x59,flags,flags|0xc0000000,token,observed,queued:true);
     }
 }
 internal sealed record WindowTarget(int Pid,long Handle,uint ThreadId,int Width,int Height);
-internal sealed record WindowInputEvent(long Window,string Message,uint WParam,uint LParam,bool Accepted,ulong Result,int Error,long ElapsedMs);
+internal sealed record WindowInputEvent(long Window,string Message,uint WParam,uint LParam,bool Accepted,ulong? Result,int Error,long ElapsedMs,string Transport="send_message_timeout");
 internal sealed record Calibration(int X,int Y,int Width,int Height,string Anchor,long WindowHandle=0);
 
 internal interface IRemoteMemory:IDisposable

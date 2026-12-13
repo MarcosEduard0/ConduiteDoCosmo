@@ -12,9 +12,9 @@ Workspace da aplicação Windows e da investigação do cliente Perfect World. A
 
 Execute [dotnet/iniciar.bat](dotnet/iniciar.bat). Código-fonte: [ConduiteDoCosmo.sln](dotnet/src/ConduiteDoCosmo.sln). Leia [as instruções da aplicação](dotnet/README.md) para conectar, calibrar e iniciar.
 
-A versão C#/.NET 0.5.2 lê o estado pela memória e envia cliques/teclas à janela do jogo, permitindo usar outro aplicativo em primeiro plano. Mantenha o jogo aberto, sem minimizar. Ctrl+A calibra Exploração e Separar Almas; F9 interrompe. Depois de INICIAR, tenta até ativar o alvo ou esgotar Panaceia/Elixir, sem teto total de tempo ou tentativas. Conversão de Alma permanece manual quando há substituição de atributo. Abrir o programa não inicia tentativas.
+A versão C#/.NET 0.5.3 lê o estado pela memória e envia cliques/teclas à janela do jogo, permitindo usar outro aplicativo em primeiro plano. Mantenha o jogo aberto, sem minimizar. Ctrl+A calibra Exploração e Separar Almas; F9 interrompe. Depois de INICIAR, tenta até ativar o alvo ou esgotar Panaceia/Elixir, sem teto total de tempo ou tentativas. Conversão de Alma permanece manual quando há substituição de atributo. Abrir o programa não inicia tentativas.
 
-O clique de avanço em segundo plano foi confirmado no jogo com outra janela cobrindo-o. A versão 0.5.2 integra esse transporte e o envio direcionado de Y; o fluxo de reset foi testado numa janela de ensaio, e sua confirmação operacional em segundo plano no jogo permanece pendente. Veja o [teste real](docs/TESTE_SEGUNDO_PLANO.md) e a [entrega 0.5.2](docs/ATUALIZACAO_SEGUNDO_PLANO_052.md).
+O clique de avanço e a confirmação por Y em segundo plano foram confirmados no jogo com o editor em primeiro plano. A versão 0.5.3 envia o Y pela fila de teclado; seu teste real retornou à raiz com um Elixir debitado. Veja o [teste do clique](docs/TESTE_SEGUNDO_PLANO.md) e a [correção e teste do Y](docs/CORRECAO_Y_053.md).
 
 ## Investigação com Ghidra
 

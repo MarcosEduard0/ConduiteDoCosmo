@@ -26,6 +26,7 @@ internal static class Program
     static long Count(object state, string key) => (long)state.GetType().GetProperty(key)!.GetValue(state)!;
     static bool Flag(object state, string key) => (bool)state.GetType().GetProperty(key)!.GetValue(state)!;
     static bool Same(object a, object b) => (bool)a.GetType().GetMethod("SameKey")!.Invoke(a, [b])!;
+    static Action<T> InputObserver<T>(Action<object> observer)=>value=>observer(value!);
     static WindowInfo Window(int pid)
     {
         using var p=Process.GetProcessById(pid); p.Refresh(); nint w=p.MainWindowHandle;
@@ -99,7 +100,7 @@ internal static class Program
         if(args.Length==2 && args[0]=="--self-test") return SelfTest(args[1]);
         if(args.Length<4) { Console.Error.WriteLine("inspect|click <application.dll> <pid> <new-output-dir> [x y baseline.json]"); return 2; }
         string mode=args[0], folder=Path.GetFullPath(args[3]);
-        if(mode!="inspect" && mode!="click") return 2;
+        if(mode!="inspect" && mode!="click" && mode!="confirm") return 2;
         if(Directory.Exists(folder)) throw new Exception("Saída já existe.");
         Directory.CreateDirectory(folder);
         using var events=new StreamWriter(Path.Combine(folder,"eventos.jsonl")){AutoFlush=true};
@@ -120,6 +121,41 @@ internal static class Program
             Save(Path.Combine(folder,"before.json"),baseline); Log("before",baseline);
             Screenshot(window,Path.Combine(folder,"before.png"));
             if(mode=="inspect") { Console.WriteLine(JsonSerializer.Serialize(baseline,Json)); return 0; }
+            if(mode=="confirm")
+            {
+                if(args.Length!=5)throw new Exception("Confirmação exige baseline da inspeção e autorização de até um Elixir.");
+                using var previous=JsonDocument.Parse(File.ReadAllText(args[4]));
+                if(!JsonElement.DeepEquals(previous.RootElement.GetProperty("state"),JsonSerializer.SerializeToElement(before,Json)))throw new Exception("Estado mudou desde a inspeção; nenhuma confirmação.");
+                var expectedConfirmationWindow=JsonSerializer.Deserialize<WindowInfo>(previous.RootElement.GetProperty("window").GetRawText(),Json)!;
+                if(window!=expectedConfirmationWindow || window.Minimized || !window.Visible || Pid(foreground)==pid)throw new Exception("Janela mudou ou jogo está em foreground; nenhuma confirmação.");
+                if(Flag(before,"Animating")||Flag(before,"Special")||Value(before,"Candidate")!=0||Count(before,"Resets")<1||Value(before,"Current")==1)throw new Exception("Estado não apto à confirmação isolada.");
+                StopCheck();
+                if(!Same(before,Snapshot())||Window(pid)!=window||GetForegroundWindow()!=foreground)throw new Exception("Condições mudaram antes do Y.");
+                var native=assembly.GetType("Conduite.Native")!;
+                object target=native.GetMethod("BindWindow",BindingFlags.Public|BindingFlags.Static)!.Invoke(null,[pid])!;
+                var eventType=assembly.GetType("Conduite.WindowInputEvent")!;
+                var listener=typeof(Program).GetMethod("InputObserver",BindingFlags.NonPublic|BindingFlags.Static)!.MakeGenericMethod(eventType).Invoke(null,[new Action<object>(e=>Log("window_message",e))]);
+                Log("single_confirmation_requested",new {max_elixirs=1,max_advances=0,reset_click_sent=false,foreground=(long)foreground});
+                var watch=Stopwatch.StartNew();
+                native.GetMethod("PressY",BindingFlags.Public|BindingFlags.Static)!.Invoke(null,[target,CancellationToken.None,listener]);
+                object lastConfirmation=before;long confirmationChanged=watch.ElapsedMilliseconds;string confirmationOutcome="timeout_no_retry";
+                while(watch.ElapsedMilliseconds<15000)
+                {
+                    StopCheck();
+                    if(Window(pid)!=window||GetForegroundWindow()!=foreground)throw new Exception("Janela ou foreground mudou após Y.");
+                    object state=Snapshot();
+                    if(!Same(lastConfirmation,state)){lastConfirmation=state;confirmationChanged=watch.ElapsedMilliseconds;Log("state",state);}
+                    if(!(bool)state.GetType().GetMethod("SameIdentity")!.Invoke(state,[before])!)throw new Exception("Identidade mudou após Y.");
+                    long spent=Count(before,"Resets")-Count(state,"Resets");
+                    if(spent<0||spent>1||Count(state,"Advances")!=Count(before,"Advances")||Value(state,"Active")!=Value(before,"Active"))throw new Exception("Consumo/atributo divergente após Y; nenhum reenvio.");
+                    if(Value(state,"Current")==1&&spent==1&&!Flag(state,"Animating")&&watch.ElapsedMilliseconds-confirmationChanged>=2500){confirmationOutcome="confirmed_background_y_reset";break;}
+                    Thread.Sleep(100);
+                }
+                GetCursorPos(out var endCursor);
+                var result=new {outcome=confirmationOutcome,state=lastConfirmation,window=Window(pid),foreground=(long)GetForegroundWindow(),foreground_pid=Pid(GetForegroundWindow()),cursor=new {endCursor.X,endCursor.Y},elapsed_ms=watch.ElapsedMilliseconds};
+                Save(Path.Combine(folder,"after.json"),result);Screenshot(window,Path.Combine(folder,"after.png"));Log("finished",result);
+                Console.WriteLine(JsonSerializer.Serialize(result,Json));return confirmationOutcome=="confirmed_background_y_reset"?0:3;
+            }
             if(args.Length!=7) throw new Exception("Clique exige X, Y e baseline da inspeção.");
             int x=int.Parse(args[4]),y=int.Parse(args[5]);
             using var original=JsonDocument.Parse(File.ReadAllText(args[6]));

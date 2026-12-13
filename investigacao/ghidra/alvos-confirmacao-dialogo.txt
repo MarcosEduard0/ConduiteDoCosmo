@@ -1,0 +1,9 @@
+# CDlgMessageBox candidate virtual table located through PE RTTI:
+# TypeDescriptor 141b6bc80 -> COL 1416caa60 -> vtable 141498fd8.
+0x141498fd8
+0x1403a29a0
+0x1403a31b0
+0x1403a3620
+0x1403a36a0
+0x1403a3730
+0x141159da0

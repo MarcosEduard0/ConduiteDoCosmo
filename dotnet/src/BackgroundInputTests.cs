@@ -1,4 +1,5 @@
 using System.Diagnostics;
+using System.Runtime.InteropServices;
 using System.Text.Json;
 
 namespace Conduite;
@@ -7,15 +8,24 @@ namespace Conduite;
 internal static class BackgroundInputTests
 {
     sealed record Received(int Message,uint WParam,uint LParam);
-    sealed class InputWindow:Form
+    [DllImport("user32.dll",EntryPoint="SendMessageTimeoutW",SetLastError=true)]
+    static extern nint SendDirect(nint hwnd,uint message,nuint wParam,nint lParam,uint flags,uint timeout,out nuint result);
+    sealed class InputWindow:Form,IMessageFilter
     {
         public List<Received> Messages {get;}=[];
+        public List<Received> QueuedKeys {get;}=[];
         public Action<Received>? Receive;
         public bool DelayNextDown;
         protected override bool ShowWithoutActivation=>true;
+        public bool PreFilterMessage(ref Message m)
+        {
+            if(m.HWnd==Handle && m.Msg is 0x100 or 0x101)
+                QueuedKeys.Add(new(m.Msg,unchecked((uint)(long)m.WParam),unchecked((uint)(long)m.LParam)));
+            return false;
+        }
         protected override void WndProc(ref Message m)
         {
-            if(m.Msg is 0x201 or 0x202 or 0x100 or 0x101)
+            if(m.Msg is 0x201 or 0x202 or 0x100 or 0x101 or 0x102)
             {
                 var received=new Received(m.Msg,unchecked((uint)(long)m.WParam),unchecked((uint)(long)m.LParam));
                 Messages.Add(received);Receive?.Invoke(received);
@@ -40,6 +50,7 @@ internal static class BackgroundInputTests
         }
         window.Shown+=async (_,_)=>
         {
+            Application.AddMessageFilter(window);
             try
             {
                 int pid=Environment.ProcessId;var target=Native.BindWindow(pid);nint foreground=Native.GetForegroundWindow();
@@ -52,11 +63,26 @@ internal static class BackgroundInputTests
                 Check(window.Messages[0].WParam==1&&window.Messages[1].WParam==0,"button states delivered");
                 Check(inputLog.Count==2&&inputLog.All(e=>e.Accepted&&e.Result==0),"zero LRESULT is accepted transport");
                 window.Messages.Clear();inputLog.Clear();
+                // Reproduce 0.5.2's blind spot: sent key messages bypass queue filtering/translation.
+                await Task.Run(()=>
+                {
+                    if(SendDirect((nint)target.Handle,0x100,0x59,0x150001,0x23,1000,out _)==0 ||
+                       SendDirect((nint)target.Handle,0x101,0x59,unchecked((nint)0xc0150001L),0x23,1000,out _)==0)
+                        throw new InvalidOperationException("Negative-control input failed.");
+                });
+                Check(window.Messages.Count==2&&window.QueuedKeys.Count==0&&window.Messages.All(m=>m.Message!=0x102),"old direct transport produces no queued key/character");
+                window.Messages.Clear();
                 await Task.Run(()=>Native.PressY(target,CancellationToken.None,inputLog.Add));
-                Check(window.Messages.Select(m=>m.Message).SequenceEqual(new[]{0x100,0x101}),"one Y pair");
-                Check(window.Messages.All(m=>m.WParam==0x59&&(m.LParam&0xffff)==1),"Y and repeat one delivered");
-                Check((window.Messages[0].LParam&0xc0000000)==0&&(window.Messages[1].LParam&0xc0000000)==0xc0000000,"Y transition bits delivered");
-                Check((window.Messages[0].LParam&0xff0000)!=0&&(window.Messages[0].LParam&0xff0000)==(window.Messages[1].LParam&0xff0000),"target layout scan code delivered");
+                var wait=Stopwatch.StartNew();
+                while(wait.ElapsedMilliseconds<2000 && (window.QueuedKeys.Count<2||!window.Messages.Any(m=>m.Message==0x102)))await Task.Delay(10);
+                var keys=window.Messages.Where(m=>m.Message is 0x100 or 0x101).ToArray();
+                Check(keys.Select(m=>m.Message).SequenceEqual(new[]{0x100,0x101}),"one Y pair");
+                Check(keys.All(m=>m.WParam==0x59&&(m.LParam&0xffff)==1),"Y and repeat one delivered");
+                Check((keys[0].LParam&0xc0000000)==0&&(keys[1].LParam&0xc0000000)==0xc0000000,"Y transition bits delivered");
+                Check((keys[0].LParam&0xff0000)!=0&&(keys[0].LParam&0xff0000)==(keys[1].LParam&0xff0000),"target layout scan code delivered");
+                Check(window.QueuedKeys.Select(m=>m.Message).SequenceEqual(new[]{0x100,0x101}),"Y traverses target queue");
+                Check(window.Messages.Count(m=>m.Message==0x102&&char.ToUpperInvariant((char)m.WParam)=='Y')==1,"TranslateMessage produces a single Y character");
+                Check(inputLog.Count==2&&inputLog.All(e=>e.Accepted&&e.Result==null&&e.Transport=="post_message"),"queue acceptance is not logged as processed result");
                 Check(Native.GetForegroundWindow()==foreground,"click and Y preserve foreground");
                 Native.GetCursorPos(out var afterCursor);Check(cursor.X==afterCursor.X&&cursor.Y==afterCursor.Y,"click and Y do not move cursor");
                 window.Messages.Clear();
@@ -97,14 +123,15 @@ internal static class BackgroundInputTests
                 window.Receive=m=>
                 {
                     if(m.Message==0x202)question=true;
-                    if(m.Message==0x100&&m.WParam==0x59&&question)
+                    if(m.Message==0x102&&char.ToUpperInvariant((char)m.WParam)=='Y'&&question)
                         Volatile.Write(ref simulated,simulated with{Current=1,Counts=new(){[62848]=10,[62851]=0}});
                 };
                 var statuses=new List<string>();RunProgress? progress=null;
                 var runner=new Runner(()=>Volatile.Read(ref simulated),new Catalog(),_=>{},statuses.Add,p=>progress=p);
                 var points=new Dictionary<ActionKind,Calibration>{{ActionKind.Advance,calibration},{ActionKind.Reset,calibration}};
                 runnerFolder=await Task.Run(()=>runner.Run(simulated,30,points,target,CancellationToken.None));
-                Check(window.Messages.Select(m=>m.Message).SequenceEqual(new[]{0x201,0x202,0x100,0x101}),"runner sends reset click and Y exactly once");
+                Check(window.Messages.Where(m=>m.Message!=0x102).Select(m=>m.Message).SequenceEqual(new[]{0x201,0x202,0x100,0x101}),"runner sends reset click and Y exactly once");
+                Check(window.Messages.Count(m=>m.Message==0x102)==1,"runner confirmation requires one translated character");
                 Check(simulated.Current==1&&simulated.Resets==0&&simulated.Advances==10&&simulated.Active==31,"simulated reset reconciles cost and attribute");
                 Check(progress?.Outcome=="resources"&&progress.Resets==1&&progress.Advances==0,"runner stops on exhausted Elixir");
                 var events=File.ReadAllLines(Path.Combine(runnerFolder,"eventos.jsonl")).Select(line=>JsonDocument.Parse(line)).ToArray();
@@ -120,7 +147,7 @@ internal static class BackgroundInputTests
                 File.WriteAllText(Path.Combine(output,"resultado.json"),JsonSerializer.Serialize(new{outcome="passed",checks,no_game_input=true,own_window=true,foreground_preserved=true,inputLog,statuses,runnerFolder,version=typeof(Runner).Assembly.GetName().Version?.ToString()},new JsonSerializerOptions(EventLog.Json){WriteIndented=true}));
             }
             catch(Exception e){failure=e;File.WriteAllText(Path.Combine(output,"error.txt"),e.ToString());}
-            finally{window.Close();}
+            finally{Application.RemoveMessageFilter(window);window.Close();}
         };
         Application.Run(window);
         if(failure!=null)throw new InvalidOperationException("Falha no ensaio de entrada; veja "+output,failure);

@@ -1,0 +1,7 @@
+# RegisterClassExW xref found by background input discovery.
+0x140daa950
+# Message pump and filter, for queued versus synchronous input comparison.
+0x14095a630
+0x14095ef90
+# Previously exported box builder, query for context.
+0x141169810

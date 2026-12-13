@@ -2,6 +2,12 @@
 
 Ferramenta de investigação; não altera nem publica o Conduíte. Carrega o catálogo e o leitor já existentes na DLL informada, validando o perfil do cliente antes de obter o estado. O acesso ao processo continua restrito a consulta/leitura.
 
+O modo `confirm`, acrescentado no diagnóstico da 0.5.3, chama o `Native.PressY` da DLL informada para confirmar somente uma pergunta já aberta. Exige autorização específica de até um Elixir, baseline idêntico, jogo sem foco e janela estável. Não abre reset nem envia clique. Aguarda raiz, débito de um Elixir, Panaceias e atributo preservados, sem repetir o Y.
+
+```powershell
+dotnet investigacao/testes/EntradaSegundoPlano/bin/Release/net10.0-windows/EntradaSegundoPlano.dll confirm dotnet/aplicativo/ConduiteDoCosmo.dll PID evidencias/cliente/nome_novo_confirmacao evidencias/cliente/nome_novo_inspecao/before.json
+```
+
 O modo `click` envia **um único par** `WM_LBUTTONDOWN`/`WM_LBUTTONUP` ao HWND do jogo com `SendMessageTimeoutW`, com 5 ms entre as mensagens. O alvo é o botão Exploração do Nódulo, em coordenadas cliente previamente conferidas. Não há Y, reset, repetição de operação ou fallback de entrada. Requer autorização de teste com consumo: até uma Panaceia nesta operação.
 
 O orçamento de uma ação é exclusivo deste teste. Não altera a escolha de execução sem teto total da aplicação.
