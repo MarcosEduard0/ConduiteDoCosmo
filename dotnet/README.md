@@ -1,5 +1,7 @@
 # Conduíte do Cosmo — C# / .NET 0.5.3
 
+O arquivo `conduite.ico`, na raiz do projeto, é incorporado como ícone do executável e da janela durante a compilação.
+
 Interface 0.5: tema azul-marinho, imagem fundo.png embutida no grafo, painéis de conexão/controles/execução/dicas, legenda e log com horários. Ao abrir ou mudar de nível, a folha de maior valor é pré-selecionada; escolhas manuais são mantidas enquanto o nível não muda. A linha dourada mostra o caminho até o nó atual. Não foram acrescentados pausa nem reset manual.
 
 

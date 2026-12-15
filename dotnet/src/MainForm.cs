@@ -35,6 +35,11 @@ internal sealed class MainForm : Form
     public bool Running => worker is { IsCompleted: false };
     public MainForm()
     {
+        using (var iconStream = typeof(MainForm).Assembly.GetManifestResourceStream("ConduiteDoCosmo.ApplicationIcon.ico")
+            ?? throw new InvalidOperationException("Ícone da aplicação não encontrado."))
+        {
+            Icon = new Icon(iconStream);
+        }
         Text = "Conduíte do Cosmo — .NET 0.5.3"; ClientSize = new(1440, 950); MinimumSize = new(1180, 850);
         AutoScaleMode = AutoScaleMode.Dpi; Font = new("Segoe UI", 10); StartPosition = FormStartPosition.CenterScreen;
         BackColor = VisualTheme.Background; ForeColor = VisualTheme.Text;

@@ -9,9 +9,11 @@
     <AssemblyName>ConduiteDoCosmo</AssemblyName>
     <Version>0.5.3</Version>
     <ApplicationHighDpiMode>PerMonitorV2</ApplicationHighDpiMode>
+    <ApplicationIcon>../../conduite.ico</ApplicationIcon>
   </PropertyGroup>
   <ItemGroup>
     <EmbeddedResource Include="assets\*.json" />
     <EmbeddedResource Include="assets\fundo.png" />
+    <EmbeddedResource Include="../../conduite.ico" LogicalName="ConduiteDoCosmo.ApplicationIcon.ico" />
   </ItemGroup>
 </Project>
