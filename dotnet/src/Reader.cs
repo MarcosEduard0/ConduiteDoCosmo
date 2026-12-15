@@ -48,6 +48,35 @@ internal sealed class Reader:IDisposable
     internal Reader(int pid,ulong imageBase,Catalog catalog,IRemoteMemory memory){Pid=pid;Base=imageBase;this.catalog=catalog;this.memory=memory;}
     public void Dispose(){lock(sync)memory.Dispose();}
     public State Snapshot(){lock(sync)return ReadState();}
+    // Mesmo host/RVAs do perfil beta validado no RemontarPT; nome e opcional.
+    // Nao depende de abrir a janela do Conduite nem de existir uma PT.
+    public string? TryReadCharacterName()
+    {
+        lock(sync)
+        {
+            try
+            {
+                ulong Host() => memory.U64(memory.U64(memory.U64(Base+0x1becd78)+0x38)+0x78);
+                ulong host=Host();
+                if(memory.U64(host)!=Base+0x156e440)return null;
+                uint id=memory.U32(host+0x948);
+                if(id==0)return null;
+                ulong pointer=memory.U64(host+0xd48);
+                var bytes=new List<byte>(128);
+                for(int i=0;i<64;i++)
+                {
+                    byte[] unit=memory.Read(pointer+(ulong)i*2,2);
+                    if(unit.Length!=2)return null;
+                    bytes.AddRange(unit);
+                    if(unit[0]==0&&unit[1]==0)break;
+                }
+                if(Host()!=host||memory.U32(host+0x948)!=id||memory.U64(host+0xd48)!=pointer)return null;
+                return CharacterNames.Decode(bytes.ToArray());
+            }
+            catch(Exception ex) when(ex is InvalidOperationException or System.ComponentModel.Win32Exception)
+            { return null; }
+        }
+    }
     State ReadState()
     {
         var r=memory;ulong b=Base,manager=b+0x1c18300;

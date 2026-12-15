@@ -90,7 +90,7 @@ internal sealed class MainForm : Form
         stateLabel.Dock = DockStyle.Fill; stateLabel.AutoSize = false; stateLabel.Font = new("Segoe UI", 9); stateLabel.ForeColor = VisualTheme.Muted; executionGrid.Controls.Add(stateLabel, 0, 0);
         counters.Dock = DockStyle.Fill; counters.Font = new("Segoe UI", 9); counters.Text = "Avanços: 0   ·   Resets: 0"; executionGrid.Controls.Add(counters, 0, 1); executionGrid.Controls.Add(activity, 0, 2);
         status.Dock = DockStyle.Fill; status.AutoSize = false; status.Font = new("Segoe UI", 9); status.ForeColor = VisualTheme.Text; executionGrid.Controls.Add(status, 0, 3);
-        var tips = AddCard("ⓘ  Dicas", 184); tips.Margin = new(0); var instructions = new Label() { Dock = DockStyle.Fill, Font = new("Segoe UI", 9), ForeColor = VisualTheme.Muted, Text = "• Clique no botão da ação e pressione Ctrl+A sobre o botão no jogo.\n• Cada botão grava somente sua própria coordenada.\n• Clique em uma folha ou use a lista para escolher.\n• Iniciar consome itens; F9 interrompe.\n• Conversão de Alma permanece manual." }; tips.Controls.Add(instructions);
+        var tips = AddCard("ⓘ  Dicas", 184); tips.Margin = new(0); var instructions = new Label() { Dock = DockStyle.Fill, Font = new("Segoe UI", 9), ForeColor = VisualTheme.Muted, Text = "• Clique no botão da ação e pressione Ctrl+A sobre o botão no jogo.\n• Cada botão grava somente sua própria coordenada.\n• Grafo: escolha o nó onde deseja parar.\n• Lista: escolha o atributo desejado.\n• Iniciar consome itens; F9 interrompe.\n• Conversão de Alma permanece manual." }; tips.Controls.Add(instructions);
         var footer = new Panel() { Dock = DockStyle.Fill, BackColor = VisualTheme.Background }; footerState.Text = "● Desconectado"; footerState.ForeColor = VisualTheme.Red; footerState.Location = new(0, 9); footer.Controls.Add(footerState); shell.Controls.Add(footer, 0, 2);
         Shown += (_, _) => { ResizeCards(); VisualTheme.DarkTitle(Handle); };
         needsTree.AddRange([targets, start]); ShowUnavailable("Conecte ao jogo e abra o Conduíte para visualizar uma árvore.");
@@ -144,18 +144,42 @@ internal sealed class MainForm : Form
         if (IsDisposed) return; if (InvokeRequired) { BeginInvoke(() => UpdateProgress(progress)); return; }
         counters.Text = $"Avanços: {progress.Advances}  ·  Resets: {progress.Resets}  ·  Tentativa: {progress.Attempts}";
         if (progress.Outcome == null) { VisualState("Executando", VisualTheme.Cyan, true); return; }
-        var color = progress.Outcome == "success" ? VisualTheme.Green : progress.Outcome == "error" ? VisualTheme.Red : VisualTheme.Yellow;
-        VisualState(progress.Outcome == "success" ? "Alvo atingido" : progress.Outcome == "manual_conversion" ? "Folha atingida · conversão manual" : progress.Outcome == "error" ? "Erro" : "Interrompido", color);
+        var color = progress.Outcome is "success" or "branch_reached" ? VisualTheme.Green : progress.Outcome == "error" ? VisualTheme.Red : VisualTheme.Yellow;
+        VisualState(progress.Outcome == "success" ? "Alvo atingido" : progress.Outcome == "branch_reached" ? "Ramificação atingida" : progress.Outcome == "manual_conversion" ? "Folha atingida · conversão manual" : progress.Outcome == "error" ? "Erro" : "Interrompido", color);
         Log(progress.Message, color);
     }
     public void RefreshProcesses()
     {
-        processes.Items.Clear();
+        if(Running||Calibrating)return;
+        var selected=processes.SelectedItem as ProcessItem;
+        var clients=new List<ProcessItem>();
         foreach (var p in Process.GetProcesses())
         {
-            using (p) try { if (p.ProcessName.Contains("elementclient", StringComparison.OrdinalIgnoreCase)) processes.Items.Add(new ProcessItem(p.Id, p.ProcessName)); } catch (InvalidOperationException) { }
+            using(p) try
+            {
+                if(!p.ProcessName.Contains("elementclient",StringComparison.OrdinalIgnoreCase))continue;
+                long? created=null;string? name=null;
+                try
+                {
+                    created=p.StartTime.ToUniversalTime().Ticks;
+                    using var client=new Reader(p.Id,catalog);
+                    name=client.TryReadCharacterName();
+                    if(p.HasExited||p.StartTime.ToUniversalTime().Ticks!=created)continue;
+                }
+                catch(Exception ex) when(ex is InvalidOperationException or System.ComponentModel.Win32Exception or IOException or UnauthorizedAccessException)
+                { /* Nick indisponivel: manter o processo na lista com PID. */ }
+                clients.Add(new(p.Id,created,name));
+            }
+            catch(Exception ex) when(ex is InvalidOperationException or System.ComponentModel.Win32Exception) { }
         }
-        if (processes.Items.Count > 0) processes.SelectedIndex = 0;
+        processes.BeginUpdate();
+        try
+        {
+            processes.Items.Clear();processes.Items.AddRange(clients.Cast<object>().ToArray());
+            int index=selected==null?-1:clients.FindIndex(p=>p.Pid==selected.Pid&&p.CreationTime==selected.CreationTime);
+            if(clients.Count>0)processes.SelectedIndex=index>=0?index:0;
+        }
+        finally{processes.EndUpdate();}
     }
     public void Connect()
     {
@@ -163,6 +187,9 @@ internal sealed class MainForm : Form
         try
         {
             if (processes.SelectedItem is not ProcessItem p) throw new InvalidOperationException("Processo do jogo não localizado.");
+            using(var current=Process.GetProcessById(p.Pid))
+                if(p.CreationTime.HasValue&&current.StartTime.ToUniversalTime().Ticks!=p.CreationTime.Value)
+                    throw new InvalidOperationException("O processo selecionado mudou. Atualize a lista e selecione novamente.");
             reader?.Dispose(); reader = null; ShowUnavailable("Conectando ao jogo..."); calibration.Clear(); foreach (var l in calibrationLabels.Values) l.Text = "Não calibrado";
             connectionBadge.Text = "● Conectando..."; connectionBadge.ForeColor = VisualTheme.Yellow; reader = new(p.Pid, catalog); UpdateState(reader.Snapshot()); Status($"Conectado por leitura. Base real: 0x{reader.Base:X}.");
         }
@@ -188,13 +215,26 @@ internal sealed class MainForm : Form
     void SelectTarget()
     {
         if (state == null) return;
-        graph.Target = targets.SelectedItem is TargetItem t ? t.Id : 0; selectedTarget.Text = graph.Target == 0 ? "Nó alvo" : "Nó alvo · " + graph.Target;
-        pathLabel.Text = graph.Target == 0 ? "Escolha uma folha alvo." : "Caminho necessário: " + string.Join(" → ", catalog.PathTo(state.TreeId, graph.Target)); graph.Invalidate();
+        SetGraphTarget(targets.SelectedItem is TargetItem t ? t.Id : 0);
+    }
+    void SetGraphTarget(int id)
+    {
+        if(state==null)return;
+        int[] path=id==0?[]:catalog.PathTo(state.TreeId,id);
+        bool branch=id!=0&&!catalog.Trees[state.TreeId].Leaves.Contains(id);
+        graph.Target=id;
+        selectedTarget.Text=id==0?"Nó alvo":branch?$"Parar na ramificação · nó {id}":$"Nó alvo · {id}";
+        pathLabel.Text=id==0?"Escolha um atributo na lista ou um nó no grafo.":"Caminho necessário: "+string.Join(" → ",path);
+        graph.Invalidate();
     }
     public void PickTarget(int id)
     {
-        if (Running || Calibrating) return;
-        for (int i = 0; i < targets.Items.Count; i++) if (((TargetItem)targets.Items[i]!).Id == id) { targets.SelectedIndex = i; break; }
+        if (Running || Calibrating || state==null) return;
+        catalog.PathTo(state.TreeId,id);
+        int index=-1;
+        for (int i = 0; i < targets.Items.Count; i++) if (((TargetItem)targets.Items[i]!).Id == id) { index=i; break; }
+        targets.SelectedIndex=index;
+        SetGraphTarget(id);
     }
     void BeginCalibration(ActionKind action)
     {
@@ -245,19 +285,21 @@ internal sealed class MainForm : Form
         if (reader == null || Running || Calibrating) return;
         try
         {
-            if (targets.SelectedItem is not TargetItem target) throw new InvalidOperationException("Escolha uma folha alvo.");
+            int target=graph.Target;
+            if(target==0)throw new InvalidOperationException("Escolha um atributo na lista ou um nó no grafo.");
             State initial = reader.Snapshot();
+            if(state==null||!initial.SameIdentity(state))throw new InvalidOperationException("Item ou árvore mudou. Confira o alvo antes de iniciar.");
             if (initial.Special || initial.Candidate != 0) throw new InvalidOperationException("Remova o item especial.");
-            catalog.PathTo(initial.TreeId, target.Id);
+            catalog.PathTo(initial.TreeId, target);
             var gameWindow = Native.BindWindow(initial.Pid);
             ActionKind[] required = [ActionKind.Advance, ActionKind.Reset];
             foreach (var key in required)
             {
                 if (!calibration.TryGetValue(key, out var point)) throw new InvalidOperationException("Calibre os botões necessários ou solicite uma nova calibração."); Native.ValidateCalibration(gameWindow, point);
             }
-            cancellation?.Dispose(); cancellation = new(); SetLocked(true); VisualState("Executando", VisualTheme.Cyan, true); Log("Execução iniciada. Alvo: " + target.Id);
+            cancellation?.Dispose(); cancellation = new(); SetLocked(true); VisualState("Executando", VisualTheme.Cyan, true); Log("Execução iniciada. Alvo: " + target);
             var runner = new Runner(reader.Snapshot, catalog, UpdateState, Status, UpdateProgress); var points = new Dictionary<ActionKind, Calibration>(calibration);
-            worker = Task.Run(() => runner.Run(initial, target.Id, points, gameWindow, cancellation.Token)); SetLocked(true);
+            worker = Task.Run(() => runner.Run(initial, target, points, gameWindow, cancellation.Token)); SetLocked(true);
             string folder = await (Task<string>)worker; Log("Execução encerrada. Log: " + folder);
         }
         catch (Exception e) { Status(e.Message); VisualState("Erro", VisualTheme.Red); Log(e.Message, VisualTheme.Red); }
@@ -298,6 +340,17 @@ internal sealed class MainForm : Form
     public void UnavailableStateTest(string output)
     {
         timer.Stop(); Directory.CreateDirectory(output);
+        bool processSelectionPreserved=true;
+        if(processes.Items.Count>0)
+        {
+            processes.SelectedIndex=processes.Items.Count-1;
+            var before=(ProcessItem)processes.SelectedItem!;
+            RefreshProcesses();
+            processSelectionPreserved=processes.SelectedItem is ProcessItem after&&after.Pid==before.Pid&&after.CreationTime==before.CreationTime;
+            if(!processSelectionPreserved)throw new InvalidOperationException("Process selection was lost on refresh.");
+        }
+        var processLabels=processes.Items.Cast<ProcessItem>().Select(p=>new{p.Pid,p.CharacterName,label=p.ToString()}).ToArray();
+        File.WriteAllText(Path.Combine(output,"processos.json"),JsonSerializer.Serialize(new{processSelectionPreserved,processLabels,no_game_input=true},EventLog.Json));
         var sample = new State(10, 0x123000, 64111, 41, 91, 6387, 7, 31, new() { [62848] = 10, [62851] = 5 }, 0, false, false, [10, 20, 1129, 900]);
         RefreshState(() => sample);
         if (targets.Items.Count != 16 || graph.Target != 30) throw new InvalidOperationException("Maximum level91 target was not selected automatically.");
@@ -327,9 +380,27 @@ internal sealed class MainForm : Form
         using (var image = new Bitmap(Width, Height)) { DrawToBitmap(image, new Rectangle(0, 0, Width, Height)); image.Save(Path.Combine(output, "arvore_fechada.png")); }
         RefreshState(() => sample);
         if (graph.Current != sample || targets.Items.Count != 16 || graph.Target != 30) throw new InvalidOperationException("Tree/default did not recover after reopening.");
+        var level40=sample with{Level=40,TreeId=6471,Current=1,Active=0};RefreshState(()=>level40);
+        if(targets.Items.Count!=20||targets.Items.Cast<TargetItem>().Any(t=>!catalog.Trees[6471].Leaves.Contains(t.Id)))
+            throw new InvalidOperationException("Dropdown must contain only attribute leaves.");
+        PickTarget(4);
+        if(graph.Target!=4||targets.SelectedIndex!=-1||!selectedTarget.Text.Contains("ramificação")||!pathLabel.Text.EndsWith("1 → 2 → 4"))
+            throw new InvalidOperationException("Internal graph target was not selected independently of dropdown.");
+        RefreshState(()=>level40);
+        if(graph.Target!=4)throw new InvalidOperationException("Internal target was lost during observation.");
+        using(var branchImage=new Bitmap(graph.Width,graph.Height))graph.DrawToBitmap(branchImage,graph.ClientRectangle);
+        var branchPoint=graph.FitPositions()[2];
+        typeof(GraphPanel).GetMethod("OnMouseClick",System.Reflection.BindingFlags.Instance|System.Reflection.BindingFlags.NonPublic)!
+            .Invoke(graph,[new MouseEventArgs(MouseButtons.Left,1,(int)branchPoint.X,(int)branchPoint.Y,0)]);
+        if(graph.Target!=2||targets.SelectedIndex!=-1)throw new InvalidOperationException("Clicking internal graph node failed.");
+        PickTarget(40);
+        if(graph.Target!=40||targets.SelectedItem is not TargetItem{Id:40})throw new InvalidOperationException("Leaf click must synchronize dropdown.");
+        PickTarget(4);targets.SelectedIndex=0;
+        if(graph.Target!=3)throw new InvalidOperationException("Dropdown selection must replace internal graph target.");
+        PickTarget(4);RefreshState(()=>sample);
+        if(graph.Target!=30)throw new InvalidOperationException("Tree change must clear internal target.");
         Log("Teste de registro com texto longo: " + new string('x', 300), VisualTheme.Cyan);
         File.WriteAllText(Path.Combine(output, "resultado.json"), JsonSerializer.Serialize(new { passed = true, default_maximum_level91 = 30, default_maximum_level92 = 21, manual_selection_preserved = true, tree_cleared = true, message_in_map = true, actions_disabled_without_tree = true, reopening_restores_tree = true, window_sizes = new[] { "1180x850", "1440x950", "1600x1000" }, nodes_not_clipped = true, background = "fundo.png", no_game_input = true }, EventLog.Json));
     }
-    sealed record ProcessItem(int Pid, string Name) { public override string ToString() => $"{Pid} — {Name}"; }
     sealed record TargetItem(int Id, string Label) { public override string ToString() => Label; }
 }

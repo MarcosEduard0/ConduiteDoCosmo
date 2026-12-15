@@ -8,14 +8,16 @@ Este workspace contém a aplicação e as evidências de investigação do clien
 
 Em `dotnet/src/`, `Domain.cs` contém catálogo/estado/planejador; `Reader.cs` valida/lê o cliente; `Native.cs` encapsula APIs Windows; `CalibrationSession.cs` controla Ctrl+A; `MainForm.cs` implementa a UI; `Runner.cs` controla execução/log/cancelamento. Preserve essa divisão e as convenções C# existentes.
 
+Na lista de Processo e conexão, mostrar somente o nick quando disponível, senão `PID <número>`. `CharacterNames.cs` e `Reader.TryReadCharacterName` adaptam a leitura delimitada do RemontarPT ao perfil validado do Conduíte, sem depender da janela do item nem de uma PT. Preservar seleção por PID/horário de criação, nunca pelo nick. A leitura foi confirmada no cliente beta em 14/12/2026; nomes inválidos e leituras inconsistentes usam fallback. Detalhes e limites em `dotnet/README.md`.
+
 Na raiz, com SDK .NET 10:
 
 ```powershell
 dotnet build dotnet/src/ConduiteDoCosmo.sln -c Release
-dotnet dotnet/src/bin/Release/net10.0-windows/ConduiteDoCosmo.dll --self-test
+dotnet dotnet/src/bin/Release/net10.0-windows/win-x64/ConduiteDoCosmo.dll --self-test
 ```
 
-Distribuição requer .NET Desktop Runtime 10 x64. Publicação e validações operacionais estão em `dotnet/README.md`; preserve `dotnet/aplicativo/logs/` ao atualizar.
+Publicação Release gera executável único autocontido para Windows x64, com .NET incluído; Debug mantém o formato normal. Use `dotnet publish dotnet/src/ConduiteDoCosmo.csproj -c Release -o dotnet/aplicativo`; build comum não empacota o arquivo único. Publicação e validações operacionais estão em `dotnet/README.md`; preserve `dotnet/aplicativo/logs/` ao atualizar.
 
 ## Ghidra e caminhos
 
@@ -47,6 +49,7 @@ O segundo comando exige nome de saída ainda não utilizado. Os alvos de exemplo
 
 - Na aplicação Conduíte, o usuário escolheu execução até alvo ou esgotamento de Panaceia/Elixir, sem teto total; Ctrl+A calibra e F9 interrompe. Não reintroduza limites nem altere essas escolhas silenciosamente. Isso não define o fluxo de outras funcionalidades.
 - Uma ação pendente por vez; clique/tecla entregue não comprova resultado. Preserve confirmação por estado/recursos, timeout por ação e encerramento sem reenvio quando o resultado for incerto.
+- O dropdown oferece somente atributos/folhas; o clique no grafo também permite parar em nós intermediários. Preserve a escolha independente do dropdown e a parada `branch_reached` após confirmação do nó, sem conversão nem avanço extra. `Catalog.PathTo` aceita nós alcançáveis em árvores sem alertas; não relaxar validações de topologia. Mudança de árvore limpa a escolha intermediária.
 
 Consulte `docs/USAR_GHIDRA.md` para a configuração e `docs/`/`dotnet/README.md` para o estado atual da aplicação. Se faltar acesso ao Ghidra externo, informe a dependência e o bloqueio; não declare análise feita sem executá-lo.
 

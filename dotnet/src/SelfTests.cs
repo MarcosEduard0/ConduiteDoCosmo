@@ -14,7 +14,8 @@ internal static class SelfTests
         Check(c.PathTo(6387,30).SequenceEqual(new[]{1,3,7,15,30}),"known level91 path");
         Check(c.TreeFor(64111,91).Id==6387,"item/config/tree");
         Check(c.TreeFor(64111,92).Nodes.Length==36,"level92 topology");
-        Throws(()=>c.PathTo(6387,1),"reject internal target");
+        Check(c.PathTo(6387,1).SequenceEqual(new[]{1}),"root is valid graph target");
+        Throws(()=>c.PathTo(6387,999),"reject nonexistent graph target");
         Throws(()=>new RunPolicy(Settle:1).Validate(),"invalid confirmation policy");
         Throws(()=>c.TreeFor(64111,9),"flagged topology blocked");
         var p=new Planner(c,S(),30,policy,0);
@@ -54,7 +55,7 @@ internal static class SelfTests
             int id=TargetSelection.Maximum(tree);var leaf=tree.Nodes.Single(n=>n.Id==id);
             Check(tree.Leaves.Contains(id)&&tree.Nodes.Where(n=>tree.Leaves.Contains(n.Id)).All(n=>n.Value<=leaf.Value),"default is actual maximum leaf "+tree.Id);
         }
-        ReaderTests(c);CalibrationTests();LongRun(c,180,200);LongRun(c,1000,120);
+        BranchTests(c);ReaderTests(c);CharacterNameTests(c);CalibrationTests();LongRun(c,180,200);LongRun(c,1000,120);
         var cases=Assets.Load("planner_parity.json").EnumerateArray().ToArray();
         foreach(var row in cases)
         {
@@ -64,6 +65,32 @@ internal static class SelfTests
             Check(action==row.GetProperty("action").GetString()&&p.Outcome==row.GetProperty("outcome").GetString(),"Python path parity "+node+"/"+active);
         }
         Console.WriteLine($"PASS: {assertions} checks; includes {cases.Length} Python path parity cases and long runs past 100 attempts. No real process access or game input.");return 0;
+    }
+    static void BranchTests(Catalog c)
+    {
+        State L(int current,int pan=10)=>S(current,a:pan) with{Level=40,TreeId=6471};
+        Check(c.PathTo(6471,4).SequenceEqual(new[]{1,2,4}),"level40 branch path");
+        Check(!c.Trees[6471].Leaves.Contains(4)&&c.Trees[6471].Leaves.Contains(40),"internal and attribute targets remain distinct");
+        var p=new Planner(c,L(1),4,new(),0);
+        Check(p.Evaluate(L(1),3)==ActionKind.Advance,"advance toward branch");
+        p.Sent(ActionKind.Advance,L(1),3);
+        Check(p.Evaluate(L(2,9),4)==ActionKind.Wait,"branch intermediate transition settle");
+        Check(p.Evaluate(L(2,9),7)==ActionKind.Advance,"continue along branch path");
+        p.Sent(ActionKind.Advance,L(2,9),7);
+        Check(p.Evaluate(L(4,8),8)==ActionKind.Wait,"branch arrival requires settled confirmation");
+        Check(p.Evaluate(L(4,8),11)==ActionKind.Stop&&p.Outcome=="branch_reached","stop at internal node without conversion");
+        Check(p.Evaluate(L(4,8),20)==ActionKind.Stop&&p.Advances==2&&p.Resets==0,"no extra action after branch arrival");
+        p=new(c,L(3),4,new(),0);
+        Check(p.Evaluate(L(3),3)==ActionKind.Reset,"wrong branch requires reset");
+        p=new(c,L(4,0),4,new(),0);
+        Check(p.Evaluate(L(4,0),3)==ActionKind.Stop&&p.Outcome=="branch_reached","already at branch succeeds without resources");
+        foreach(var tree in c.Trees.Values.Where(t=>t.Errors.Length==0))
+            foreach(var node in tree.Nodes)
+            {
+                int[] path=c.PathTo(tree.Id,node.Id);
+                Check(path[0]==1&&path[^1]==node.Id&&path.Zip(path.Skip(1)).All(edge=>tree.Edges.Contains(edge)),"valid path for graph node "+tree.Id+"/"+node.Id);
+            }
+        Throws(()=>c.PathTo(6423,8),"branch targets do not bypass topology alerts");
     }
     static void LongRun(Catalog c,int pan,int elixir)
     {
@@ -100,12 +127,43 @@ internal static class SelfTests
     sealed class FakeMemory:IRemoteMemory
     {
         readonly Dictionary<ulong,byte> bytes=[];
+        public Func<ulong,int,byte[]?>? Intercept;
         public void Put(ulong a,byte[] value){for(int i=0;i<value.Length;i++)bytes[a+(ulong)i]=value[i];}
         public void U64(ulong a,ulong value)=>Put(a,BitConverter.GetBytes(value));
         public void U32(ulong a,uint value)=>Put(a,BitConverter.GetBytes(value));
         public void U8(ulong a,byte value)=>Put(a,[value]);
-        public byte[] Read(ulong a,int size)=>Enumerable.Range(0,size).Select(i=>bytes.GetValueOrDefault(a+(ulong)i)).ToArray();
+        public byte[] Read(ulong a,int size)=>Intercept?.Invoke(a,size)??Enumerable.Range(0,size).Select(i=>bytes.GetValueOrDefault(a+(ulong)i)).ToArray();
         public void Dispose(){}
+    }
+    static void CharacterNameTests(Catalog c)
+    {
+        byte[] Name(string text)=>System.Text.Encoding.Unicode.GetBytes(text+"\0");
+        Check(CharacterNames.Decode(Name("Ação猫"))=="Ação猫","nick Unicode");
+        foreach(byte[] invalid in new byte[][] { [], [0], [0,0], Name(" "), Name("A\nB"), [0,0xd8,0,0], new byte[130], Enumerable.Repeat((byte)65,128).ToArray() })
+            Check(CharacterNames.Decode(invalid)==null,"invalid optional nick");
+        Check(new ProcessItem(12,1,"Nome").ToString()=="Nome","display only nick");
+        Check(new ProcessItem(12,1,null).ToString()=="PID 12","missing nick fallback");
+        Check(new ProcessItem(12,1," ").ToString()=="PID 12","blank nick fallback");
+        Check(new ProcessItem(12,1,"Igual")!=new ProcessItem(13,1,"Igual"),"duplicate nicks keep process identity");
+        var m=new FakeMemory();ulong b=0x140000000,game=0x260000,run=0x270000,host=0x280000,name=0x290000;
+        m.U64(b+0x1becd78,game);m.U64(game+0x38,run);m.U64(run+0x78,host);
+        m.U64(host,b+0x156e440);m.U32(host+0x948,123);m.U64(host+0xd48,name);m.Put(name,Name("Ação猫"));
+        using var reader=new Reader(12,b,c,m);
+        Check(reader.TryReadCharacterName()=="Ação猫","nick read without conduit or party");
+        m.U64(host,0);Check(reader.TryReadCharacterName()==null,"wrong host type fallback");m.U64(host,b+0x156e440);
+        m.U32(host+0x948,0);Check(reader.TryReadCharacterName()==null,"missing character fallback");m.U32(host+0x948,123);
+        m.Intercept=(a,size)=>a==name?[1]:null;
+        Check(reader.TryReadCharacterName()==null,"partial nick read fallback");
+        m.Intercept=(a,size)=>a==name?throw new System.ComponentModel.Win32Exception(5):null;
+        Check(reader.TryReadCharacterName()==null,"inaccessible nick fallback");
+        m.Intercept=(a,size)=>{if(a==name)m.U32(host+0x948,456);return null;};
+        Check(reader.TryReadCharacterName()==null,"character changed during nick capture");m.U32(host+0x948,123);
+        m.Intercept=(a,size)=>{if(a==name)m.U64(run+0x78,host+0x100);return null;};
+        Check(reader.TryReadCharacterName()==null,"host changed during nick capture");m.U64(run+0x78,host);
+        m.Intercept=(a,size)=>{if(a==name)m.U64(host+0xd48,name+0x100);return null;};
+        Check(reader.TryReadCharacterName()==null,"name pointer changed during capture");m.U64(host+0xd48,name);m.Intercept=null;
+        m.Put(name,Enumerable.Repeat((byte)65,128).ToArray());
+        Check(reader.TryReadCharacterName()==null,"unterminated nick bounded to 128 bytes");
     }
     static void ReaderTests(Catalog c)
     {

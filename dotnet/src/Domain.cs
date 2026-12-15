@@ -64,7 +64,7 @@ internal sealed class Catalog
     }
     public int[] PathTo(int tree,int target)
     {
-        var t=Trees[tree];if(t.Errors.Length>0||!t.Leaves.Contains(target))throw new InvalidOperationException("Escolha uma folha válida de uma árvore sem alertas.");return t.Paths[target];
+        var t=Trees[tree];if(t.Errors.Length>0||!t.Nodes.Any(n=>n.Id==target)||!t.Paths.TryGetValue(target,out var path))throw new InvalidOperationException("Escolha um nó válido de uma árvore sem alertas.");return path;
     }
     public string Label(int tree,int id)
     {
@@ -145,7 +145,9 @@ internal sealed class Planner
         }
         if(s.Animating||time-changed<policy.Settle)return ActionKind.Wait;
         if(s.Active==target)return Stop("Objetivo atingido: atributo alvo ativado.","success");
-        if(s.Current==target)return Stop("Folha alvo atingida. Aplique Conversão de Alma manualmente.","manual_conversion");
+        if(s.Current==target)return catalog.Trees[s.TreeId].Leaves.Contains(target)
+            ?Stop("Folha alvo atingida. Aplique Conversão de Alma manualmente.","manual_conversion")
+            :Stop("Ramificação alvo atingida. Execução encerrada neste nó.","branch_reached");
         if(s.Advances<1)return Stop("Panaceias esgotadas.","resources");
         if(s.Resets<1)return Stop("Elixires de Separação de Almas esgotados.","resources");
         return path.Contains(s.Current)?ActionKind.Advance:ActionKind.Reset;

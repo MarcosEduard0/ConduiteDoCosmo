@@ -65,7 +65,7 @@ internal sealed class GraphPanel:Panel
     protected override void OnMouseClick(MouseEventArgs e)
     {
         base.OnMouseClick(e);if(!CanPick||Current==null)return;
-        foreach(var (id,p) in positions)if(Math.Pow(p.X-e.X,2)+Math.Pow(p.Y-e.Y,2)<256&&catalog.Trees[Current.TreeId].Leaves.Contains(id)){Picked?.Invoke(id);break;}
+        foreach(var (id,p) in positions)if(Math.Pow(p.X-e.X,2)+Math.Pow(p.Y-e.Y,2)<256){Picked?.Invoke(id);break;}
     }
     protected override void Dispose(bool disposing){if(disposing)backdrop.Dispose();base.Dispose(disposing);}
 }

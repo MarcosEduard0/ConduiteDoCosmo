@@ -15,4 +15,4 @@ __pycache__/
 /dotnet/src/**/bin/
 /dotnet/src/**/obj/
 /dotnet/src/.vs/
-/dotnet/aplicativo/logs/
+/dotnet/aplicativo/
