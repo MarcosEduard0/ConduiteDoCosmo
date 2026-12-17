@@ -10,9 +10,13 @@ Workspace da aplicação Windows e da investigação do cliente Perfect World. A
 
 ## Aplicação atual
 
+**Atualização 0.7.1:** corrigido o reconhecimento da pergunta de Separar Almas, com um Y validado no jogo. Iniciar solicita foco uma vez; o funcionamento em segundo plano permanece. [Detalhes e teste real](docs/CORRECAO_CONFIRMACAO_071.md).
+
+A versão **0.7.0** acrescenta **Busca automática entre níveis**: com o item nível 100, percorre da árvore aberta até a 100, seleciona o maior atributo não múltiplo exato de 10 e confirma a ativação antes de navegar. Não exige calibração no modo automático. Desmarcado, preserva o modo manual. Veja o [diagnóstico e a validação](docs/PROGRESSAO_AUTOMATICA.md); o novo fluxo completo foi testado em simulação e ainda precisa ser exercitado no jogo.
+
 Execute [dotnet/iniciar.bat](dotnet/iniciar.bat). Código-fonte: [ConduiteDoCosmo.sln](dotnet/src/ConduiteDoCosmo.sln). Leia [as instruções da aplicação](dotnet/README.md) para conectar, calibrar e iniciar.
 
-A versão C#/.NET 0.5.3 lê o estado pela memória e envia cliques/teclas à janela do jogo, permitindo usar outro aplicativo em primeiro plano. Mantenha o jogo aberto, sem minimizar. Ctrl+A calibra Exploração e Separar Almas; F9 interrompe. Depois de INICIAR, tenta até ativar o alvo ou esgotar Panaceia/Elixir, sem teto total de tempo ou tentativas. Conversão de Alma permanece manual quando há substituição de atributo. Abrir o programa não inicia tentativas.
+A aplicação lê o estado pela memória e envia cliques/teclas à janela do jogo, permitindo usar outro aplicativo em primeiro plano. Mantenha o jogo aberto, sem minimizar. Ctrl+A calibra Exploração e Separar Almas no modo manual; F9 interrompe os dois modos. Depois de INICIAR, tenta até ativar o alvo ou esgotar Panaceia/Elixir, sem teto total de tempo ou tentativas. No modo manual, Conversão de Alma permanece manual quando há substituição de atributo. Abrir o programa não inicia tentativas.
 
 O clique de avanço e a confirmação por Y em segundo plano foram confirmados no jogo com o editor em primeiro plano. A versão 0.5.3 envia o Y pela fila de teclado; seu teste real retornou à raiz com um Elixir debitado. Veja o [teste do clique](docs/TESTE_SEGUNDO_PLANO.md) e a [correção e teste do Y](docs/CORRECAO_Y_053.md).
 

@@ -1,0 +1,9 @@
+{
+  "same_tested_dll_in_published_bundle": true,
+  "bundle_offset": 10039296,
+  "dll_size": 8333312,
+  "dll_sha256": "57a46037d4948c0fffdecff3a338e0c2156d217a860c3a8bb46e617edf06ea72",
+  "exe_size": 124487858,
+  "exe_sha256": "6a2bcf941346b022396a2931097bf8065aad71b40072ecb457bbd381395eed86",
+  "administrator_manifest": true
+}

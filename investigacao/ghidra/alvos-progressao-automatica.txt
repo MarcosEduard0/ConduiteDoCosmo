@@ -1,0 +1,8 @@
+# Perfil preservado; somente leitura, sem criar funcoes
+0x140d67170
+0x1409880b0
+0x1403c1640
+0x1403c2680
+0x1403c17b0
+0x1403c2790
+0x1411601b0

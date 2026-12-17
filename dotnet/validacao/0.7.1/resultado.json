@@ -1,0 +1,29 @@
+{
+  "version": "0.7.1",
+  "release_debug_build": "passed, 0 warnings, 0 errors",
+  "simulated_checks": 12169,
+  "input_checks": 35,
+  "input_evidence": "entrada_repeticao/resultado.json",
+  "ui_passed": true,
+  "live_ui_read_only_passed": true,
+  "live_reset": {
+    "y_pairs_sent": 1,
+    "clicks_sent": 0,
+    "initial_node": 5,
+    "final_node": 1,
+    "elixir_before": 748,
+    "elixir_after": 747,
+    "panaceia_before": 9944,
+    "panaceia_after": 9944,
+    "active_preserved": 29,
+    "focus_requested": false,
+    "foreground_preserved": true,
+    "evidence": "evidencias\\cliente\\confirmacao_reset_071_20261217\\20261217_184111_024401\\eventos.jsonl"
+  },
+  "focus_requested_only_once_per_run": true,
+  "focus_required": false,
+  "published_bundle_contains_tested_dll": true,
+  "dll_sha256": "24c83e83649a1024dc284de0b81e333418da8186d04f3b138b31e510004a9c8e",
+  "exe_sha256": "408f48e21042034426dee687da9b905e2a14041f753790a2163a27956a34d6fb",
+  "bundle_offset": 10039296
+}

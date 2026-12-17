@@ -1,6 +1,16 @@
-# Conduíte do Cosmo — C# / .NET 0.5.3
+# Conduíte do Cosmo — C# / .NET 0.7.1
+
+**Correção 0.7.1:** a pergunta real de Separar Almas agora é reconhecida pelo template CDlgBase/MsgBox_ e seu callback. Um único Y autorizado confirmou nó 5→1 e um Elixir debitado, com Panaceias e atributo preservados. Ao clicar em Iniciar, o programa solicita foco para o jogo uma vez; você pode usar outra janela depois, pois o foco não é exigido durante a execução. [Diagnóstico e teste real](../docs/CORRECAO_CONFIRMACAO_071.md).
+
+**Busca automática entre níveis:** considerando o item no nível 100 e todas as árvores liberadas, abra a árvore em que deseja começar, conecte, marque o checkbox e clique em Iniciar. O programa escolhe o maior atributo cujo valor não seja múltiplo exato de 10, confirma a ativação (incluindo Conversão de Alma quando necessária) e segue em ordem até a árvore 100. Para percorrer desde o início, abra a árvore 1. Não precisa calibrar os botões nesse modo. F9/Parar interrompe em qualquer etapa. Abrir a aplicação ou marcar o checkbox apenas seleciona o alvo; não consome itens.
+
+Com o checkbox desmarcado, permanecem calibração, seleção manual pelo dropdown/grafo e Conversão de Alma manual. Ao desmarcar na mesma árvore, o alvo manual anterior é restaurado. O checkbox começa desmarcado a cada abertura.
+
+Continuam os bloqueios por recursos, item especial, desconexão, troca de item/personagem e resultado incerto. Conforme solicitado, pontos isolados são desenhados em cinza, sem conexões inventadas, e os caminhos válidos continuam utilizáveis. Eles não podem ser escolhidos como alvo. Os alertas dos níveis 9, 29 e 55 ficam registrados, mas não bloqueiam os demais pontos alcançáveis. Raiz inválida, ciclos/múltiplos caminhos e transição real fora do catálogo continuam interrompendo a execução. Veja o [diagnóstico, implementação e testes](../docs/PROGRESSAO_AUTOMATICA.md).
 
 O arquivo `conduite.ico`, na raiz do projeto, é incorporado como ícone do executável e da janela durante a compilação.
+
+Validação 0.7.0: build Release sem avisos/erros, 12.164 verificações simuladas, 35 verificações de entrada em janela própria e teste de interface aprovados. A leitura real confirmou item nível 100 e controles do mapa. O fluxo automático completo ainda precisa ser exercitado no jogo; nenhum item foi consumido nesta entrega. A DLL testada corresponde byte a byte ao conteúdo do executável publicado; sua abertura direta continua exigindo administrador.
 
 Interface 0.5: tema azul-marinho, imagem fundo.png embutida no grafo, painéis de conexão/controles/execução/dicas, legenda e log com horários. Ao abrir ou mudar de nível, a folha de maior valor é pré-selecionada; escolhas manuais são mantidas enquanto o nível não muda. A linha dourada mostra o caminho até o nó atual. Não foram acrescentados pausa nem reset manual.
 
@@ -20,6 +30,8 @@ Em **Processo e conexão**, a lista mostra somente o nick do personagem quando d
 
 O leitor adapta `CharacterNames.cs` e `NativeGameClient.TryReadCharacterName` do RemontarPT, sem criar dependência entre os projetos. Após validar as seções/código do perfil do cliente, resolve `B+0x1BECD78 → +0x38 → +0x78`, confere a vtable do host `B+0x156E440`, lê ID em `host+0x948` e ponteiro do nick em `host+0xD48`. A captura exige UTF-16LE válido e terminador em até 128 bytes e revalida host, ID e ponteiro. Falha de leitura ou perfil incompatível resulta em PID. A referência do perfil é o [handoff do RemontarPT](<../../Perfect World Remontar PT/docs/HANDOFF_MEMORIA.md>); o fonte de servidor fornecido não determina esse layout do cliente. Nenhuma permissão de escrita é solicitada.
 
+No modo manual:
+
 1. Clique em **Gravar Exploração — Ctrl+A**; posicione o cursor sobre **Exploração do Nódulo** no jogo e pressione **Ctrl+A**.
 2. Clique em **Gravar Separar — Ctrl+A**; posicione o cursor sobre **Separar Almas** e pressione **Ctrl+A**.
 3. Volte ao aplicativo, confira o alvo e clique em **INICIAR**. Após três segundos, executa com o jogo em segundo plano; você pode manter outra janela por cima.
@@ -32,7 +44,7 @@ O atalho só lê a posição do cursor; não clica e não abre perguntas. O bot�
 
 **Não existem limites de tempo total, tentativas ou consumo.** Depois de INICIAR, o programa tenta até ativar o alvo ou acabar **Panaceia ou Elixir**, o que ocorrer primeiro. O consumo pode incluir todos os recursos disponíveis. Quando qualquer um deles chega a zero, encerra sem enviar outro comando. O sucesso no alvo tem prioridade se coincidir com o gasto do último recurso.
 
-Também interrompe por parada manual, janela indisponível/oculta/minimizada, mudança de item/nível/janela ou erro. Trocar o foco para outro aplicativo não interrompe. Mantenha o jogo aberto, sem minimizar, e não execute outro automatizador sobre ele. Se chegar ao alvo mas precisar substituir um atributo anterior, pausa para **Conversão de Alma manual**.
+Também interrompe por parada manual, janela indisponível/oculta/minimizada, mudança inesperada de item/nível/janela ou erro. Trocar o foco para outro aplicativo não interrompe. Mantenha o jogo aberto, sem minimizar, e não execute outro automatizador sobre ele. No modo manual, se chegar ao alvo mas precisar substituir um atributo anterior, encerra para **Conversão de Alma manual**. No automático, confirma a conversão e seu efeito antes de navegar.
 
 ## Execução e memória
 
@@ -40,11 +52,13 @@ O nó atual e os recursos são lidos por memória; o grafo vem das configuraçõ
 
 As ações são mensagens normais dirigidas ao HWND do jogo: cliques por SendMessageTimeoutW e Y pela fila de teclado via PostMessageW. Não tomam foco nem movem o cursor. Conferem PID, thread, janela e tamanho; cada mensagem de clique tem prazo de um segundo. Aceitação do Y na fila não comprova execução: o efeito é confirmado por estado e recursos. Falha encerra sem reenvio. Não há escrita de memória, injeção, chamada remota ou envio de pacotes.
 
-Reset: clique direcionado em Separar Almas → aguarda 0,8 segundo → confere janela/estado → coloca Y pressionado e solto uma vez na fila da mesma janela → exige leitura da raiz, débito de um Elixir e atributo ativado preservado. Sem OCR; o texto/presença da pergunta não são reconhecidos. O avanço e a confirmação por Y foram confirmados no jogo em segundo plano. No teste do Y, a pergunta já estava aberta: nó 10 → 1, um Elixir debitado e nenhuma Panaceia gasta. O fluxo integrado foi validado também no ensaio.
+Reset manual: clique direcionado em Separar Almas → aguarda 0,8 segundo → confere janela/estado → coloca Y pressionado e solto uma vez na fila da mesma janela → exige leitura da raiz, débito de um Elixir e atributo ativado preservado. Nesse modo, o texto/presença da pergunta não são reconhecidos. O avanço e a confirmação por Y foram confirmados no jogo em segundo plano. No teste histórico do Y, a pergunta já estava aberta: nó 10 → 1, um Elixir debitado e nenhuma Panaceia gasta.
 
-O timeout de **15 segundos por ação** permanece para detectar resultado incerto, sem reenvio. Não é um tempo máximo de execução. Mantém espera de estabilidade/animação, contagem e reconciliação do consumo. Itens especiais e árvores com alertas continuam bloqueados. Calibrações são refeitas ao reabrir ou mudar item/nível/posição/tamanho da janela.
+No modo automático, o reset aguarda a pergunta reconhecida por callback, tipo, slot, nível e modo, em vez do intervalo de 0,8 segundo. A conversão também exige o nó correto no callback. Os cliques usam nomes e geometria lidos dos controles AUI; não usam coordenadas calibradas de outra árvore. A ativação persistida e cada transição de tela/página/nível exigem duas observações coerentes. A consulta é a cada 100 ms nessas transições; a busca mantém a espera de animação/estabilidade de 2,5 s, pois o cliente tem cooldown próprio. Esses mecanismos novos foram verificados estaticamente e em simulação; o fluxo novo ainda requer validação operacional no jogo.
 
-Logs ficam em `aplicativo/logs/`; o evento inicial informa `mode=until_target_or_resources`, `input_mode=window_messages`, `keyboard_mode=posted_messages`, versão e janela destinatária. Eventos `window_message` distinguem o transporte: no Y, `post_message`, aceitação na fila e resultado de processamento nulo. A confirmação por estado é registrada separadamente. `outcome=resources` indica encerramento por falta de recurso. Tentativas, avanços e resets continuam sendo contados para exibição e auditoria.
+O timeout de **15 segundos por ação** permanece para detectar resultado incerto, sem reenvio. Não é um tempo máximo de execução. Mantém espera de estabilidade/animação, contagem e reconciliação do consumo. Itens especiais e erros no trecho alcançável da topologia continuam bloqueados. Calibrações do modo manual são refeitas ao reabrir ou mudar item/nível/posição/tamanho da janela.
+
+Logs ficam em `aplicativo/logs/`; o evento inicial informa `mode=until_target_or_resources` ou `automatic_levels`, `input_mode=window_messages`, `keyboard_mode=posted_messages`, versão e janela destinatária. Eventos `window_message` distinguem o transporte: no Y, `post_message`, aceitação na fila e resultado de processamento nulo. A confirmação por estado é registrada separadamente. A progressão registra objetivo selecionado, nível concluído, transições e eventual etapa pendente. `outcome=resources` indica encerramento por falta de recurso. Tentativas, avanços e resets são acumulados entre níveis.
 
 ## Código-fonte
 
@@ -56,7 +70,7 @@ dotnet bin/Release/net10.0-windows/win-x64/ConduiteDoCosmo.dll --self-test
 dotnet publish ConduiteDoCosmo.csproj -c Release -o ../aplicativo
 ```
 
-Domain.cs contém catálogo/estado/planejador; Reader.cs valida e lê o cliente; Native.cs encapsula APIs; CalibrationSession.cs controla a sequência Ctrl+A; MainForm.cs implementa a tela; Runner.cs controla execução/log/cancelamento. Não usa pacotes NuGet externos.
+Domain.cs contém catálogo/estado/planejador; Reader.cs e NavigationReader.cs validam e leem o cliente/controles; TargetSelection.cs concentra as estratégias de objetivo; Progression.cs coordena conversão/navegação e adapta os controles; Native.cs encapsula APIs; RunIO.cs permite testar o executor sem Windows/jogo; CalibrationSession.cs controla Ctrl+A; MainForm.cs implementa a tela; Runner.cs compartilha a busca entre os modos. Não usa pacotes NuGet externos.
 
 ### Executável único em Release
 

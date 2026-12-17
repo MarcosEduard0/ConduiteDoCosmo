@@ -1,5 +1,7 @@
 # Investigação de navegação entre níveis
 
+Atualização de 17/12/2026: o relato abaixo descreve o estado histórico de 13/12. A progressão voltou como opção explícita na versão 0.7.0, conforme o [novo diagnóstico e implementação](PROGRESSAO_AUTOMATICA.md). As limitações dos testes históricos permanecem válidas; não comprovam a navegação real da implementação nova.
+
 ## Escopo corrigido
 
 O pedido era investigar a possibilidade, mantendo o aplicativo simples. A implementação 0.6 foi retirada do código e da distribuição em 13/12/2026. O aplicativo atual foi restaurado aos comportamentos anteriores desta manhã e opera somente a árvore aberta, com calibração individual. As evidências Ghidra e leituras reais foram preservadas. A escolha de percorrer todos os níveis desbloqueados é apenas uma preferência para uma eventual implementação futura.

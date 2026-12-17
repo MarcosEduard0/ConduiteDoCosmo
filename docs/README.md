@@ -2,6 +2,10 @@
 
 ## Uso atual
 
+- [Correção .NET 0.7.1](CORRECAO_CONFIRMACAO_071.md): reconhecimento da pergunta real de Separar Almas, um Y testado e foco solicitado só ao iniciar.
+
+- [Progressão automática .NET 0.7.0](PROGRESSAO_AUTOMATICA.md): diagnóstico prévio, estratégias, arquitetura, evidências e testes.
+
 - [Interface .NET 0.5](INTERFACE_05.md): visual e seleção máxima por nível.
 
 - [Ghidra no workspace](USAR_GHIDRA.md): caminhos, banco e exportação.
@@ -27,4 +31,4 @@
 
 Os relatos históricos descrevem as versões e os testes daquela etapa. Para executar a aplicação atual, consulte o guia .NET acima.
 
-- [Investigação de navegação entre níveis](NAVEGACAO_NIVEIS.md): evidências preservadas; funcionalidade não incorporada à aplicação.
+- [Investigação de navegação entre níveis](NAVEGACAO_NIVEIS.md): histórico da implementação retirada em 13/12; reutilizada como referência da versão 0.7.0.

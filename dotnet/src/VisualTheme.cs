@@ -95,7 +95,3 @@ internal sealed class ActivityStrip:Control
     }
     protected override void Dispose(bool disposing){if(disposing)animation.Dispose();base.Dispose(disposing);}
 }
-internal static class TargetSelection
-{
-    public static int Maximum(Tree tree)=>tree.Nodes.Where(n=>tree.Leaves.Contains(n.Id)).OrderByDescending(n=>n.Value).ThenBy(n=>n.Id).Select(n=>n.Id).First();
-}

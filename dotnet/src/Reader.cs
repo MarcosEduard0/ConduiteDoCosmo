@@ -5,7 +5,7 @@ using System.Text.Json;
 
 namespace Conduite;
 
-internal sealed class Reader:IDisposable
+internal sealed partial class Reader:IDisposable
 {
     readonly IRemoteMemory memory;
     readonly Catalog catalog;
@@ -47,7 +47,15 @@ internal sealed class Reader:IDisposable
     }
     internal Reader(int pid,ulong imageBase,Catalog catalog,IRemoteMemory memory){Pid=pid;Base=imageBase;this.catalog=catalog;this.memory=memory;}
     public void Dispose(){lock(sync)memory.Dispose();}
-    public State Snapshot(){lock(sync)return ReadState();}
+    public State Snapshot()
+    {
+        lock(sync)
+        {
+            var first=ReadState();var second=ReadState();
+            if(!first.SameKey(second))throw new SnapshotPendingException();
+            return second;
+        }
+    }
     // Mesmo host/RVAs do perfil beta validado no RemontarPT; nome e opcional.
     // Nao depende de abrir a janela do Conduite nem de existir uma PT.
     public string? TryReadCharacterName()
@@ -79,15 +87,7 @@ internal sealed class Reader:IDisposable
     }
     State ReadState()
     {
-        var r=memory;ulong b=Base,manager=b+0x1c18300;
-        uint key=r.U32(b+0x1be887c);ulong buckets=r.U64(manager+0x10),count=r.U64(manager+0x28);
-        if(count is <1 or >100000)throw new InvalidOperationException("Gerenciador indisponível.");
-        ulong entry=r.U64(buckets+(key%count)*8),med=0;var seen=new HashSet<ulong>();
-        while(entry!=0&&seen.Add(entry)&&seen.Count<=256)
-        {
-            if(r.U32(entry+0x20)==key){med=r.U64(entry+0x10);break;}entry=r.U64(entry);
-        }
-        if(med==0||r.U64(med)!=b+0x150d648)throw new InvalidOperationException("Gerenciador do Conduíte não localizado.");
+        var r=memory;ulong b=Base,med=Mediator();
         ulong item=r.U64(med+0x40),dialog=r.U64(med+0x30);int slot=r.I32(med+0x3c);
         if(item==0||slot<0||dialog==0||r.U8(med+0x4c)!=2)throw new InvalidOperationException("Abra o Conduíte e selecione uma árvore.");
         if(r.U64(item)!=b+0x157ad18||r.U64(dialog)!=b+0x1434dc0)throw new InvalidOperationException("Tipo de item/janela incompatível.");
@@ -97,10 +97,24 @@ internal sealed class Reader:IDisposable
         if(r.U32(config)!=tree.Id||r.I32(dialog+0x390)!=slot)throw new InvalidOperationException("Configuração em memória difere do catálogo.");
         int current=r.U8(item+0x15f+(ulong)level),active=r.U8(item+0x1c3+(ulong)level);
         if(!tree.Nodes.Any(n=>n.Id==current)||(active!=0&&!tree.Attributes.Contains(active)))throw new InvalidOperationException("Nó fora da configuração.");
-        ulong game=r.U64(b+0x1becd78),run=r.U64(game+0x38),host=r.U64(run+0x78),inventory=r.U64(host+0x1d68);
-        uint size=r.U32(inventory+0x20);
+        ulong game=r.U64(b+0x1becd78),run=r.U64(game+0x38),host=r.U64(run+0x78);
+        var counts=ReadInventory(host,slot,item);
+        ulong movement=r.U64(dialog+0x3d0),gfx=movement!=0?r.U64(movement+8):0;
+        bool animating=gfx!=0&&r.U8(gfx+0xa8)!=0;
+        int candidate=r.U8(dialog+0x3c1);ulong special=r.U64(dialog+0x3a0);
+        bool specialPresent=special!=0&&r.U64(special+0x148)!=0;
+        byte[] rawPosition=r.Read(dialog+0xe0,16);int[] position=Enumerable.Range(0,4).Select(i=>BitConverter.ToInt32(rawPosition,i*4)).ToArray();
+        uint playerId=r.U32(host+0x948);
+        if(r.U64(med+0x40)!=item||r.U8(dialog+0x3c0)!=level||r.U8(item+0x15f+(ulong)level)!=current
+            ||r.U8(item+0x1c3+(ulong)level)!=active||r.U64(run+0x78)!=host||r.U32(host+0x948)!=playerId)
+            throw new SnapshotPendingException();
+        return new(Pid,item,itemId,slot,level,tree.Id,current,active,counts,candidate,animating,specialPresent,position,playerId,host);
+    }
+    SortedDictionary<int,int> ReadInventory(ulong host,int slot,ulong item)
+    {
+        var r=memory;ulong inventory=r.U64(host+0x1d68),slots=r.U64(inventory+0x18);uint size=r.U32(inventory+0x20);
         if(size is <1 or >4096||slot>=size)throw new InvalidOperationException("Inventário inconsistente.");
-        byte[] pointers=r.Read(r.U64(inventory+0x18),checked((int)size*8));
+        byte[] pointers=r.Read(slots,checked((int)size*8));
         if(BitConverter.ToUInt64(pointers,slot*8)!=item)throw new InvalidOperationException("Item selecionado mudou de posição.");
         var counts=new SortedDictionary<int,int>();foreach(int id in State.AdvanceIds.Concat(State.ResetIds))counts[id]=0;
         for(int i=0;i<size;i++)
@@ -111,13 +125,8 @@ internal sealed class Reader:IDisposable
             if(amount>2_000_000_000)throw new InvalidOperationException("Quantidade inválida.");
             counts[kind]=checked(counts[kind]+(int)amount);
         }
-        ulong movement=r.U64(dialog+0x3d0),gfx=movement!=0?r.U64(movement+8):0;
-        bool animating=gfx!=0&&r.U8(gfx+0xa8)!=0;
-        int candidate=r.U8(dialog+0x3c1);ulong special=r.U64(dialog+0x3a0);
-        bool specialPresent=special!=0&&r.U64(special+0x148)!=0;
-        byte[] rawPosition=r.Read(dialog+0xe0,16);int[] position=Enumerable.Range(0,4).Select(i=>BitConverter.ToInt32(rawPosition,i*4)).ToArray();
-        if(r.U64(med+0x40)!=item||r.U8(dialog+0x3c0)!=level||r.U8(item+0x15f+(ulong)level)!=current)
-            throw new InvalidOperationException("Estado mudou durante a captura; aguarde.");
-        return new(Pid,item,itemId,slot,level,tree.Id,current,active,counts,candidate,animating,specialPresent,position);
+        if(r.U64(host+0x1d68)!=inventory||r.U64(inventory+0x18)!=slots||r.U32(inventory+0x20)!=size||r.U64(slots+(ulong)slot*8)!=item)
+            throw new SnapshotPendingException();
+        return counts;
     }
 }

@@ -2,7 +2,7 @@ using System.Text.Json;
 
 namespace Conduite;
 
-internal static class SelfTests
+internal static partial class SelfTests
 {
     static int assertions;
     static void Check(bool value,string name){assertions++;if(!value)throw new InvalidOperationException("TEST FAILED: "+name);}
@@ -17,7 +17,7 @@ internal static class SelfTests
         Check(c.PathTo(6387,1).SequenceEqual(new[]{1}),"root is valid graph target");
         Throws(()=>c.PathTo(6387,999),"reject nonexistent graph target");
         Throws(()=>new RunPolicy(Settle:1).Validate(),"invalid confirmation policy");
-        Throws(()=>c.TreeFor(64111,9),"flagged topology blocked");
+        Check(c.TreeFor(64111,9).Id==6457,"partial topology with a valid rooted tree is usable");
         var p=new Planner(c,S(),30,policy,0);
         Check(p.Evaluate(S(),0)==ActionKind.Wait,"initial stability");
         Check(p.Evaluate(S(),3)==ActionKind.Advance,"first advance");p.Sent(ActionKind.Advance,S(),3);
@@ -56,6 +56,7 @@ internal static class SelfTests
             Check(tree.Leaves.Contains(id)&&tree.Nodes.Where(n=>tree.Leaves.Contains(n.Id)).All(n=>n.Value<=leaf.Value),"default is actual maximum leaf "+tree.Id);
         }
         BranchTests(c);ReaderTests(c);CharacterNameTests(c);CalibrationTests();LongRun(c,180,200);LongRun(c,1000,120);
+        AutomaticTests(c).GetAwaiter().GetResult();AutomaticReaderTests(c);
         var cases=Assets.Load("planner_parity.json").EnumerateArray().ToArray();
         foreach(var row in cases)
         {
@@ -90,7 +91,7 @@ internal static class SelfTests
                 int[] path=c.PathTo(tree.Id,node.Id);
                 Check(path[0]==1&&path[^1]==node.Id&&path.Zip(path.Skip(1)).All(edge=>tree.Edges.Contains(edge)),"valid path for graph node "+tree.Id+"/"+node.Id);
             }
-        Throws(()=>c.PathTo(6423,8),"branch targets do not bypass topology alerts");
+        Throws(()=>c.PathTo(6423,8),"isolated point cannot become a branch target");
     }
     static void LongRun(Catalog c,int pan,int elixir)
     {

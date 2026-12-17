@@ -1,0 +1,24 @@
+{
+  "version": "0.7.0",
+  "release_build": "passed, 0 warnings, 0 errors",
+  "simulated_checks": 12164,
+  "full_levels_1_to_100_simulated": true,
+  "input_checks_against_own_window": 35,
+  "ui_passed": true,
+  "isolated_points_drawn_not_targets": true,
+  "live_read_only_probe": {
+    "phase": 1,
+    "unlocked": 100,
+    "page": 10,
+    "question_present": false,
+    "resolved_controls": [
+      "Btn_Down",
+      "Btn_100"
+    ]
+  },
+  "published_bundle_matches_tested_dll": true,
+  "published_exe_launch": "blocked by requireAdministrator from unelevated session; no UAC prompt requested",
+  "new_automatic_flow_live_tested": false,
+  "game_input_or_resource_consumption_in_this_delivery": false,
+  "reference_project_modified_by_this_task": false
+}

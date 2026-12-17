@@ -1,0 +1,3 @@
+System.InvalidOperationException: INPUT TEST FAILED: click and Y do not move cursor
+   at Conduite.BackgroundInputTests.<>c__DisplayClass3_0.<Run>g__Check|0(Boolean condition, String name) in C:\Users\Marcos Eduardo\Desktop\Programas PW\Projetos\Perfect World Conduite\dotnet\src\BackgroundInputTests.cs:line 46
+   at Conduite.BackgroundInputTests.<>c__DisplayClass3_0.<<Run>b__2>d.MoveNext() in C:\Users\Marcos Eduardo\Desktop\Programas PW\Projetos\Perfect World Conduite\dotnet\src\BackgroundInputTests.cs:line 87

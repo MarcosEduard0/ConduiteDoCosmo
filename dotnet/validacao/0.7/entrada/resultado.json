@@ -1,0 +1,53 @@
+{
+  "outcome": "passed",
+  "checks": 35,
+  "no_game_input": true,
+  "own_window": true,
+  "foreground_preserved": true,
+  "input_log": [
+    {
+      "window": 1772906,
+      "message": "0x201",
+      "w_param": 1,
+      "l_param": 9502843,
+      "accepted": false,
+      "result": 0,
+      "error": 1460,
+      "elapsed_ms": 1000,
+      "transport": "send_message_timeout"
+    }
+  ],
+  "statuses": [
+    "In\u00EDcio em 3 segundos. Pode usar outra janela; mantenha o jogo aberto. F9 interrompe.",
+    "N\u00EDvel 91 \u00B7 tentativa 1 \u00B7 n\u00F3 2 \u00B7 alvo 30 \u00B7 avan\u00E7os 0 \u00B7 resets 0 \u00B7 Panaceias 10 \u00B7 Elixires 1",
+    "N\u00EDvel 91 \u00B7 tentativa 1 \u00B7 n\u00F3 2 \u00B7 alvo 30 \u00B7 avan\u00E7os 0 \u00B7 resets 0 \u00B7 Panaceias 10 \u00B7 Elixires 1",
+    "N\u00EDvel 91 \u00B7 tentativa 1 \u00B7 n\u00F3 2 \u00B7 alvo 30 \u00B7 avan\u00E7os 0 \u00B7 resets 0 \u00B7 Panaceias 10 \u00B7 Elixires 1",
+    "N\u00EDvel 91 \u00B7 tentativa 1 \u00B7 n\u00F3 2 \u00B7 alvo 30 \u00B7 avan\u00E7os 0 \u00B7 resets 0 \u00B7 Panaceias 10 \u00B7 Elixires 1",
+    "N\u00EDvel 91 \u00B7 tentativa 1 \u00B7 n\u00F3 2 \u00B7 alvo 30 \u00B7 avan\u00E7os 0 \u00B7 resets 0 \u00B7 Panaceias 10 \u00B7 Elixires 1",
+    "N\u00EDvel 91 \u00B7 tentativa 1 \u00B7 n\u00F3 2 \u00B7 alvo 30 \u00B7 avan\u00E7os 0 \u00B7 resets 0 \u00B7 Panaceias 10 \u00B7 Elixires 1",
+    "N\u00EDvel 91 \u00B7 tentativa 1 \u00B7 n\u00F3 2 \u00B7 alvo 30 \u00B7 avan\u00E7os 0 \u00B7 resets 0 \u00B7 Panaceias 10 \u00B7 Elixires 1",
+    "N\u00EDvel 91 \u00B7 tentativa 1 \u00B7 n\u00F3 2 \u00B7 alvo 30 \u00B7 avan\u00E7os 0 \u00B7 resets 0 \u00B7 Panaceias 10 \u00B7 Elixires 1",
+    "N\u00EDvel 91 \u00B7 tentativa 1 \u00B7 n\u00F3 2 \u00B7 alvo 30 \u00B7 avan\u00E7os 0 \u00B7 resets 0 \u00B7 Panaceias 10 \u00B7 Elixires 1",
+    "N\u00EDvel 91 \u00B7 tentativa 1 \u00B7 n\u00F3 2 \u00B7 alvo 30 \u00B7 avan\u00E7os 0 \u00B7 resets 0 \u00B7 Panaceias 10 \u00B7 Elixires 1",
+    "N\u00EDvel 91 \u00B7 tentativa 1 \u00B7 n\u00F3 2 \u00B7 alvo 30 \u00B7 avan\u00E7os 0 \u00B7 resets 0 \u00B7 Panaceias 10 \u00B7 Elixires 1",
+    "N\u00EDvel 91 \u00B7 tentativa 1 \u00B7 n\u00F3 2 \u00B7 alvo 30 \u00B7 avan\u00E7os 0 \u00B7 resets 0 \u00B7 Panaceias 10 \u00B7 Elixires 1",
+    "N\u00EDvel 91 \u00B7 tentativa 1 \u00B7 n\u00F3 2 \u00B7 alvo 30 \u00B7 avan\u00E7os 0 \u00B7 resets 0 \u00B7 Panaceias 10 \u00B7 Elixires 1",
+    "N\u00EDvel 91 \u00B7 tentativa 1 \u00B7 n\u00F3 2 \u00B7 alvo 30 \u00B7 avan\u00E7os 0 \u00B7 resets 0 \u00B7 Panaceias 10 \u00B7 Elixires 1",
+    "N\u00EDvel 91 \u00B7 tentativa 2 \u00B7 n\u00F3 1 \u00B7 alvo 30 \u00B7 avan\u00E7os 0 \u00B7 resets 1 \u00B7 Panaceias 10 \u00B7 Elixires 0",
+    "N\u00EDvel 91 \u00B7 tentativa 2 \u00B7 n\u00F3 1 \u00B7 alvo 30 \u00B7 avan\u00E7os 0 \u00B7 resets 1 \u00B7 Panaceias 10 \u00B7 Elixires 0",
+    "N\u00EDvel 91 \u00B7 tentativa 2 \u00B7 n\u00F3 1 \u00B7 alvo 30 \u00B7 avan\u00E7os 0 \u00B7 resets 1 \u00B7 Panaceias 10 \u00B7 Elixires 0",
+    "N\u00EDvel 91 \u00B7 tentativa 2 \u00B7 n\u00F3 1 \u00B7 alvo 30 \u00B7 avan\u00E7os 0 \u00B7 resets 1 \u00B7 Panaceias 10 \u00B7 Elixires 0",
+    "N\u00EDvel 91 \u00B7 tentativa 2 \u00B7 n\u00F3 1 \u00B7 alvo 30 \u00B7 avan\u00E7os 0 \u00B7 resets 1 \u00B7 Panaceias 10 \u00B7 Elixires 0",
+    "N\u00EDvel 91 \u00B7 tentativa 2 \u00B7 n\u00F3 1 \u00B7 alvo 30 \u00B7 avan\u00E7os 0 \u00B7 resets 1 \u00B7 Panaceias 10 \u00B7 Elixires 0",
+    "N\u00EDvel 91 \u00B7 tentativa 2 \u00B7 n\u00F3 1 \u00B7 alvo 30 \u00B7 avan\u00E7os 0 \u00B7 resets 1 \u00B7 Panaceias 10 \u00B7 Elixires 0",
+    "N\u00EDvel 91 \u00B7 tentativa 2 \u00B7 n\u00F3 1 \u00B7 alvo 30 \u00B7 avan\u00E7os 0 \u00B7 resets 1 \u00B7 Panaceias 10 \u00B7 Elixires 0",
+    "N\u00EDvel 91 \u00B7 tentativa 2 \u00B7 n\u00F3 1 \u00B7 alvo 30 \u00B7 avan\u00E7os 0 \u00B7 resets 1 \u00B7 Panaceias 10 \u00B7 Elixires 0",
+    "N\u00EDvel 91 \u00B7 tentativa 2 \u00B7 n\u00F3 1 \u00B7 alvo 30 \u00B7 avan\u00E7os 0 \u00B7 resets 1 \u00B7 Panaceias 10 \u00B7 Elixires 0",
+    "N\u00EDvel 91 \u00B7 tentativa 2 \u00B7 n\u00F3 1 \u00B7 alvo 30 \u00B7 avan\u00E7os 0 \u00B7 resets 1 \u00B7 Panaceias 10 \u00B7 Elixires 0",
+    "N\u00EDvel 91 \u00B7 tentativa 2 \u00B7 n\u00F3 1 \u00B7 alvo 30 \u00B7 avan\u00E7os 0 \u00B7 resets 1 \u00B7 Panaceias 10 \u00B7 Elixires 0",
+    "N\u00EDvel 91 \u00B7 tentativa 2 \u00B7 n\u00F3 1 \u00B7 alvo 30 \u00B7 avan\u00E7os 0 \u00B7 resets 1 \u00B7 Panaceias 10 \u00B7 Elixires 0",
+    "Elixires de Separa\u00E7\u00E3o de Almas esgotados. N\u00F3 atual: 1. Avan\u00E7os: 0; resets: 1."
+  ],
+  "runner_folder": "C:\\Users\\Marcos Eduardo\\Desktop\\Programas PW\\Projetos\\Perfect World Conduite\\dotnet\\src\\bin\\Release\\net10.0-windows\\win-x64\\logs\\20261217_181839_781406",
+  "version": "0.5.3.0"
+}

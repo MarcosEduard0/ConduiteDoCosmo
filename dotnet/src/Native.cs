@@ -11,6 +11,7 @@ internal static class Native
     [DllImport("kernel32.dll",SetLastError=true)] [return:MarshalAs(UnmanagedType.Bool)]
     internal static extern bool ReadProcessMemory(SafeProcessHandle process,nuint address,[Out]byte[] buffer,nuint size,out nuint read);
     [DllImport("user32.dll")] internal static extern nint GetForegroundWindow();
+    [DllImport("user32.dll")] [return:MarshalAs(UnmanagedType.Bool)] static extern bool SetForegroundWindow(nint hwnd);
     [DllImport("user32.dll")] internal static extern uint GetWindowThreadProcessId(nint hwnd,out uint pid);
     [DllImport("user32.dll")] [return:MarshalAs(UnmanagedType.Bool)] internal static extern bool GetClientRect(nint hwnd,out Rect rect);
     [DllImport("user32.dll")] [return:MarshalAs(UnmanagedType.Bool)] internal static extern bool ClientToScreen(nint hwnd,ref Pt point);
@@ -71,6 +72,12 @@ internal static class Native
         var w=Window(target.Pid);
         if((long)w.Window!=target.Handle||!SameOwner(target))throw new InvalidOperationException("Janela do jogo mudou; reconecte e recalibre.");
         if(w.Width!=target.Width||w.Height!=target.Height)throw new InvalidOperationException("Tamanho da janela mudou; recalibre.");
+    }
+    public static bool TryFocus(WindowTarget target)
+    {
+        ValidateWindow(target);
+        SetForegroundWindow((nint)target.Handle);
+        return GetForegroundWindow()==(nint)target.Handle;
     }
     public static void ValidateCalibration(WindowTarget target,Calibration c)
     {

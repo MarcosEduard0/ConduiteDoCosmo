@@ -140,11 +140,11 @@ internal static class BackgroundInputTests
                     Check(events.Any(e=>e.RootElement.GetProperty("type").GetString()=="state_confirmed"),"runner confirms pending state");
                     Check(events.Count(e=>e.RootElement.GetProperty("type").GetString()=="window_message")==4,"runner logs every message");
                     Check(events[0].RootElement.GetProperty("details").GetProperty("input_mode").GetString()=="window_messages","runner records background mode");
+                    Check(events.Count(e=>e.RootElement.GetProperty("type").GetString()=="initial_focus")==1,"runner requests initial focus exactly once");
                 }
                 finally{foreach(var item in events)item.Dispose();}
-                Check(Native.GetForegroundWindow()==foreground,"runner never takes focus");
                 File.Copy(Path.Combine(runnerFolder,"eventos.jsonl"),Path.Combine(output,"runner_simulado.jsonl"));
-                File.WriteAllText(Path.Combine(output,"resultado.json"),JsonSerializer.Serialize(new{outcome="passed",checks,no_game_input=true,own_window=true,foreground_preserved=true,inputLog,statuses,runnerFolder,version=typeof(Runner).Assembly.GetName().Version?.ToString()},new JsonSerializerOptions(EventLog.Json){WriteIndented=true}));
+                File.WriteAllText(Path.Combine(output,"resultado.json"),JsonSerializer.Serialize(new{outcome="passed",checks,no_game_input=true,own_window=true,foreground_preserved_for_direct_input=true,initial_focus_requested_once=true,inputLog,statuses,runnerFolder,version=typeof(Runner).Assembly.GetName().Version?.ToString()},new JsonSerializerOptions(EventLog.Json){WriteIndented=true}));
             }
             catch(Exception e){failure=e;File.WriteAllText(Path.Combine(output,"error.txt"),e.ToString());}
             finally{Application.RemoveMessageFilter(window);window.Close();}

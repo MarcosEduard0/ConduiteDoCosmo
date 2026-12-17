@@ -31,7 +31,8 @@ internal sealed class GraphPanel:Panel
         var raw=catalog.Layouts.Values.FirstOrDefault(p=>ids.SetEquals(p.Keys));
         if(raw==null)
         {
-            raw=[];var groups=t.Nodes.GroupBy(n=>t.Paths[n.Id].Length).ToArray();int depth=groups.Max(row=>row.Key);
+            var paths=TreeTopology.ReachablePaths(t);
+            raw=[];var groups=t.Nodes.GroupBy(n=>paths.TryGetValue(n.Id,out var p)?p.Length:0).ToArray();int depth=groups.Max(row=>row.Key);
             foreach(var row in groups){int j=0;foreach(var n in row)raw[n.Id]=new((++j)*600f/(row.Count()+1),row.Key*400f/(depth+1));}
         }
         float minX=raw.Values.Min(p=>p.X),minY=raw.Values.Min(p=>p.Y),spanX=Math.Max(1,raw.Values.Max(p=>p.X)-minX),spanY=Math.Max(1,raw.Values.Max(p=>p.Y)-minY);
@@ -47,14 +48,15 @@ internal sealed class GraphPanel:Panel
             TextRenderer.DrawText(g,EmptyMessage,Font,Rectangle.Inflate(ClientRectangle,-30,-30),VisualTheme.Muted,TextFormatFlags.HorizontalCenter|TextFormatFlags.VerticalCenter|TextFormatFlags.WordBreak);return;
         }
         foreach(var (id,p) in FitPositions())positions[id]=p;
-        var tree=catalog.Trees[s.TreeId];int[] route=tree.Paths[s.Current];var travelled=route.Zip(route.Skip(1)).ToHashSet();
+        var tree=catalog.Trees[s.TreeId];var reachable=TreeTopology.ReachablePaths(tree);
+        int[] route=reachable.GetValueOrDefault(s.Current,[]);var travelled=route.Zip(route.Skip(1)).ToHashSet();
         using var edge=new Pen(Color.FromArgb(75,176,221),1.7f);using var walked=new Pen(VisualTheme.Yellow,3.3f);
         foreach(var (a,b) in tree.Edges)g.DrawLine(travelled.Contains((a,b))?walked:edge,positions[a],positions[b]);
         float r=Math.Clamp(Math.Min(Width,Height)/36f,10,15);using var font=new Font("Segoe UI",r<12?8:9,FontStyle.Bold);
         foreach(var n in tree.Nodes)
         {
             var p=positions[n.Id];bool current=n.Id==s.Current,active=n.Id==s.Active,target=n.Id==Target;
-            Color fill=current?VisualTheme.Yellow:active?Color.FromArgb(28,142,91):target?Color.FromArgb(220,109,10):Color.FromArgb(16,106,157);
+            Color fill=current?VisualTheme.Yellow:active?Color.FromArgb(28,142,91):target?Color.FromArgb(220,109,10):!reachable.ContainsKey(n.Id)?Color.FromArgb(67,76,86):Color.FromArgb(16,106,157);
             if(current){using var glow=new SolidBrush(Color.FromArgb(35,255,218,63));g.FillEllipse(glow,p.X-r-6,p.Y-r-6,2*r+12,2*r+12);}
             using var brush=new SolidBrush(fill);g.FillEllipse(brush,p.X-r,p.Y-r,2*r,2*r);
             using var outline=new Pen(target?VisualTheme.Orange:Color.FromArgb(120,213,249),target?2.6f:1.2f);g.DrawEllipse(outline,p.X-r,p.Y-r,2*r,2*r);

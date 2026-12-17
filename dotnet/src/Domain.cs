@@ -60,11 +60,12 @@ internal sealed class Catalog
     public Tree TreeFor(int item,int level)
     {
         if(!Items.TryGetValue(item,out var i)||!Configs[i.Config].TryGetValue(level,out int id))throw new InvalidOperationException("Item/nível ausente no catálogo.");
-        var t=Trees[id];if(t.Errors.Length>0)throw new InvalidOperationException("Árvore com alertas de topologia; execução bloqueada.");return t;
+        var t=Trees[id];TreeTopology.ReachablePaths(t);return t;
     }
     public int[] PathTo(int tree,int target)
     {
-        var t=Trees[tree];if(t.Errors.Length>0||!t.Nodes.Any(n=>n.Id==target)||!t.Paths.TryGetValue(target,out var path))throw new InvalidOperationException("Escolha um nó válido de uma árvore sem alertas.");return path;
+        var paths=TreeTopology.ReachablePaths(Trees[tree]);
+        if(!paths.TryGetValue(target,out var path))throw new InvalidOperationException($"Nó {target} sem caminho a partir da raiz; escolha um ponto alcançável.");return path;
     }
     public string Label(int tree,int id)
     {
@@ -73,13 +74,13 @@ internal sealed class Catalog
 }
 
 internal sealed record State(int Pid,ulong ItemAddress,int ItemId,int Slot,int Level,int TreeId,int Current,int Active,
-    SortedDictionary<int,int> Counts,int Candidate,bool Animating,bool Special,int[] Position)
+    SortedDictionary<int,int> Counts,int Candidate,bool Animating,bool Special,int[] Position,uint PlayerId=0,ulong HostAddress=0)
 {
     public static readonly int[] AdvanceIds=[62848,65701,73460,79071];
     public static readonly int[] ResetIds=[62851,65703,73461,79072];
     public long Advances=>AdvanceIds.Sum(i=>(long)Counts.GetValueOrDefault(i));
     public long Resets=>ResetIds.Sum(i=>(long)Counts.GetValueOrDefault(i));
-    public bool SameIdentity(State b)=>Pid==b.Pid&&ItemAddress==b.ItemAddress&&ItemId==b.ItemId&&Slot==b.Slot&&Level==b.Level&&TreeId==b.TreeId;
+    public bool SameIdentity(State b)=>Pid==b.Pid&&PlayerId==b.PlayerId&&HostAddress==b.HostAddress&&ItemAddress==b.ItemAddress&&ItemId==b.ItemId&&Slot==b.Slot&&Level==b.Level&&TreeId==b.TreeId;
     public bool SameKey(State b)=>SameIdentity(b)&&Current==b.Current&&Active==b.Active&&Candidate==b.Candidate&&Animating==b.Animating&&Special==b.Special&&Position.SequenceEqual(b.Position)&&Counts.SequenceEqual(b.Counts);
     public string Anchor=>$"{ItemId}:{Level}:{string.Join(',',Position)}";
 }
@@ -90,7 +91,7 @@ internal sealed record RunPolicy(double Timeout=15,double Settle=2.5)
         if(Settle<2||Timeout<=Settle+1)throw new InvalidOperationException("Espera/timeout de confirmação inválidos.");
     }
 }
-internal enum ActionKind { Wait,Advance,Reset,Stop }
+internal enum ActionKind { Wait,Advance,Reset,Stop,Convert }
 internal sealed record Pending(ActionKind Action,State Before,double Sent);
 internal sealed class Planner
 {
@@ -117,6 +118,7 @@ internal sealed class Planner
     {
         if(Outcome!=null)return ActionKind.Stop;
         if(!s.SameIdentity(initial))return Stop("Item, nível ou processo mudou.");
+        if(!TreeTopology.ReachablePaths(catalog.Trees[s.TreeId]).ContainsKey(s.Current))return Stop("Nó atual fora do trecho alcançável do catálogo; execução interrompida.");
         if(s.Candidate!=0||s.Special)return Stop("Remova o item especial.");
         if(!s.Position.SequenceEqual(initial.Position))return Stop("A janela do Conduíte foi movida; recalibre.");
         long a=initial.Advances-s.Advances,r=initial.Resets-s.Resets;

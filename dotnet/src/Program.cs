@@ -11,7 +11,31 @@ internal static class Program
         try
         {
             if(args.Contains("--self-test"))return SelfTests.Run();
+            if(args.Length==3&&args[0]=="--confirm-open-reset-once")return OpenResetTest.Run(int.Parse(args[1]),args[2]).GetAwaiter().GetResult();
             if(args.Length==2&&args[0]=="--input-test")return BackgroundInputTests.Run(args[1]);
+            if(args.Length>=1&&args[0]=="--diagnose-automation")
+            {
+                var catalog=new Catalog();using var reader=new Reader(args.Length>1?int.Parse(args[1]):FindPid(),catalog);
+                var result=new Dictionary<string,object?>{{"read_only",true},{"no_game_input",true},{"module",reader.ModulePath}};
+                try { result["questions"]=reader.InspectQuestions(); }
+                catch(Exception e){result["questions_read_error"]=e.Message;}
+                try { result["question_present"]=reader.HasQuestion(); }
+                catch(Exception e){result["question_read_error"]=e.Message;}
+                try
+                {
+                    var view=reader.Navigation();result["view"]=view;
+                    if(view.Phase==2){result["state"]=reader.Snapshot();result["automatic_target"]=new HighestEligibleAttribute().Select(catalog.TreeFor(view.ItemId,view.Level));}
+                    var window=Native.BindWindow(reader.Pid);var controls=new Dictionary<string,object>();
+                    foreach(string name in view.Phase==2?new[]{"Btn_Random","Btn_Clear","Btn_Change","Btn_Return"}:new[]{"Btn_Up","Btn_Down","Btn_"+Math.Min(view.Unlocked,view.Page*10)})
+                    {
+                        try { controls[name]=reader.Control(view,name,window); }
+                        catch(Exception e){controls[name]=new{unavailable=e.Message,diagnostic=e.ToString()};}
+                    }
+                    result["controls"]=controls;
+                }
+                catch(Exception e){result["view_read_error"]=e.Message;}
+                Console.WriteLine(JsonSerializer.Serialize(result,new JsonSerializerOptions(EventLog.Json){WriteIndented=true}));return 0;
+            }
             if(args.Contains("--diagnose"))
             {
                 var catalog=new Catalog();

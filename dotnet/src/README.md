@@ -1,4 +1,6 @@
-# Conduíte do Cosmo — C# / .NET 0.5.3
+# Conduíte do Cosmo — código-fonte
+
+O guia mantido está em [../README.md](../README.md), incluindo o modo automático da versão 0.7.0, publicação autocontida e comandos atuais. O diagnóstico e os testes estão em [progressão automática](../../docs/PROGRESSAO_AUTOMATICA.md). As instruções abaixo descrevem o modo manual anterior.
 
 Interface 0.5: tema azul-marinho, imagem fundo.png embutida no grafo, painéis de conexão/controles/execução/dicas, legenda e log com horários. Ao abrir ou mudar de nível, a folha de maior valor é pré-selecionada; escolhas manuais são mantidas enquanto o nível não muda. A linha dourada mostra o caminho até o nó atual. Não foram acrescentados pausa nem reset manual.
 
