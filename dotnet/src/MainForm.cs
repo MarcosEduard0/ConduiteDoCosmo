@@ -43,7 +43,7 @@ internal sealed class MainForm : Form
         {
             Icon = new Icon(iconStream);
         }
-        Text = "Conduíte do Cosmo — .NET 0.7.1"; ClientSize = new(1440, 950); MinimumSize = new(1180, 850);
+        Text = "Conduíte do Cosmo — .NET 0.7.3"; ClientSize = new(1440, 950); MinimumSize = new(1180, 850);
         AutoScaleMode = AutoScaleMode.Dpi; Font = new("Segoe UI", 10); StartPosition = FormStartPosition.CenterScreen;
         BackColor = VisualTheme.Background; ForeColor = VisualTheme.Text;
         graph = new(catalog) { Dock = DockStyle.Fill }; graph.Picked += PickTarget;
@@ -51,7 +51,7 @@ internal sealed class MainForm : Form
         shell.RowStyles.Add(new(SizeType.Absolute, 54)); shell.RowStyles.Add(new(SizeType.Percent, 100)); shell.RowStyles.Add(new(SizeType.Absolute, 34)); Controls.Add(shell);
         var heading = new Label() { Text = "◈  Conduíte do Cosmo", Font = new("Segoe UI", 21, FontStyle.Bold), AutoSize = true, ForeColor = VisualTheme.Text };
         var header = new FlowLayoutPanel() { Dock = DockStyle.Fill, WrapContents = false }; header.Controls.Add(heading);
-        header.Controls.Add(new Label() { Text = ".NET 0.7.1", AutoSize = true, ForeColor = VisualTheme.Muted, Margin = new(14, 15, 0, 0) }); shell.Controls.Add(header, 0, 0);
+        header.Controls.Add(new Label() { Text = ".NET 0.7.3", AutoSize = true, ForeColor = VisualTheme.Muted, Margin = new(14, 15, 0, 0) }); shell.Controls.Add(header, 0, 0);
         var columns = new TableLayoutPanel() { Dock = DockStyle.Fill, ColumnCount = 2, RowCount = 1, Margin = new(0) }; columns.ColumnStyles.Add(new(SizeType.Percent, 63)); columns.ColumnStyles.Add(new(SizeType.Percent, 37)); shell.Controls.Add(columns, 0, 1);
         var left = new TableLayoutPanel() { Dock = DockStyle.Fill, ColumnCount = 1, RowCount = 2, Margin = new(0, 0, 14, 0) }; left.RowStyles.Add(new(SizeType.Percent, 100)); left.RowStyles.Add(new(SizeType.Absolute, 178)); columns.Controls.Add(left, 0, 0);
         var graphCard = new Card("◈  Árvore do Conduíte") { Dock = DockStyle.Fill }; left.Controls.Add(graphCard, 0, 0);
@@ -107,7 +107,7 @@ internal sealed class MainForm : Form
         stateLabel.Dock = DockStyle.Fill; stateLabel.AutoSize = false; stateLabel.Font = new("Segoe UI", 9); stateLabel.ForeColor = VisualTheme.Muted; executionGrid.Controls.Add(stateLabel, 0, 0);
         counters.Dock = DockStyle.Fill; counters.Font = new("Segoe UI", 9); counters.Text = "Avanços: 0   ·   Resets: 0"; executionGrid.Controls.Add(counters, 0, 1); executionGrid.Controls.Add(activity, 0, 2);
         status.Dock = DockStyle.Fill; status.AutoSize = false; status.Font = new("Segoe UI", 9); status.ForeColor = VisualTheme.Text; executionGrid.Controls.Add(status, 0, 3);
-        var tips = AddCard("ⓘ  Dicas", 184); tips.Margin = new(0); var instructions = new Label() { Dock = DockStyle.Fill, Font = new("Segoe UI", 9), ForeColor = VisualTheme.Muted, Text = "• Manual: calibre cada botão com Ctrl+A.\n• Grafo: escolha o nó onde deseja parar.\n• Lista: escolha o atributo desejado.\n• Automático: da árvore aberta até o nível 100.\n• Iniciar consome itens; F9 interrompe.\n• Conversão manual só no modo manual." }; tips.Controls.Add(instructions);
+        var tips = AddCard("ⓘ  Dicas", 184); tips.Margin = new(0); var instructions = new Label() { Dock = DockStyle.Fill, Font = new("Segoe UI", 9), ForeColor = VisualTheme.Muted, Text = "• Manual: calibre cada botão com Ctrl+A.\n• Grafo: escolha o nó onde deseja parar.\n• Lista: escolha o atributo desejado.\n• Automático: pula dezenas e termina no 99.\n• Iniciar consome itens; F9 interrompe.\n• Conversão manual só no modo manual." }; tips.Controls.Add(instructions);
         var footer = new Panel() { Dock = DockStyle.Fill, BackColor = VisualTheme.Background }; footerState.Text = "● Desconectado"; footerState.ForeColor = VisualTheme.Red; footerState.Location = new(0, 9); footer.Controls.Add(footerState); shell.Controls.Add(footer, 0, 2);
         Shown += (_, _) => { ResizeCards(); VisualTheme.DarkTitle(Handle); };
         needsTree.AddRange([targets, start]); ShowUnavailable("Conecte ao jogo e abra o Conduíte para visualizar uma árvore.");
@@ -261,6 +261,11 @@ internal sealed class MainForm : Form
     void SelectAutomaticTarget()
     {
         if(state==null)return;
+        if(!AutomaticLevels.Includes(state.Level))
+        {
+            SetGraphTarget(0);selectedTarget.Text=$"Nível {state.Level} ignorado no automático";
+            Status("As dezenas são ignoradas. Iniciar segue para o próximo nível permitido.");return;
+        }
         try { ShowAutomaticTarget(state,objectiveSelector.Select(catalog.TreeFor(state.ItemId,state.Level))); }
         catch(InvalidOperationException e) { SetGraphTarget(0);Status(e.Message);Log(e.Message,VisualTheme.Yellow); }
     }
@@ -323,11 +328,12 @@ internal sealed class MainForm : Form
         {
             State initial = reader.Snapshot();
             bool auto=automaticLevels.Checked;
-            int target=auto?objectiveSelector.Select(catalog.TreeFor(initial.ItemId,initial.Level)):graph.Target;
-            if(target==0)throw new InvalidOperationException("Escolha um atributo na lista ou um nó no grafo.");
+            bool skipInitial=auto&&!AutomaticLevels.Includes(initial.Level);
+            int target=skipInitial?0:auto?objectiveSelector.Select(catalog.TreeFor(initial.ItemId,initial.Level)):graph.Target;
+            if(target==0&&!skipInitial)throw new InvalidOperationException("Escolha um atributo na lista ou um nó no grafo.");
             if(state==null||!initial.SameIdentity(state))throw new InvalidOperationException("Item ou árvore mudou. Confira o alvo antes de iniciar.");
             if (initial.Special || initial.Candidate != 0) throw new InvalidOperationException("Remova o item especial.");
-            catalog.PathTo(initial.TreeId, target);
+            if(!skipInitial)catalog.PathTo(initial.TreeId, target);
             var gameWindow = Native.BindWindow(initial.Pid);
             ActionKind[] required = [ActionKind.Advance, ActionKind.Reset];
             foreach (var key in auto?Array.Empty<ActionKind>():required)
@@ -335,7 +341,7 @@ internal sealed class MainForm : Form
                 if (!calibration.TryGetValue(key, out var point)) throw new InvalidOperationException("Calibre os botões necessários ou solicite uma nova calibração."); Native.ValidateCalibration(gameWindow, point);
             }
             cancellation?.Dispose(); cancellation = new(); SetLocked(true); VisualState("Executando", VisualTheme.Cyan, true); Log("Execução iniciada. Alvo: " + target);
-            if(auto)ShowAutomaticTarget(initial,target);
+            if(auto&&!skipInitial)ShowAutomaticTarget(initial,target);
             var connected=reader;
             var runner = new Runner(connected.Snapshot, catalog, UpdateState, Status, UpdateProgress, ReportAutomaticTarget, objectives: objectiveSelector); var points = new Dictionary<ActionKind, Calibration>(calibration);
             worker = Task.Run(() => runner.Run(initial, target, points, gameWindow, cancellation.Token,
@@ -445,14 +451,19 @@ internal sealed class MainForm : Form
         if(graph.Target!=3)throw new InvalidOperationException("Dropdown selection must replace internal graph target.");
         PickTarget(4);RefreshState(()=>sample);
         if(graph.Target!=30)throw new InvalidOperationException("Tree change must clear internal target.");
-        RefreshState(()=>level40);PickTarget(4);automaticLevels.Checked=true;
-        if(graph.Target!=objectiveSelector.Select(catalog.Trees[6471])||targets.Enabled||graph.CanPick||!selectedTarget.Text.Contains("automático"))
+        RefreshState(()=>sample);PickTarget(4);automaticLevels.Checked=true;
+        if(graph.Target!=objectiveSelector.Select(catalog.Trees[sample.TreeId])||targets.Enabled||graph.CanPick||!selectedTarget.Text.Contains("automático"))
             throw new InvalidOperationException("Automatic objective or selection lock failed.");
         int autoTarget=graph.Target;PickTarget(40);
         if(graph.Target!=autoTarget)throw new InvalidOperationException("Manual click changed automatic objective.");
         using(var autoImage=new Bitmap(Width,Height)){DrawToBitmap(autoImage,new Rectangle(0,0,Width,Height));autoImage.Save(Path.Combine(output,"busca_automatica.png"));}
         automaticLevels.Checked=false;
         if(graph.Target!=4||!targets.Enabled||!graph.CanPick)throw new InvalidOperationException("Manual target was not restored after disabling automatic mode.");
+        RefreshState(()=>level40);PickTarget(4);automaticLevels.Checked=true;
+        if(graph.Target!=0||!selectedTarget.Text.Contains("ignorado")||targets.Enabled||graph.CanPick)
+            throw new InvalidOperationException("Excluded starting level must have no automatic target.");
+        automaticLevels.Checked=false;
+        if(graph.Target!=4)throw new InvalidOperationException("Manual target in an excluded automatic level must still be preserved.");
         var partial=sample with{Level=55,TreeId=6423,Current=1,Active=0};RefreshState(()=>partial);
         int reachableTarget=graph.Target;PickTarget(8);
         if(graph.Target!=reachableTarget||!status.Text.Contains("sem caminho")||graph.FitPositions().Count!=47)

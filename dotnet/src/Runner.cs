@@ -35,8 +35,21 @@ internal sealed class Runner(Func<State> snapshot,Catalog catalog,Action<State> 
             await input.Delay(3000,token);
             input.Validate(window);
             State s=snapshot();if(!s.SameKey(initial))throw new InvalidOperationException("Estado mudou durante a contagem inicial; confira e inicie novamente.");
+            if(sequence!=null&&!AutomaticLevels.Includes(s.Level))
+            {
+                log.Write("level_skipped",new{s.Level,reason="multiple_of_ten"});
+                var eligible=await sequence.Next(s,0,token);
+                if(eligible==null)
+                {
+                    finalOutcome="success";finalReason="Busca automática concluída: nenhum nível elegível restante; dezenas ignoradas.";
+                    log.Write("stop",new{reason=finalReason,outcome=finalOutcome,state=s});status(finalReason);
+                    progress?.Invoke(new(0,0,0,finalOutcome,finalReason));return log.Folder;
+                }
+                s=eligible;observed(s);
+            }
+            if(sequence!=null)target=selector.Select(catalog.TreeFor(s.ItemId,s.Level));
             started=input.Now;planner=new(catalog,s,target,new RunPolicy(),input.Now-started);
-            if(sequence!=null){target=selector.Select(catalog.TreeFor(s.ItemId,s.Level));planner=new(catalog,s,target,new(),input.Now-started);selected?.Invoke(s,target);log.Write("objective_selected",new{s.Level,s.TreeId,target});}
+            if(sequence!=null){selected?.Invoke(s,target);log.Write("objective_selected",new{s.Level,s.TreeId,target});}
             LogTopology(s);
             while(true)
             {
@@ -65,7 +78,7 @@ internal sealed class Runner(Func<State> snapshot,Catalog catalog,Action<State> 
                         var next=await sequence.Next(s,target,token);
                         if(next==null)
                         {
-                            const string message="Busca automática concluída: todos os níveis disponíveis a partir do inicial foram finalizados.";
+                            const string message="Busca automática concluída: todos os níveis elegíveis a partir do inicial foram finalizados; dezenas ignoradas.";
                             finalOutcome="success";finalReason=message;
                             log.Write("stop",new{reason=message,outcome="success",state=s});status(message);
                             progress?.Invoke(new(totalAttempts+planner.Attempts,totalAdvances+planner.Advances,totalResets+planner.Resets,"success",message));break;

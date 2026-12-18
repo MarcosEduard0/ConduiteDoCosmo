@@ -79,9 +79,17 @@ internal static partial class SelfTests
     {
         bool thrown=false;try{await run();}catch(InvalidOperationException){thrown=true;}Check(thrown,name);
     }
+    static FakeAutomatic CompletedClient(Catalog catalog,int level)
+    {
+        var client=new FakeAutomatic(catalog,level);
+        int target=new HighestEligibleAttribute().Select(catalog.TreeFor(client.State.ItemId,level));
+        client.State=client.State with{Current=target,Active=target};return client;
+    }
     static async Task AutomaticTests(Catalog c)
     {
         var selector=new HighestEligibleAttribute();var tree=c.TreeFor(64111,100);
+        Check(Enumerable.Range(1,100).Where(level=>!AutomaticLevels.Includes(level)).SequenceEqual(Enumerable.Range(1,10).Select(n=>n*10)),"automatic level policy excludes exactly the tens");
+        Check(AutomaticLevels.Next(c,64111,9)==11&&AutomaticLevels.Next(c,64111,19)==21&&AutomaticLevels.Next(c,64111,99)==null,"next eligible level jumps tens and ends before 100");
         Check(selector.Select(tree)==40,"auto level100 ignores exact multiples and picks 32");
         var custom=tree with{Nodes=[new(1,0,0,0),new(2,0,1,100),new(3,0,1,99),new(4,0,1,99),new(5,0,1,99.5)],Attributes=[2,3,4,5],Paths=new(){[2]=[1,2],[3]=[1,3],[4]=[1,4],[5]=[1,5]},Edges=[(1,2),(1,3),(1,4),(1,5)]};
         Check(selector.Select(custom)==5,"fractional attributes remain eligible");
@@ -118,47 +126,50 @@ internal static partial class SelfTests
         client=new(c,90);client.State=client.State with{Current=39,Active=39};io=new();seq=new(client,c,(_,_)=>{},_=>{},()=>io.Now,t=>io.Delay(100,t));
         var next=await seq.Next(client.State,39,default);
         Check(next?.Level==91&&client.Commands.SequenceEqual(new[]{"Btn_Return","Btn_Up","Btn_91"}),"cross-page transition uses next arrow and exact level");
-        client=new(c,99);client.State=client.State with{Current=48,Active=48};io=new();seq=new(client,c,(_,_)=>{},_=>{},()=>io.Now,t=>io.Delay(100,t));
-        next=await seq.Next(client.State,48,default);
-        Check(next?.Level==100&&client.Commands.SequenceEqual(new[]{"Btn_Return","Btn_100"}),"same page transition");
+        client=CompletedClient(c,98);io=new();seq=new(client,c,(_,_)=>{},_=>{},()=>io.Now,t=>io.Delay(100,t));
+        next=await seq.Next(client.State,client.State.Active,default);
+        Check(next?.Level==99&&client.Commands.SequenceEqual(new[]{"Btn_Return","Btn_99"}),"same page transition ends before ten");
+        client=CompletedClient(c,9);io=new();seq=new(client,c,(_,_)=>{},_=>{},()=>io.Now,t=>io.Delay(100,t));
+        next=await seq.Next(client.State,client.State.Active,default);
+        Check(next?.Level==11&&client.Commands.SequenceEqual(new[]{"Btn_Return","Btn_Up","Btn_11"}),"nine goes directly to eleven without clicking ten");
         client=new(c,99);client.State=client.State with{Current=48,Active=0};io=new();seq=new(client,c,(_,_)=>{},_=>{},()=>io.Now,t=>io.Delay(100,t));
         await RejectAsync(async()=>await seq.Next(client.State,48,default),"never navigate before active target");Check(client.Commands.Count==0,"no premature return");
         client=new(c,100){IgnoreConfirmation=true};client.State=client.State with{Current=40,Active=39};io=new();seq=new(client,c,(_,_)=>{},_=>{},()=>io.Now,t=>io.Delay(100,t));
         await RejectAsync(async()=>await seq.Complete(client.State,40,default),"rejected conversion times out");
         Check(client.Commands.Count==1&&client.Confirmations==1,"conversion timeout never repeats click or Y");
-        client=new(c,99){IgnoreClicks=true};client.State=client.State with{Current=48,Active=48};io=new();seq=new(client,c,(_,_)=>{},_=>{},()=>io.Now,t=>io.Delay(100,t));
-        await RejectAsync(async()=>await seq.Next(client.State,48,default),"lost navigation times out");Check(client.Commands.Count==1,"lost navigation never resent");
+        client=CompletedClient(c,98);client.IgnoreClicks=true;io=new();seq=new(client,c,(_,_)=>{},_=>{},()=>io.Now,t=>io.Delay(100,t));
+        await RejectAsync(async()=>await seq.Next(client.State,client.State.Active,default),"lost navigation times out");Check(client.Commands.Count==1,"lost navigation never resent");
         client=new(c,100);client.State=client.State with{Current=40,Active=39};
         client.OnConfirm=()=>client.State=client.State with{Counts=new(){[62848]=1}};
         io=new();seq=new(client,c,(_,_)=>{},_=>{},()=>io.Now,t=>io.Delay(100,t));
         await RejectAsync(async()=>await seq.Complete(client.State,40,default),"conversion cannot hide unexpected debit");
         Check(!client.Commands.Contains("Btn_Return"),"unexpected debit blocks next level");
-        client=new(c,99);client.State=client.State with{Current=48,Active=48};
+        client=CompletedClient(c,98);
         client.BeforeNavigation=()=>{if(client.Commands.Contains("Btn_Return"))client.State=client.State with{ItemAddress=99};};
         io=new();seq=new(client,c,(_,_)=>{},_=>{},()=>io.Now,t=>io.Delay(100,t));
-        await RejectAsync(async()=>await seq.Next(client.State,48,default),"item replaced while waiting for map");
+        await RejectAsync(async()=>await seq.Next(client.State,client.State.Active,default),"item replaced while waiting for map");
         Check(client.Commands.SequenceEqual(new[]{"Btn_Return"}),"identity change stops subsequent navigation");
         client=new(c,100){ReadsPending=3};io=new();seq=new(client,c,(_,_)=>{},_=>{},()=>io.Now,t=>io.Delay(100,t));
         Check((await seq.Read(client.Snapshot,default)).Level==100&&client.Commands.Count==0,"transient capture waits without action");
         client=new(c,100);client.State=client.State with{Current=40,Active=39};client.BeforeClick=name=>{if(name=="Btn_Change")throw new InvalidOperationException("Uncertain transport.");};
         io=new();seq=new(client,c,(_,_)=>{},_=>{},()=>io.Now,t=>io.Delay(100,t));
         await RejectAsync(async()=>await seq.Complete(client.State,40,default),"communication failure stops");Check(client.Confirmations==0,"no Y after failed click");
-        client=new(c,99);client.State=client.State with{Current=48,Active=48};client.Unlocked=99;io=new();seq=new(client,c,(_,_)=>{},_=>{},()=>io.Now,t=>io.Delay(100,t));
-        await RejectAsync(async()=>await seq.Next(client.State,48,default),"locked level detected");Check(client.Commands.Count==0,"never upgrades item");
-        client=new(c,99);client.State=client.State with{Current=48,Active=48};io=new();seq=new(client,c,(_,_)=>{},_=>{},()=>io.Now,t=>io.Delay(100,t));
-        var original=c.Trees[6257];
+        client=CompletedClient(c,98);client.Unlocked=98;io=new();seq=new(client,c,(_,_)=>{},_=>{},()=>io.Now,t=>io.Delay(100,t));
+        await RejectAsync(async()=>await seq.Next(client.State,client.State.Active,default),"locked level detected");Check(client.Commands.Count==0,"never upgrades item");
+        client=CompletedClient(c,98);io=new();seq=new(client,c,(_,_)=>{},_=>{},()=>io.Now,t=>io.Delay(100,t));
+        var original=c.TreeFor(64111,99);
         try
         {
-            c.Trees[6257]=original with{Nodes=original.Nodes.Select(n=>n with{Value=10}).ToArray()};
-            await RejectAsync(async()=>await seq.Next(client.State,48,default),"no eligible next objective stops before navigation");
+            c.Trees[original.Id]=original with{Nodes=original.Nodes.Select(n=>n with{Value=10}).ToArray()};
+            await RejectAsync(async()=>await seq.Next(client.State,client.State.Active,default),"no eligible next objective stops before navigation");
             Check(client.Commands.Count==0,"no objective never leaves completed tree");
         }
-        finally{c.Trees[6257]=original;}
-        client=new(c,99){IgnoreClicks=true};client.State=client.State with{Current=48,Active=48};io=new();seq=new(client,c,(_,_)=>{},_=>{},()=>io.Now,t=>io.Delay(100,t));
+        finally{c.Trees[original.Id]=original;}
+        client=CompletedClient(c,98);client.IgnoreClicks=true;io=new();seq=new(client,c,(_,_)=>{},_=>{},()=>io.Now,t=>io.Delay(100,t));
         using(var stop=new CancellationTokenSource())
         {
             io.Delayed=()=>stop.Cancel();bool cancelled=false;
-            try{await seq.Next(client.State,48,stop.Token);}catch(OperationCanceledException){cancelled=true;}
+            try{await seq.Next(client.State,client.State.Active,stop.Token);}catch(OperationCanceledException){cancelled=true;}
             Check(cancelled&&client.Commands.SequenceEqual(new[]{"Btn_Return"}),"cancel during map wait never selects another level");
         }
         client=new(c,100);client.State=client.State with{Current=40,Active=39};io=new();seq=new(client,c,(_,_)=>{},_=>{},()=>io.Now,t=>io.Delay(100,t));
@@ -177,33 +188,34 @@ internal static partial class SelfTests
     }
     static async Task RunnerAutomaticTests(Catalog c)
     {
-        var client=new FakeAutomatic(c,99);client.State=client.State with{Counts=new(){[62848]=100,[62851]=20},Active=39};
+        var client=new FakeAutomatic(c,98);int initialTarget=new HighestEligibleAttribute().Select(c.TreeFor(64111,98));
+        client.State=client.State with{Counts=new(){[62848]=100,[62851]=20},Active=c.TreeFor(64111,98).Attributes.First(id=>id!=initialTarget)};
         var io=new FakeRunIO();RunProgress? final=null;var targets=new List<(int,int)>();
         var window=new WindowTarget(10,1,1,1920,1080);
         var runner=new Runner(client.Snapshot,c,_=>{},_=>{},p=>final=p,(s,id)=>targets.Add((s.Level,id)),io);
-        await runner.Run(client.State,48,[],window,default,_=>client);
-        Check(final?.Outcome=="success"&&targets.SequenceEqual(new[]{(99,48),(100,40)}),"full runner searches two levels and displays actual objectives");
-        Check(client.Commands.Count(x=>x=="Btn_Return")==1&&client.Commands.Count(x=>x=="Btn_100")==1&&client.Confirmations==1,"full runner converts old attribute before advancing");
+        await runner.Run(client.State,initialTarget,[],window,default,_=>client);
+        Check(final?.Outcome=="success"&&targets.SequenceEqual(new[]{(98,initialTarget),(99,48)}),"full runner searches two eligible levels and stops before 100");
+        Check(client.Commands.Count(x=>x=="Btn_Return")==1&&client.Commands.Count(x=>x=="Btn_99")==1&&client.Confirmations==1,"full runner converts old attribute before advancing");
         Check(final!.Advances==client.Commands.Count(x=>x=="Btn_Random")&&final.Resets==0,"aggregate counters across levels");
         Check(io.LegacyClicks==0&&io.LegacyConfirmations==0,"automatic path never uses stale calibration");
         Check(io.FocusRequests==1&&final.Outcome=="success","focus is requested once and refusal does not block background execution");
-        client=new(c,100){IgnoreClicks=true};io=new();final=null;
+        client=new(c,99){IgnoreClicks=true};io=new();final=null;
         runner=new(client.Snapshot,c,_=>{},_=>{},p=>final=p,io:io);
-        await runner.Run(client.State,40,[],window,default,_=>client);
+        await runner.Run(client.State,48,[],window,default,_=>client);
         Check(final?.Outcome=="error"&&client.Commands.SequenceEqual(new[]{"Btn_Random"}),"runner lost action stops without retry");
-        client=new(c,100){WrongBranch=true};client.State=client.State with{Counts=new(){[62848]=100,[62851]=20}};io=new();final=null;
+        client=new(c,99){WrongBranch=true};client.State=client.State with{Counts=new(){[62848]=100,[62851]=20},Active=28};io=new();final=null;
         runner=new(client.Snapshot,c,_=>{},_=>{},p=>final=p,io:io);
-        await runner.Run(client.State,40,[],window,default,_=>client);
+        await runner.Run(client.State,48,[],window,default,_=>client);
         Check(final?.Outcome=="success"&&final.Resets==1&&client.Commands.Count(x=>x=="Btn_Clear")==1&&client.Confirmations==2,"same planner resets wrong branch then converts its previous attribute");
-        client=new(c,100);io=new();final=null;
+        client=new(c,99);io=new();final=null;
         using(var stop=new CancellationTokenSource())
         {
             io.Delayed=()=>{if(io.Now>=4)stop.Cancel();};runner=new(client.Snapshot,c,_=>{},_=>{},p=>final=p,io:io);
-            await runner.Run(client.State,40,[],window,stop.Token,_=>client);
+            await runner.Run(client.State,48,[],window,stop.Token,_=>client);
             Check(final?.Outcome=="manual_stop"&&client.Commands.Count==0,"cancel during initial stability sends nothing");
         }
-        client=new(c,100);io=new();final=null;io.ValidateAction=()=>{if(io.Now>4)throw new InvalidOperationException("Disconnected.");};
-        runner=new(client.Snapshot,c,_=>{},_=>{},p=>final=p,io:io);await runner.Run(client.State,40,[],window,default,_=>client);
+        client=new(c,99);io=new();final=null;io.ValidateAction=()=>{if(io.Now>4)throw new InvalidOperationException("Disconnected.");};
+        runner=new(client.Snapshot,c,_=>{},_=>{},p=>final=p,io:io);await runner.Run(client.State,48,[],window,default,_=>client);
         Check(final?.Outcome=="error"&&client.Commands.Count==0,"disconnect stops before actions");
         client=new(c,100);client.State=client.State with{Current=1};io=new();final=null;
         runner=new(client.Snapshot,c,_=>{},_=>{},p=>final=p,io:io);await runner.Run(client.State,1,[],window,default);
@@ -214,8 +226,17 @@ internal static partial class SelfTests
         client=new(c,1);client.State=client.State with{Counts=new(){[62848]=10000,[62851]=1000}};io=new();final=null;targets=[];
         runner=new(client.Snapshot,c,_=>{},_=>{},p=>final=p,(s,id)=>targets.Add((s.Level,id)),io);
         await runner.Run(client.State,new HighestEligibleAttribute().Select(c.TreeFor(64111,1)),[],window,default,_=>client);
-        Check(final?.Outcome=="success"&&targets.Select(t=>t.Item1).SequenceEqual(Enumerable.Range(1,100)),"all 100 levels include partial topologies without skipping any level");
-        Check(client.Commands.Count(x=>x=="Btn_Return")==99&&client.Commands.Count(x=>x=="Btn_Up")==9,"100-level run confirms each return and page transition");
+        Check(final?.Outcome=="success"&&targets.Select(t=>t.Item1).SequenceEqual(Enumerable.Range(1,100).Where(AutomaticLevels.Includes)),"automatic run visits exactly the 90 eligible levels including partial topologies");
+        Check(client.Commands.Count(x=>x=="Btn_Return")==89&&client.Commands.Count(x=>x=="Btn_Up")==9,"eligible-level run confirms each return and page transition");
+        Check(!client.Commands.Any(name=>name.StartsWith("Btn_")&&int.TryParse(name[4..],out int level)&&!AutomaticLevels.Includes(level)),"no excluded level button is ever clicked");
+        foreach(int excluded in Enumerable.Range(1,10).Select(n=>n*10))
+        {
+            client=new(c,excluded);client.State=client.State with{Counts=new(){[62848]=0,[62851]=0}};io=new();final=null;targets=[];
+            runner=new(client.Snapshot,c,_=>{},_=>{},p=>final=p,(s,id)=>targets.Add((s.Level,id)),io);
+            await runner.Run(client.State,0,[],window,default,_=>client);
+            Check(!client.Commands.Any(name=>name is "Btn_Random" or "Btn_Clear" or "Btn_Change")&&client.Confirmations==0,"excluded start never consumes resources "+excluded);
+            Check(excluded==100?final?.Outcome=="success"&&client.Commands.Count==0:final?.Outcome=="resources"&&targets.Single().Item1==excluded+1,"excluded start skips to next eligible or ends at 100 "+excluded);
+        }
     }
     static void AutomaticReaderTests(Catalog c)
     {

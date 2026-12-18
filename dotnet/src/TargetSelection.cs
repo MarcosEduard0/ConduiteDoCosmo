@@ -1,5 +1,12 @@
 namespace Conduite;
 
+internal static class AutomaticLevels
+{
+    public static bool Includes(int level)=>level>0&&level%10!=0;
+    public static int? Next(Catalog catalog,int item,int after)=>catalog.Configs[catalog.Items[item].Config].Keys
+        .Where(level=>level>after&&Includes(level)).Order().Select(level=>(int?)level).FirstOrDefault();
+}
+
 internal interface IObjectiveSelector
 {
     int Select(Tree tree);

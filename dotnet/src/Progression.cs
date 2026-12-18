@@ -43,6 +43,12 @@ internal sealed class Progression(IAutomaticClient client,Catalog catalog,Action
     readonly Func<double> now=clock??(()=>Stopwatch.GetTimestamp()/(double)Stopwatch.Frequency);
     readonly Func<CancellationToken,Task> pause=delay??(t=>Task.Delay(100,t));
     const double Timeout=15;
+    async Task NavigationDelay(CancellationToken token)
+    {
+        log("navigation_delay",new{milliseconds=1000});
+        double until=now()+1;
+        while(now()<until){token.ThrowIfCancellationRequested();await pause(token);}
+    }
     public string? PendingStep {get;private set;}
     public async Task<T> Read<T>(Func<T> read,CancellationToken token)
     {
@@ -169,18 +175,23 @@ internal sealed class Progression(IAutomaticClient client,Catalog catalog,Action
     }
     public async Task<State?> Next(State completed,int target,CancellationToken token)
     {
-        if(completed.Active!=target)throw new InvalidOperationException("Não é permitido sair de uma árvore sem confirmar seu atributo alvo.");
+        if(AutomaticLevels.Includes(completed.Level)&&completed.Active!=target)throw new InvalidOperationException("Não é permitido sair de uma árvore sem confirmar seu atributo alvo.");
         var before=await Read(()=>TreeView(completed),token);
-        var levels=catalog.Configs[catalog.Items[completed.ItemId].Config];int next=completed.Level+1;
-        if(next>levels.Keys.Max())return null;
+        int? selected=AutomaticLevels.Next(catalog,completed.ItemId,completed.Level);
+        var levels=catalog.Configs[catalog.Items[completed.ItemId].Config];
+        int[] skipped=levels.Keys.Where(level=>level>completed.Level&&level<(selected??int.MaxValue)&&!AutomaticLevels.Includes(level)).Order().ToArray();
+        if(skipped.Length>0)log("levels_skipped",new{levels=skipped});
+        if(selected==null)return null;
+        int next=selected.Value;
         if(next>before.Unlocked)throw new InvalidOperationException($"Nível {next} ainda não liberado no item; progressão encerrada.");
         // Validar seleção/topologia antes de sair da árvore atual.
         try { selector.Select(catalog.TreeFor(completed.ItemId,next)); }
         catch(InvalidOperationException e){throw new InvalidOperationException($"Nível {next}: "+e.Message,e);}
-        status($"Nível {completed.Level} concluído. Abrindo nível {next}.");
+        status(AutomaticLevels.Includes(completed.Level)?$"Nível {completed.Level} concluído. Abrindo nível {next}.":$"Nível {completed.Level} ignorado. Abrindo nível {next}.");
         await Click(before,"Btn_Return",token);
         var view=await WaitView(before,v=>v.Phase==1,"retorno ao mapa",token,
             allowed:v=>v.Page==before.Page&&(v.Phase==1||v.Phase==2&&v.Level==completed.Level));
+        await NavigationDelay(token);
         int page=(next-1)/10+1;
         while(view.Page!=page)
         {
@@ -189,6 +200,7 @@ internal sealed class Progression(IAutomaticClient client,Catalog catalog,Action
             int oldPage=view.Page;
             view=await WaitView(view,v=>v.Phase==1&&v.Page==expectedPage,"mudança de página",token,
                 allowed:v=>v.Phase==1&&(v.Page==oldPage||v.Page==expectedPage));
+            await NavigationDelay(token);
         }
         await Click(view,"Btn_"+next,token);
         var opened=await WaitView(view,v=>v.Phase==2&&v.Level==next,"abertura do nível "+next,token,

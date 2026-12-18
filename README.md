@@ -10,6 +10,8 @@ Workspace da aplicação Windows e da investigação do cliente Perfect World. A
 
 ## Aplicação atual
 
+**Atualização 0.7.3:** a busca automática pula os níveis múltiplos de 10 (10 a 100) e termina em 99, preservando a espera de 1 segundo entre telas. O modo manual continua permitindo todas as árvores.
+
 **Atualização 0.7.1:** corrigido o reconhecimento da pergunta de Separar Almas, com um Y validado no jogo. Iniciar solicita foco uma vez; o funcionamento em segundo plano permanece. [Detalhes e teste real](docs/CORRECAO_CONFIRMACAO_071.md).
 
 A versão **0.7.0** acrescenta **Busca automática entre níveis**: com o item nível 100, percorre da árvore aberta até a 100, seleciona o maior atributo não múltiplo exato de 10 e confirma a ativação antes de navegar. Não exige calibração no modo automático. Desmarcado, preserva o modo manual. Veja o [diagnóstico e a validação](docs/PROGRESSAO_AUTOMATICA.md); o novo fluxo completo foi testado em simulação e ainda precisa ser exercitado no jogo.

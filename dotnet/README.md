@@ -1,8 +1,10 @@
-# Conduíte do Cosmo — C# / .NET 0.7.1
+# Conduíte do Cosmo — C# / .NET 0.7.3
+
+**Regra atual 0.7.3:** Busca automática entre níveis pula as árvores 10, 20, 30, 40, 50, 60, 70, 80, 90 e 100. A sequência inclui 9→11 e termina em 99. Se a árvore aberta ao iniciar for uma dezena, ela é ignorada sem gastar itens; no nível 100, encerra sem ações. O modo manual continua permitindo essas árvores. A espera de 1 segundo entre telas permanece.
 
 **Correção 0.7.1:** a pergunta real de Separar Almas agora é reconhecida pelo template CDlgBase/MsgBox_ e seu callback. Um único Y autorizado confirmou nó 5→1 e um Elixir debitado, com Panaceias e atributo preservados. Ao clicar em Iniciar, o programa solicita foco para o jogo uma vez; você pode usar outra janela depois, pois o foco não é exigido durante a execução. [Diagnóstico e teste real](../docs/CORRECAO_CONFIRMACAO_071.md).
 
-**Busca automática entre níveis:** considerando o item no nível 100 e todas as árvores liberadas, abra a árvore em que deseja começar, conecte, marque o checkbox e clique em Iniciar. O programa escolhe o maior atributo cujo valor não seja múltiplo exato de 10, confirma a ativação (incluindo Conversão de Alma quando necessária) e segue em ordem até a árvore 100. Para percorrer desde o início, abra a árvore 1. Não precisa calibrar os botões nesse modo. F9/Parar interrompe em qualquer etapa. Abrir a aplicação ou marcar o checkbox apenas seleciona o alvo; não consome itens.
+**Busca automática entre níveis:** considerando o item no nível 100 e todas as árvores liberadas, abra a árvore em que deseja começar, conecte, marque o checkbox e clique em Iniciar. O programa escolhe o maior atributo cujo valor não seja múltiplo exato de 10, confirma a ativação (incluindo Conversão de Alma quando necessária) e segue em ordem pelos níveis elegíveis até a árvore 99, pulando as dezenas. Para percorrer desde o início, abra a árvore 1. Não precisa calibrar os botões nesse modo. F9/Parar interrompe em qualquer etapa. Abrir a aplicação ou marcar o checkbox apenas seleciona o alvo; não consome itens.
 
 Com o checkbox desmarcado, permanecem calibração, seleção manual pelo dropdown/grafo e Conversão de Alma manual. Ao desmarcar na mesma árvore, o alvo manual anterior é restaurado. O checkbox começa desmarcado a cada abertura.
 
