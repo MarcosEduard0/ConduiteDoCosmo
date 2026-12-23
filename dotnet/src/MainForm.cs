@@ -24,6 +24,10 @@ internal sealed class MainForm : Form
     readonly Button start = new ModernButton() { Text = "INICIAR — consome itens", AutoSize = true };
     readonly Button stop = new ModernButton() { Text = "■  Parar · F9", Enabled = false };
     readonly Button connect = new ModernButton() { Text = "Conectar / reconectar", AutoSize = true };
+    readonly Button updateButton = new ModernButton() { Text = "↻  Atualizações", Width = 148, Height = 34, Margin = new(8, 8, 0, 0), Font = new("Segoe UI", 9, FontStyle.Bold) };
+    [System.ComponentModel.DesignerSerializationVisibility(System.ComponentModel.DesignerSerializationVisibility.Hidden)]
+    public bool CheckUpdatesOnStartup { get; set; } = true;
+    bool checkingUpdates;
     readonly Dictionary<ActionKind, Calibration> calibration = [];
     readonly Dictionary<ActionKind, Label> calibrationLabels = [];
     readonly List<Control> locked = [];
@@ -43,15 +47,19 @@ internal sealed class MainForm : Form
         {
             Icon = new Icon(iconStream);
         }
-        Text = "Conduíte do Cosmo — .NET 0.7.3"; ClientSize = new(1440, 950); MinimumSize = new(1180, 850);
+        Text = $"Conduíte do Cosmo — .NET {Updater.CurrentVersionText}"; ClientSize = new(1440, 950); MinimumSize = new(1180, 850);
         AutoScaleMode = AutoScaleMode.Dpi; Font = new("Segoe UI", 10); StartPosition = FormStartPosition.CenterScreen;
         BackColor = VisualTheme.Background; ForeColor = VisualTheme.Text;
         graph = new(catalog) { Dock = DockStyle.Fill }; graph.Picked += PickTarget;
         var shell = new TableLayoutPanel() { Dock = DockStyle.Fill, Padding = new(18, 10, 18, 8), ColumnCount = 1, RowCount = 3 };
         shell.RowStyles.Add(new(SizeType.Absolute, 54)); shell.RowStyles.Add(new(SizeType.Percent, 100)); shell.RowStyles.Add(new(SizeType.Absolute, 34)); Controls.Add(shell);
+        var headerBar = new TableLayoutPanel() { Dock = DockStyle.Fill, ColumnCount = 2, RowCount = 1, Margin = new(0) };
+        headerBar.ColumnStyles.Add(new(SizeType.Percent, 100)); headerBar.ColumnStyles.Add(new(SizeType.AutoSize));
         var heading = new Label() { Text = "◈  Conduíte do Cosmo", Font = new("Segoe UI", 21, FontStyle.Bold), AutoSize = true, ForeColor = VisualTheme.Text };
-        var header = new FlowLayoutPanel() { Dock = DockStyle.Fill, WrapContents = false }; header.Controls.Add(heading);
-        header.Controls.Add(new Label() { Text = ".NET 0.7.3", AutoSize = true, ForeColor = VisualTheme.Muted, Margin = new(14, 15, 0, 0) }); shell.Controls.Add(header, 0, 0);
+        var header = new FlowLayoutPanel() { Dock = DockStyle.Fill, WrapContents = false, Margin = new(0) }; header.Controls.Add(heading);
+        header.Controls.Add(new Label() { Text = $".NET {Updater.CurrentVersionText}", AutoSize = true, ForeColor = VisualTheme.Muted, Margin = new(14, 15, 0, 0) });
+        updateButton.Click += async (_, _) => await CheckForUpdatesAsync(manual: true);
+        headerBar.Controls.Add(header, 0, 0); headerBar.Controls.Add(updateButton, 1, 0); shell.Controls.Add(headerBar, 0, 0);
         var columns = new TableLayoutPanel() { Dock = DockStyle.Fill, ColumnCount = 2, RowCount = 1, Margin = new(0) }; columns.ColumnStyles.Add(new(SizeType.Percent, 63)); columns.ColumnStyles.Add(new(SizeType.Percent, 37)); shell.Controls.Add(columns, 0, 1);
         var left = new TableLayoutPanel() { Dock = DockStyle.Fill, ColumnCount = 1, RowCount = 2, Margin = new(0, 0, 14, 0) }; left.RowStyles.Add(new(SizeType.Percent, 100)); left.RowStyles.Add(new(SizeType.Absolute, 178)); columns.Controls.Add(left, 0, 0);
         var graphCard = new Card("◈  Árvore do Conduíte") { Dock = DockStyle.Fill }; left.Controls.Add(graphCard, 0, 0);
@@ -109,7 +117,12 @@ internal sealed class MainForm : Form
         status.Dock = DockStyle.Fill; status.AutoSize = false; status.Font = new("Segoe UI", 9); status.ForeColor = VisualTheme.Text; executionGrid.Controls.Add(status, 0, 3);
         var tips = AddCard("ⓘ  Dicas", 184); tips.Margin = new(0); var instructions = new Label() { Dock = DockStyle.Fill, Font = new("Segoe UI", 9), ForeColor = VisualTheme.Muted, Text = "• Manual: calibre cada botão com Ctrl+A.\n• Grafo: escolha o nó onde deseja parar.\n• Lista: escolha o atributo desejado.\n• Automático: pula dezenas e termina no 99.\n• Iniciar consome itens; F9 interrompe.\n• Conversão manual só no modo manual." }; tips.Controls.Add(instructions);
         var footer = new Panel() { Dock = DockStyle.Fill, BackColor = VisualTheme.Background }; footerState.Text = "● Desconectado"; footerState.ForeColor = VisualTheme.Red; footerState.Location = new(0, 9); footer.Controls.Add(footerState); shell.Controls.Add(footer, 0, 2);
-        Shown += (_, _) => { ResizeCards(); VisualTheme.DarkTitle(Handle); };
+        Shown += (_, _) =>
+        {
+            ResizeCards();
+            VisualTheme.DarkTitle(Handle);
+            if (CheckUpdatesOnStartup) _ = CheckForUpdatesAsync(manual: false);
+        };
         needsTree.AddRange([targets, start]); ShowUnavailable("Conecte ao jogo e abra o Conduíte para visualizar uma árvore.");
         timer.Tick += (_, _) => Tick(); timer.Start(); RefreshProcesses(); Status("Somente monitoramento. Conecte ao jogo; abrir não inicia tentativas.");
         FormClosing += (_, e) =>
@@ -125,6 +138,176 @@ internal sealed class MainForm : Form
         stop.Enabled = value && Running;
         targets.Enabled = !value && state != null && !automaticLevels.Checked;
         graph.CanPick = !value && state != null && !automaticLevels.Checked;
+        updateButton.Enabled = !value && !checkingUpdates;
+    }
+    async Task CheckForUpdatesAsync(bool manual)
+    {
+        if (checkingUpdates || Running || Calibrating || IsDisposed) return;
+        checkingUpdates = true;
+        updateButton.Enabled = false;
+        updateButton.Text = "Verificando...";
+        try
+        {
+            using var cts = new CancellationTokenSource(TimeSpan.FromSeconds(15));
+            var result = await Updater.CheckAsync(cts.Token);
+            if (IsDisposed || closing) return;
+            if (!result.UpdateAvailable || result.Update == null)
+            {
+                if (manual)
+                {
+                    Log($"Aplicativo atualizado (versão {Updater.CurrentVersionText}).", VisualTheme.Green);
+                    MessageBox.Show(this, $"Você já está na versão mais recente ({Updater.CurrentVersionText}).", "Atualizações", MessageBoxButtons.OK, MessageBoxIcon.Information);
+                }
+                return;
+            }
+            if (Running || Calibrating) return;
+            var update = result.Update;
+            string remoteText = Updater.FormatVersion(update.Version);
+            Log($"Nova versão disponível: {remoteText} (atual: {Updater.CurrentVersionText}).", VisualTheme.Cyan);
+
+            string? processPath = Environment.ProcessPath;
+            if (!Updater.CanSelfUpdate(processPath))
+            {
+                if (manual)
+                {
+                    var open = MessageBox.Show(
+                        this,
+                        $"Nova versão disponível: {remoteText} (atual: {Updater.CurrentVersionText}).\n\nA atualização automática funciona apenas no executável único (Release).\nDeseja abrir a página da release no navegador?",
+                        "Atualização disponível",
+                        MessageBoxButtons.YesNo,
+                        MessageBoxIcon.Information);
+                    if (open == DialogResult.Yes)
+                        Process.Start(new ProcessStartInfo(update.ReleaseUrl) { UseShellExecute = true });
+                }
+                return;
+            }
+
+            string sizeText = update.Size > 0 ? $" (~{update.Size / (1024d * 1024d):F1} MB)" : "";
+            string notesBlock = string.IsNullOrWhiteSpace(update.Notes) ? "" : $"\n\nNovidades:\n{update.Notes}";
+            var answer = MessageBox.Show(
+                this,
+                $"Nova versão disponível: {remoteText} (atual: {Updater.CurrentVersionText}){sizeText}.\n\nDeseja baixar e instalar agora? O aplicativo será fechado e reaberto automaticamente.{notesBlock}",
+                "Atualização disponível",
+                MessageBoxButtons.YesNo,
+                MessageBoxIcon.Information);
+            if (answer != DialogResult.Yes || Running || Calibrating || IsDisposed) return;
+
+            string stagedPath = processPath! + ".new";
+            if (!await DownloadUpdateWithDialogAsync(update, stagedPath)) return;
+            Updater.ApplyAndRestart(processPath!, stagedPath);
+            Log($"Reiniciando para aplicar a versão {remoteText}...", VisualTheme.Green);
+            Close();
+        }
+        catch (Exception e)
+        {
+            if (manual && !IsDisposed)
+            {
+                Log("Falha ao atualizar: " + e.Message, VisualTheme.Red);
+                MessageBox.Show(this, e.Message, "Atualização", MessageBoxButtons.OK, MessageBoxIcon.Warning);
+            }
+        }
+        finally
+        {
+            checkingUpdates = false;
+            if (!IsDisposed)
+            {
+                updateButton.Text = "↻  Atualizações";
+                updateButton.Enabled = !Running && !Calibrating;
+            }
+        }
+    }
+    async Task<bool> DownloadUpdateWithDialogAsync(UpdateInfo update, string stagedPath)
+    {
+        using var cts = new CancellationTokenSource();
+        using var dialog = new Form
+        {
+            Text = $"Baixando versão {Updater.FormatVersion(update.Version)}",
+            ClientSize = new(440, 148),
+            FormBorderStyle = FormBorderStyle.FixedDialog,
+            MaximizeBox = false,
+            MinimizeBox = false,
+            StartPosition = FormStartPosition.CenterParent,
+            BackColor = VisualTheme.Background,
+            ForeColor = VisualTheme.Text,
+            Font = new("Segoe UI", 9.5f),
+            Icon = Icon
+        };
+        var label = new Label
+        {
+            Text = "Conectando ao GitHub Releases...",
+            Location = new(18, 18),
+            Size = new(404, 24),
+            ForeColor = VisualTheme.Text
+        };
+        var bar = new ProgressBar
+        {
+            Location = new(18, 50),
+            Size = new(404, 24),
+            Style = ProgressBarStyle.Marquee
+        };
+        var cancel = new ModernButton
+        {
+            Text = "Cancelar",
+            Size = new(110, 34),
+            Location = new(312, 96)
+        };
+        cancel.Click += (_, _) => { cancel.Enabled = false; cts.Cancel(); };
+        dialog.FormClosing += (_, e) => { if (!cts.IsCancellationRequested && e.CloseReason == CloseReason.UserClosing) cts.Cancel(); };
+        dialog.Controls.AddRange([label, bar, cancel]);
+
+        var progress = new Progress<(long BytesRead, long? TotalBytes)>(p =>
+        {
+            if (dialog.IsDisposed) return;
+            double mbRead = p.BytesRead / (1024d * 1024d);
+            if (p.TotalBytes is > 0)
+            {
+                if (bar.Style != ProgressBarStyle.Continuous) bar.Style = ProgressBarStyle.Continuous;
+                int percent = (int)Math.Clamp(p.BytesRead * 100 / p.TotalBytes.Value, 0, 100);
+                bar.Value = percent;
+                label.Text = $"Baixando: {mbRead:F1} / {p.TotalBytes.Value / (1024d * 1024d):F1} MB ({percent}%)";
+            }
+            else
+            {
+                label.Text = $"Baixando: {mbRead:F1} MB...";
+            }
+        });
+
+        Exception? downloadError = null;
+        bool cancelled = false;
+        dialog.Shown += async (_, _) =>
+        {
+            VisualTheme.DarkTitle(dialog.Handle);
+            try
+            {
+                await Updater.DownloadAndVerifyAsync(update, stagedPath, progress, cts.Token);
+                if (!dialog.IsDisposed)
+                {
+                    label.Text = "Integridade SHA-256 verificada. Aplicando...";
+                    dialog.DialogResult = DialogResult.OK;
+                    dialog.Close();
+                }
+            }
+            catch (OperationCanceledException)
+            {
+                cancelled = true;
+                if (!dialog.IsDisposed) { dialog.DialogResult = DialogResult.Cancel; dialog.Close(); }
+            }
+            catch (Exception ex)
+            {
+                downloadError = ex;
+                if (!dialog.IsDisposed) { dialog.DialogResult = DialogResult.Abort; dialog.Close(); }
+            }
+        };
+
+        var result = dialog.ShowDialog(this);
+        if (result == DialogResult.OK) return true;
+        if (cancelled)
+        {
+            Status("Atualização cancelada.");
+            Log("Atualização cancelada pelo usuário.", VisualTheme.Muted);
+            return false;
+        }
+        throw downloadError ?? new InvalidOperationException("Falha no download da atualização.");
     }
     void ShowUnavailable(string message)
     {

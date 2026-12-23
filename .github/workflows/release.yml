@@ -1,0 +1,85 @@
+name: Release Executavel
+
+on:
+  push:
+    tags:
+      - 'v*'
+  workflow_dispatch:
+    inputs:
+      tag:
+        description: 'Tag da release (ex.: v0.7.4)'
+        required: true
+        type: string
+
+permissions:
+  contents: write
+
+jobs:
+  release:
+    runs-on: windows-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Setup .NET 10
+        uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: '10.0.x'
+
+      - name: Validar versao da tag
+        id: version
+        shell: pwsh
+        env:
+          EVENT_NAME: ${{ github.event_name }}
+          INPUT_TAG: ${{ inputs.tag }}
+          REF_NAME: ${{ github.ref_name }}
+        run: |
+          $tag = if ($env:EVENT_NAME -eq 'workflow_dispatch') { $env:INPUT_TAG } else { $env:REF_NAME }
+          if ($tag -notmatch '^v(\d+)\.(\d+)\.(\d+)(\.\d+)?$') {
+            throw "Tag invalida '$tag'. Use o formato vX.Y.Z (ex.: v0.7.4)."
+          }
+          $version = $tag.Substring(1)
+          [xml]$csproj = Get-Content 'dotnet/src/ConduiteDoCosmo.csproj'
+          $csprojVersion = $csproj.Project.PropertyGroup.Version | Where-Object { $_ } | Select-Object -First 1
+          if ($csprojVersion -and $csprojVersion -ne $version) {
+            Write-Host "::warning::Versao no .csproj ($csprojVersion) difere da tag ($version). O executavel sera publicado como $version."
+          }
+          "tag=$tag" | Out-File -FilePath $env:GITHUB_OUTPUT -Append -Encoding utf8
+          "version=$version" | Out-File -FilePath $env:GITHUB_OUTPUT -Append -Encoding utf8
+
+      - name: Build Release
+        shell: pwsh
+        run: dotnet build dotnet/src/ConduiteDoCosmo.sln -c Release -p:Version=${{ steps.version.outputs.version }}
+
+      - name: Self-test
+        shell: pwsh
+        run: dotnet dotnet/src/bin/Release/net10.0-windows/win-x64/ConduiteDoCosmo.dll --self-test
+
+      - name: Publicar executavel unico
+        shell: pwsh
+        run: dotnet publish dotnet/src/ConduiteDoCosmo.csproj -c Release -p:Version=${{ steps.version.outputs.version }} -o release_out
+
+      - name: Gerar SHA-256
+        shell: pwsh
+        run: |
+          $exe = Join-Path $PWD 'release_out/ConduiteDoCosmo.exe'
+          if (-not (Test-Path -LiteralPath $exe)) { throw "Executavel nao encontrado em $exe." }
+          $hash = (Get-FileHash -LiteralPath $exe -Algorithm SHA256).Hash.ToLowerInvariant()
+          $outFile = Join-Path $PWD 'release_out/ConduiteDoCosmo.exe.sha256'
+          [System.IO.File]::WriteAllText($outFile, "$hash  ConduiteDoCosmo.exe`n", (New-Object System.Text.UTF8Encoding($false)))
+          Write-Host "SHA-256: $hash"
+
+      - name: Publicar GitHub Release
+        shell: pwsh
+        env:
+          GH_TOKEN: ${{ github.token }}
+          RELEASE_TAG: ${{ steps.version.outputs.tag }}
+        run: |
+          $tag = $env:RELEASE_TAG
+          $assets = @('release_out/ConduiteDoCosmo.exe', 'release_out/ConduiteDoCosmo.exe.sha256')
+          gh release view $tag *> $null
+          if ($LASTEXITCODE -eq 0) {
+            gh release upload $tag @assets --clobber
+          } else {
+            gh release create $tag @assets --title "Conduite do Cosmo $tag" --generate-notes
+          }

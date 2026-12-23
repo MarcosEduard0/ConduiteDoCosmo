@@ -80,6 +80,16 @@ O empacotamento ocorre em **Publicar**, pelo comando acima ou pelo Visual Studio
 
 Para compartilhar, envie apenas `aplicativo/ConduiteDoCosmo.exe` (cerca de 119 MiB). Não precisa enviar DLLs, JSONs, PDB ou logs. O Windows continua necessário e o cliente do jogo deve ser compatível. O runtime extrai internamente as bibliotecas nativas no diretório temporário do usuário; os logs da aplicação continuam sendo criados ao lado do executável durante a execução.
 
+### Atualização automática via GitHub Releases
+
+O aplicativo lê sua versão do assembly (definida por `<Version>` em `src/ConduiteDoCosmo.csproj`) e consulta a última release pública em `https://github.com/MarcosEduard0/ConduiteDoCosmo/releases/latest` ao abrir ou pelo botão **Atualizações** no cabeçalho. Nenhum pacote NuGet externo é usado.
+
+- Não verifica nem interrompe durante calibração ou execução.
+- Aceita somente URLs HTTPS de `github.com` / `*.githubusercontent.com` e valida o SHA-256 (via `digest` da API do GitHub ou `ConduiteDoCosmo.exe.sha256`) antes de aplicar.
+- No executável único (Release), baixa `ConduiteDoCosmo.exe.new`, aguarda o encerramento do processo atual, substitui o `.exe` preservando a pasta `logs/` e reabre o aplicativo automaticamente via script PowerShell temporário.
+- Em builds de desenvolvimento (`ConduiteDoCosmo.dll` presente ao lado do executável), apenas avisa e oferece abrir a página da release no navegador.
+- Para publicar uma nova versão automaticamente pelo workflow `.github/workflows/release.yml`: atualize `<Version>` no `.csproj`, faça commit, crie a tag `vX.Y.Z` e execute `git push origin vX.Y.Z`. O GitHub Actions compila em Release, executa `--self-test`, gera o SHA-256 e publica `ConduiteDoCosmo.exe` e `ConduiteDoCosmo.exe.sha256` na Release.
+
 Validação em 14/12/2026: o executável publicado foi copiado sozinho para uma pasta separada; passaram as 1.582 verificações e o teste de interface com estados simulados, sem comandos no jogo. As propriedades de Debug foram conferidas e não habilitam arquivo único nem runtime autocontido.
 
 ## Validação em 11/12/2026

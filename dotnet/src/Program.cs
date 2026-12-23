@@ -43,15 +43,23 @@ internal static class Program
                 Console.WriteLine(JsonSerializer.Serialize(new{module=reader.ModulePath,image_base=$"0x{reader.Base:X}",state=reader.Snapshot()},new JsonSerializerOptions(EventLog.Json){WriteIndented=true}));return 0;
             }
             ApplicationConfiguration.Initialize();using var form=new MainForm();Exception? smokeError=null;
-            if(args.Length>1&&args[0]=="--ui-state-test")form.Shown+=(_,_)=>
+            if(args.Length>1&&args[0]=="--ui-state-test")
             {
-                try{form.UnavailableStateTest(args[1]);}catch(Exception e){smokeError=e;}finally{form.Close();}
-            };
-            if(args.Length>1&&args[0]=="--smoke")form.Shown+=async (_,_)=>
+                form.CheckUpdatesOnStartup=false;
+                form.Shown+=(_,_)=>
+                {
+                    try{form.UnavailableStateTest(args[1]);}catch(Exception e){smokeError=e;}finally{form.Close();}
+                };
+            }
+            if(args.Length>1&&args[0]=="--smoke")
             {
-                await Task.Delay(1200);
-                try{form.Smoke(args[1]);}catch(Exception e){smokeError=e;}finally{form.Close();}
-            };
+                form.CheckUpdatesOnStartup=false;
+                form.Shown+=async (_,_)=>
+                {
+                    await Task.Delay(1200);
+                    try{form.Smoke(args[1]);}catch(Exception e){smokeError=e;}finally{form.Close();}
+                };
+            }
             Application.Run(form);if(smokeError!=null)throw smokeError;return 0;
         }
         catch(Exception e)

@@ -55,7 +55,7 @@ internal static partial class SelfTests
             int id=TargetSelection.Maximum(tree);var leaf=tree.Nodes.Single(n=>n.Id==id);
             Check(tree.Leaves.Contains(id)&&tree.Nodes.Where(n=>tree.Leaves.Contains(n.Id)).All(n=>n.Value<=leaf.Value),"default is actual maximum leaf "+tree.Id);
         }
-        BranchTests(c);ReaderTests(c);CharacterNameTests(c);CalibrationTests();LongRun(c,180,200);LongRun(c,1000,120);
+        BranchTests(c);ReaderTests(c);CharacterNameTests(c);CalibrationTests();UpdaterTests();LongRun(c,180,200);LongRun(c,1000,120);
         AutomaticTests(c).GetAwaiter().GetResult();AutomaticReaderTests(c);
         var cases=Assets.Load("planner_parity.json").EnumerateArray().ToArray();
         foreach(var row in cases)
