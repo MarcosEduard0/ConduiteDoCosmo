@@ -24,6 +24,7 @@ internal sealed class MainForm : Form
     readonly Button start = new ModernButton() { Text = "INICIAR — consome itens", AutoSize = true };
     readonly Button stop = new ModernButton() { Text = "■  Parar · F9", Enabled = false };
     readonly Button connect = new ModernButton() { Text = "Conectar / reconectar", AutoSize = true };
+    readonly ToolTip processToolTip = new();
     readonly Button updateButton = new ModernButton() { Text = "↻  Atualizações", Width = 148, Height = 34, Margin = new(8, 8, 0, 0), Font = new("Segoe UI", 9, FontStyle.Bold) };
     [System.ComponentModel.DesignerSerializationVisibility(System.ComponentModel.DesignerSerializationVisibility.Hidden)]
     public bool CheckUpdatesOnStartup { get; set; } = true;
@@ -78,7 +79,8 @@ internal sealed class MainForm : Form
         right.Resize += (_, _) => ResizeCards();
         var connection = AddCard("▣  Processo e conexão", 136);
         var connections = new TableLayoutPanel() { Dock = DockStyle.Fill, ColumnCount = 3, RowCount = 3, Margin = new(0), BackColor = VisualTheme.Panel }; connections.ColumnStyles.Add(new(SizeType.Percent, 100)); connections.ColumnStyles.Add(new(SizeType.Absolute, 8)); connections.ColumnStyles.Add(new(SizeType.Absolute, 46)); connections.RowStyles.Add(new(SizeType.Absolute, 36)); connections.RowStyles.Add(new(SizeType.Absolute, 8)); connections.RowStyles.Add(new(SizeType.Percent, 100)); connection.Controls.Add(connections);
-        processes.Dock = DockStyle.Fill; var refresh = new ModernButton() { Text = "⟳", Dock = DockStyle.Fill, Font = new("Segoe UI Symbol", 15), Padding = new(0), TextAlign = ContentAlignment.MiddleCenter }; refresh.Click += (_, _) => RefreshProcesses(); connect.Click += (_, _) => Connect();
+        processes.Dock = DockStyle.Fill; var refresh = new IconButton() { Name = "refreshClients", Glyph = ButtonIcon.RefreshCw, AccessibleName = "Atualizar clientes", Dock = DockStyle.Fill, Padding = new(0) }; refresh.Click += (_, _) => RefreshProcesses(); connect.Click += (_, _) => Connect();
+        processToolTip.SetToolTip(refresh, "Atualizar clientes");
         connections.Controls.Add(processes, 0, 0); connections.Controls.Add(refresh, 2, 0);
         var connectionRow = new TableLayoutPanel() { Dock = DockStyle.Fill, ColumnCount = 2, RowCount = 1, Margin = new(0), BackColor = VisualTheme.Panel }; connectionRow.ColumnStyles.Add(new(SizeType.Percent, 45)); connectionRow.ColumnStyles.Add(new(SizeType.Percent, 55)); connectionRow.RowStyles.Add(new(SizeType.Percent, 100));
         connectionBadge.AutoSize = false; connectionBadge.Dock = DockStyle.Fill; connectionBadge.TextAlign = ContentAlignment.MiddleLeft; connectionBadge.ForeColor = VisualTheme.Red; connectionBadge.Text = "● Desconectado"; connectionBadge.Font = new("Segoe UI", 9); connectionRow.Controls.Add(connectionBadge, 0, 0); connect.AutoSize = false; connect.Dock = DockStyle.Fill; connect.Text = "Conectar / reconectar"; connect.Font = new("Segoe UI", 9); connectionRow.Controls.Add(connect, 1, 0); connections.Controls.Add(connectionRow, 0, 2); connections.SetColumnSpan(connectionRow, 3); locked.AddRange([processes, refresh, connect]);
@@ -131,6 +133,12 @@ internal sealed class MainForm : Form
             else { CancelCalibration(); timer.Stop(); reader?.Dispose(); }
         };
     }
+    protected override void Dispose(bool disposing)
+    {
+        if (disposing) processToolTip.Dispose();
+        base.Dispose(disposing);
+    }
+
     void SetLocked(bool value)
     {
         foreach (var c in locked) c.Enabled = !value;

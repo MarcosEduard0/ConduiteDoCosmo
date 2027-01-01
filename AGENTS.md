@@ -4,11 +4,20 @@ Leia explicitamente o [AGENTS.md central](<../../AGENTS.md>) antes de alterar es
 
 Este workspace contém a aplicação e as evidências de investigação do cliente Perfect World. A aplicação mantida usa C#/.NET 10, WinForms, Windows x64 e não depende de pacotes NuGet externos. O Conduíte é um caso já estudado; outras funcionalidades exigem suas próprias evidências, conforme o central e a skill `automacao-windows-ghidra`.
 
+Continuidade: [handoff.md](handoff.md). As seções históricas desse documento
+registram estados anteriores; consulte a atualização mais recente primeiro.
+
 ## Arquitetura e compilação
 
 Em `dotnet/src/`, `Domain.cs` contém catálogo/estado/planejador; `TreeTopology.cs` reconstrói alcance pela raiz; `TargetSelection.cs` concentra estratégias; `Reader.cs`/`NavigationReader.cs` validam/lêem cliente, controles e perguntas; `Progression.cs` coordena conversão/navegação e contém o adaptador de controles; `Native.cs` encapsula APIs Windows; `RunIO.cs` permite exercitar o executor sem jogo; `CalibrationSession.cs` controla Ctrl+A; `MainForm.cs` implementa a UI; `Runner.cs` compartilha busca/log/cancelamento entre modos. Preserve essa divisão e as convenções C# existentes.
 
 Na lista de Processo e conexão, mostrar somente o nick quando disponível, senão `PID <número>`. `CharacterNames.cs` e `Reader.TryReadCharacterName` adaptam a leitura delimitada do RemontarPT ao perfil validado do Conduíte, sem depender da janela do item nem de uma PT. Preservar seleção por PID/horário de criação, nunca pelo nick. A leitura foi confirmada no cliente beta em 14/12/2026; nomes inválidos e leituras inconsistentes usam fallback. Detalhes e limites em `dotnet/README.md`.
+
+Atualizar clientes usa `IconButton`/`VectorIcons`, padrão reutilizado do
+Presentes: `ButtonIcon.RefreshCw`, 18 × 18 lógicos, escala por DPI, cor ForeColor,
+traços arredondados e tooltip/nome acessível “Atualizar clientes”. O componente
+herda ModernButton para manter o tema do Conduíte. Não reintroduzir glifo Unicode
+nem usar VisibleClipBounds para centralizar o desenho.
 
 Na raiz, com SDK .NET 10:
 

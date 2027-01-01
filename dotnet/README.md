@@ -1,4 +1,9 @@
-# Conduíte do Cosmo — C# / .NET 0.7.3
+# Conduíte do Cosmo — C# / .NET 0.7.4
+
+**Interface 0.7.4:** atualização da lista de personagens usa o padrão vetorial
+RefreshCw do Presentes: 18 × 18 lógicos, escala por DPI, traços arredondados e
+tooltip “Atualizar clientes”. O botão mantém as cores, bordas, hover e foco do
+tema azul existente. As regras de execução e de seleção do cliente permanecem.
 
 **Regra atual 0.7.3:** Busca automática entre níveis pula as árvores 10, 20, 30, 40, 50, 60, 70, 80, 90 e 100. A sequência inclui 9→11 e termina em 99. Se a árvore aberta ao iniciar for uma dezena, ela é ignorada sem gastar itens; no nível 100, encerra sem ações. O modo manual continua permitindo essas árvores. A espera de 1 segundo entre telas permanece.
 
@@ -28,7 +33,7 @@ O executável exige execução como administrador pelo manifesto incorporado (`s
 
 Abra `iniciar.bat` ou `aplicativo/ConduiteDoCosmo.exe`. Feche a versão anterior antes de abrir a atualização. Abrir não inicia tentativas; clique em Conectar / reconectar e selecione a folha alvo.
 
-Em **Processo e conexão**, a lista mostra somente o nick do personagem quando disponível; caso contrário, mostra `PID <número>`. O botão ⟳ atualiza a lista preservando a seleção pela instância do processo. Nicks iguais não tornam os processos iguais. A leitura do nome funciona sem abrir a janela do Conduíte no jogo e sem estar em uma PT.
+Em **Processo e conexão**, a lista mostra somente o nick do personagem quando disponível; caso contrário, mostra `PID <número>`. O botão com tooltip **Atualizar clientes** atualiza a lista preservando a seleção pela instância do processo. Nicks iguais não tornam os processos iguais. A leitura do nome funciona sem abrir a janela do Conduíte no jogo e sem estar em uma PT.
 
 O leitor adapta `CharacterNames.cs` e `NativeGameClient.TryReadCharacterName` do RemontarPT, sem criar dependência entre os projetos. Após validar as seções/código do perfil do cliente, resolve `B+0x1BECD78 → +0x38 → +0x78`, confere a vtable do host `B+0x156E440`, lê ID em `host+0x948` e ponteiro do nick em `host+0xD48`. A captura exige UTF-16LE válido e terminador em até 128 bytes e revalida host, ID e ponteiro. Falha de leitura ou perfil incompatível resulta em PID. A referência do perfil é o [handoff do RemontarPT](<../../Perfect World Remontar PT/docs/HANDOFF_MEMORIA.md>); o fonte de servidor fornecido não determina esse layout do cliente. Nenhuma permissão de escrita é solicitada.
 

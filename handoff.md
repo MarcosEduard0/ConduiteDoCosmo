@@ -1,5 +1,93 @@
 # Handoff — Conduíte do Cosmo
 
+## Lançamento 0.7.4 — preparação em 01/01/2027
+
+Usuário autorizou explicitamente commit e lançamento para o atualizador.
+Aplicada a skill `publicar-versao`. Fonte única 0.7.4 já preparada no csproj;
+última tag remota v0.7.3 em 80f9115, branch master sincronizada com origin/master.
+Antes deste lançamento a API pública não tinha releases (lista vazia e latest
+404); workflow `.github/workflows/release.yml` ativo, ainda sem execuções.
+
+Revisado o diff do ícone, componentes, versão e documentação. Build Release
+e **12.229 verificações passaram novamente**. `--ui-state-test` também passou
+em três tamanhos; evidências novas em `dotnet/validacao/release-0.7.4-ui/`.
+Nenhuma ação enviada ao jogo. A edição anterior de `docs/README.md` fica fora
+do commit, preservada no diretório de trabalho. EXEs, backups, capturas e
+registros locais não entram no Git.
+
+Entrega será commitada em português na master e marcada com tag anotada
+v0.7.4. O push da tag aciona o workflow que compila, testa e publica
+`ConduiteDoCosmo.exe` e `ConduiteDoCosmo.exe.sha256`. Confirmar workflow,
+release pública e checksum antes de declarar disponibilidade no atualizador.
+Não ampliar para outras aplicações nem commitar os AGENTS gerais do workspace
+fora desta raiz Git. Atualizar esta seção com os resultados após a publicação.
+
+## Atualização 01/01/2027 — ícone RefreshCw — 0.7.4
+
+Pedido atual: aplicar no Conduíte o padrão vetorial de atualizar desenvolvido
+no Presentes. Implementado no botão da lista de personagens, preservando o
+handler RefreshProcesses, a seleção por PID/criação, as regras de automação,
+o aplicativo updater e a paleta azul. Sem ações no jogo ou publicação remota.
+
+- Referências consultadas somente leitura: `../Perfect World Presentes/AGENTS.md`,
+  `HANDOFF.md`, `src/IconButton.cs` e `src/VectorIcons.cs` (padrão 0.3.1/0.4.0).
+- Cópias independentes em `dotnet/src/IconButton.cs` e `VectorIcons.cs`, namespace
+  Conduite. Sem dependência de checkout externo ou pacote NuGet. IconButton
+  deriva de ModernButton para manter fundo, borda, hover e foco locais; ícone
+  RefreshCw 18 × 18 lógicos, escala por DeviceDpi e estado Graphics preservado.
+- `VisualTheme.cs`: ModernButton permite herança e deixa de identificar ícone
+  por Text == “⟳”; removido desenho antigo baseado em VisibleClipBounds.
+- `MainForm.cs`: componente explícito, nome acessível e ToolTip “Atualizar
+  clientes”; ToolTip descartado com o formulário. Grade e evento de clique
+  preservados. `conduite.ico` do executável/janela não foi alterado.
+- Versão principal no csproj: 0.7.4. README e AGENTS locais atualizados;
+  AGENTS agora aponta explicitamente para este handoff.
+- Estado anterior Git: somente `docs/README.md` modificado. Essa edição do
+  usuário foi preservada e não faz parte da implementação do ícone.
+
+### Validação e entrega concluídas
+
+- Build Release sem avisos/erros. `--self-test`: **12.229 verificações passaram**;
+  são simulações, sem acesso a processo real ou entrada no jogo.
+- `--ui-state-test dotnet/validacao/icone-refresh-0.7.4`: passou em 1180×850,
+  1440×950 e 1600×1000; captura 1440×950 inspecionada visualmente. Mesma grade,
+  ícone centralizado e cores do tema preservadas. `processos.json` confirma
+  apresentação somente **Coitadinho** e seleção preservada. Esse smoke lê o
+  nick real, mas usa estados de árvore simulados e não envia comandos ao jogo.
+- Publicador da skill `engenharia-software-pw` executado com pasta nova
+  `dotnet/validacao/publicacao-icone-refresh-0.7.4`: EXE único autocontido x64,
+  **124.557.490 bytes**, SHA-256
+  `DA93B481E7D46B0DCC2162B3AECAFF3B0947CEA8AEB111E81CA371392402D6DA`.
+- Instalado em **dotnet/aplicativo/ConduiteDoCosmo.exe**, FileVersion **0.7.4.0**,
+  hash conferido. **Oito arquivos de logs preservados por hash**; EXE anterior
+  em `dotnet/validacao/backup-pre-icone-refresh-0.7.4/`. Registro atual:
+  `dotnet/validacao/icone-refresh-0.7.4/instalacao.json`. Não usar o antigo
+  `dotnet/manifesto.json` de 0.5.3 como inventário dessa entrega.
+- A nova distribuição não foi aberta interativamente: shell não elevado e EXE
+  mantém requireAdministrator. O teste visual usou o assembly via dotnet, sem
+  provocar UAC. Sem teste de troca física entre monitores/DPI; escala por DPI
+  vem do componente reutilizado. Sem commit, push ou publicação remota.
+
+Comandos na raiz para reproduzir (use saída visual/publicação nova):
+
+```powershell
+dotnet build dotnet/src/ConduiteDoCosmo.sln -c Release
+dotnet dotnet/src/bin/Release/net10.0-windows/win-x64/ConduiteDoCosmo.dll --self-test
+dotnet dotnet/src/bin/Release/net10.0-windows/win-x64/ConduiteDoCosmo.dll --ui-state-test dotnet/validacao/icone-refresh-novo
+```
+
+Próximo passo: abrir normalmente `dotnet/aplicativo/ConduiteDoCosmo.exe`,
+confirmar UAC e observar o botão Atualizar clientes. Não há ação de combate/
+consumo necessária para conferir o ícone. Edição preexistente de docs/README.md
+continua preservada. Não implementar alterações de automação ao retomar este
+ajuste exclusivamente visual.
+
+## Registro histórico — 13/12/2026
+
+O restante abaixo descreve a situação de 13/12/2026 e decisões daquela etapa;
+não representa o estado atual do aplicativo (hoje 0.7.4, com regras de
+progressão 0.7.3 descritas no AGENTS e no README .NET).
+
 Atualizado em 13/12/2026, horário de Brasília. Este documento prepara a continuação em um novo chat. Nesta etapa foi solicitado apenas o handoff; não iniciar implementação nem comandos no jogo.
 
 ## 1. Objetivo

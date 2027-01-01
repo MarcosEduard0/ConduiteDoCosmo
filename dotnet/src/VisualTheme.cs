@@ -38,7 +38,7 @@ internal sealed class Card:Panel
         using var font=new Font("Segoe UI",12,FontStyle.Bold);TextRenderer.DrawText(g,title,font,new Rectangle(16,10,Width-30,26),VisualTheme.Text,TextFormatFlags.Left|TextFormatFlags.VerticalCenter);
     }
 }
-internal sealed class ModernButton:Button
+internal class ModernButton:Button
 {
     bool hover;
     public ModernButton()
@@ -52,21 +52,8 @@ internal sealed class ModernButton:Button
         var g=e.Graphics;g.SmoothingMode=SmoothingMode.AntiAlias;g.PixelOffsetMode=PixelOffsetMode.Half;g.Clear(Parent?.BackColor??VisualTheme.Background);var color=Enabled?(hover?ControlPaint.Light(BackColor,.13f):BackColor):Color.FromArgb(16,34,48);
         using var path=VisualTheme.Rounded(new RectangleF(.75f,.75f,Width-1.5f,Height-1.5f),7);using var brush=new SolidBrush(color);g.FillPath(brush,path);
         using var border=new Pen(Enabled?(Focused?VisualTheme.Cyan:VisualTheme.Border):Color.FromArgb(31,54,70),1);g.DrawPath(border,path);
-        if(Text=="⟳"){DrawRefreshIcon(g,Enabled?ForeColor:Color.FromArgb(91,117,134));return;}
         var flags=TextFormatFlags.HorizontalCenter|TextFormatFlags.VerticalCenter|(Text.Contains('\n')?TextFormatFlags.WordBreak:TextFormatFlags.NoPadding);
         TextRenderer.DrawText(g,Text,Font,new Rectangle(0,0,Width,Height),Enabled?ForeColor:Color.FromArgb(91,117,134),flags);
-    }
-    static void DrawRefreshIcon(Graphics g,Color color)
-    {
-        float radius=Math.Min(g.VisibleClipBounds.Width,g.VisibleClipBounds.Height)*.22f;
-        float cx=g.VisibleClipBounds.Width/2,cy=g.VisibleClipBounds.Height/2;
-        var bounds=new RectangleF(cx-radius,cy-radius,radius*2,radius*2);
-        using var pen=new Pen(color,2){StartCap=LineCap.Round,EndCap=LineCap.Round};
-        g.DrawArc(pen,bounds,45,285);
-        var end=new PointF(cx+radius*.866f,cy-radius*.5f);
-        var p1=new PointF(end.X-radius*.42f,end.Y-radius*.08f);
-        var p2=new PointF(end.X-radius*.10f,end.Y+radius*.38f);
-        g.DrawLine(pen,end,p1);g.DrawLine(pen,end,p2);
     }
 }
 internal sealed class DarkCombo:ComboBox
