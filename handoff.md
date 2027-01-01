@@ -1,6 +1,6 @@
 # Handoff — Conduíte do Cosmo
 
-## Lançamento 0.7.4 — preparação em 01/01/2027
+## Lançamento 0.7.4 — publicado em 01/01/2027
 
 Usuário autorizou explicitamente commit e lançamento para o atualizador.
 Aplicada a skill `publicar-versao`. Fonte única 0.7.4 já preparada no csproj;
@@ -15,12 +15,37 @@ Nenhuma ação enviada ao jogo. A edição anterior de `docs/README.md` fica for
 do commit, preservada no diretório de trabalho. EXEs, backups, capturas e
 registros locais não entram no Git.
 
-Entrega será commitada em português na master e marcada com tag anotada
-v0.7.4. O push da tag aciona o workflow que compila, testa e publica
-`ConduiteDoCosmo.exe` e `ConduiteDoCosmo.exe.sha256`. Confirmar workflow,
-release pública e checksum antes de declarar disponibilidade no atualizador.
-Não ampliar para outras aplicações nem commitar os AGENTS gerais do workspace
-fora desta raiz Git. Atualizar esta seção com os resultados após a publicação.
+### Publicação confirmada
+
+- Commit da entrega: **3f2edee56399c2f68e2f3fcd429f3c1885709a36**,
+  `🎨 feat: padronizar ícone de atualização na versão 0.7.4`, enviado à master.
+- Tag anotada **v0.7.4**, enviada e apontando para esse commit. Sem reescrita
+  de histórico ou movimentação de tags existentes.
+- [Workflow 53204545523](https://github.com/MarcosEduard0/ConduiteDoCosmo/actions/runs/53204545523):
+  completed/success, incluindo build, self-test, publicação do EXE único,
+  geração de SHA-256 e criação da release.
+- [Release pública v0.7.4](https://github.com/MarcosEduard0/ConduiteDoCosmo/releases/tag/v0.7.4):
+  estável, não draft/prerelease, assets `ConduiteDoCosmo.exe` e
+  `ConduiteDoCosmo.exe.sha256` presentes. A API pública sem autenticação
+  `https://api.github.com/repos/MarcosEduard0/ConduiteDoCosmo/releases/latest`
+  retorna v0.7.4, no mesmo contrato usado pelo Updater da 0.7.3.
+- EXE remoto **124.827.826 bytes**, FileVersion **0.7.4.0**, SHA-256
+  **1a662a64ce6a5b3196997eaf09644d71e13bc893b6997377c37a23c903b49d44**.
+  Download integral conferido contra `.sha256` e digest do asset do GitHub.
+- A mesma build remota foi instalada em
+  **dotnet/aplicativo/ConduiteDoCosmo.exe**, com oito logs preservados por hash.
+  Evidências/downloads em `dotnet/validacao/release-remota-0.7.4/resultado.json`.
+  A primeira build local da mesma versão está preservada em
+  `dotnet/validacao/publicacao-icone-refresh-0.7.4/`; seu tamanho/hash diferem
+  da build do runner e são apenas a evidência anterior descrita abaixo.
+- Não houve instalação automática através da UI da 0.7.3 nem teste de UAC:
+  contrato público, arquivos e hashes foram verificados diretamente. Não
+  afirmar teste de atualização interativa ou de consumo no jogo.
+
+Próximo passo: nas instalações da versão 0.7.3, usar **Atualizações** para
+receber a 0.7.4; a cópia local deste workspace já corresponde à release.
+Preservar a edição anterior de docs/README.md e os artefatos locais fora do
+commit. Os AGENTS gerais do workspace ficam fora desta raiz Git.
 
 ## Atualização 01/01/2027 — ícone RefreshCw — 0.7.4
 
